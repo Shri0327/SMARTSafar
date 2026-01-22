@@ -1,0 +1,3602 @@
+[
+  {
+    "trainNo": "14722",
+    "trainName": "Abohar Jodhpur Express",
+    "from": "Abohar Junction",
+    "to": "Jodhpur Junction"
+  },
+  {
+    "trainNo": "54703",
+    "trainName": "Abohar Jodhpur Passenger",
+    "from": "Bathinda Junction",
+    "to": "Jaipur Junction"
+  },
+  {
+    "trainNo": "79438",
+    "trainName": "Abu Road Mahesana  DEMU",
+    "from": "Abu Road",
+    "to": "Mehsana Junction"
+  },
+  {
+    "trainNo": "05061",
+    "trainName": "Achhnera Junction Tanakpur Special",
+    "from": "Achhnera Junction",
+    "to": "Tanakpur"
+  },
+  {
+    "trainNo": "55338",
+    "trainName": "Achhnera Kasganj Fast Passenger",
+    "from": "Bharatpur Junction",
+    "to": "Kasganj Junction"
+  },
+  {
+    "trainNo": "55332",
+    "trainName": "Achhnera Kasganj Passenger",
+    "from": "Achhnera Junction",
+    "to": "Kasganj Junction"
+  },
+  {
+    "trainNo": "22188",
+    "trainName": "Adhartal Rani Kamlapati Intercity Express",
+    "from": "Adhartal",
+    "to": "Rani Kamlapati"
+  },
+  {
+    "trainNo": "17409",
+    "trainName": "Adilabad Hazur Sahib Nanded Express",
+    "from": "Adilabad",
+    "to": "Hazur Sahib Nanded"
+  },
+  {
+    "trainNo": "57654",
+    "trainName": "Adilabad Parli Vaijnath Passenger",
+    "from": "Adilabad",
+    "to": "Parli Vaijnath"
+  },
+  {
+    "trainNo": "77616",
+    "trainName": "Adilabad Purna  DEMU",
+    "from": "Adilabad",
+    "to": "Purna Junction"
+  },
+  {
+    "trainNo": "68045",
+    "trainName": "Adra Asansol Memu",
+    "from": "Adra Junction",
+    "to": "Asansol Junction"
+  },
+  {
+    "trainNo": "68061",
+    "trainName": "Adra Asansol MEMU",
+    "from": "Adra Junction",
+    "to": "Asansol Junction"
+  },
+  {
+    "trainNo": "68063",
+    "trainName": "Adra Asansol MEMU",
+    "from": "Adra Junction",
+    "to": "Asansol Junction"
+  },
+  {
+    "trainNo": "68065",
+    "trainName": "Adra Asansol MEMU",
+    "from": "Adra Junction",
+    "to": "Asansol Junction"
+  },
+  {
+    "trainNo": "68067",
+    "trainName": "Adra Asansol MEMU",
+    "from": "Adra Junction",
+    "to": "Asansol Junction"
+  },
+  {
+    "trainNo": "68069",
+    "trainName": "Adra Asansol MEMU",
+    "from": "Adra Junction",
+    "to": "Asansol Junction"
+  },
+  {
+    "trainNo": "68053",
+    "trainName": "Adra Barabhum MEMU",
+    "from": "Adra Junction",
+    "to": "Barabhum"
+  },
+  {
+    "trainNo": "68041",
+    "trainName": "Adra Barkakana MEMU",
+    "from": "Adra Junction",
+    "to": "Barkakana Junction"
+  },
+  {
+    "trainNo": "68077",
+    "trainName": "Adra Bhaga MEMU",
+    "from": "Adra Junction",
+    "to": "Bhaga"
+  },
+  {
+    "trainNo": "68075",
+    "trainName": "Adra Bhojudih MEMU",
+    "from": "Adra Junction",
+    "to": "Bhojudih Junction"
+  },
+  {
+    "trainNo": "68082",
+    "trainName": "Adra Bishnupur MEMU",
+    "from": "Adra Junction",
+    "to": "Bishnupur Junction"
+  },
+  {
+    "trainNo": "68084",
+    "trainName": "Adra Bishnupur MEMU",
+    "from": "Adra Junction",
+    "to": "Bishnupur Junction"
+  },
+  {
+    "trainNo": "68098",
+    "trainName": "Adra Garhbeta MEMU",
+    "from": "Adra Junction",
+    "to": "Garhbeta"
+  },
+  {
+    "trainNo": "68071",
+    "trainName": "Adra Khanudih MEMU",
+    "from": "Adra Junction",
+    "to": "Khanudih"
+  },
+  {
+    "trainNo": "68102",
+    "trainName": "Adra Kharagpur Memu",
+    "from": "Adra Junction",
+    "to": "Kharagpur Junction"
+  },
+  {
+    "trainNo": "68090",
+    "trainName": "Adra Midnapore MEMU",
+    "from": "Adra Junction",
+    "to": "Midnapore"
+  },
+  {
+    "trainNo": "68057",
+    "trainName": "Adra Purulia MEMU",
+    "from": "Adra Junction",
+    "to": "Purulia Junction"
+  },
+  {
+    "trainNo": "20501",
+    "trainName": "Agartala Anand Vihar Terminal Tejas Rajdhani Express",
+    "from": "Agartala",
+    "to": "Anand Vihar Terminus"
+  },
+  {
+    "trainNo": "15626",
+    "trainName": "Agartala Deoghar Weekly Express",
+    "from": "Agartala",
+    "to": "Deoghar"
+  },
+  {
+    "trainNo": "05665",
+    "trainName": "Agartala Dharmanagar Kharchi Puja Passenger Special",
+    "from": "Agartala",
+    "to": "Dharmanagar"
+  },
+  {
+    "trainNo": "55675",
+    "trainName": "Agartala Dharmanagar Passenger",
+    "from": "Agartala",
+    "to": "Dharmanagar"
+  },
+  {
+    "trainNo": "05621",
+    "trainName": "Agartala Guwahati One Way Special",
+    "from": "Agartala",
+    "to": "Guwahati"
+  },
+  {
+    "trainNo": "05628",
+    "trainName": "Agartala Guwahati Special",
+    "from": "Agartala",
+    "to": "Guwahati"
+  },
+  {
+    "trainNo": "75679",
+    "trainName": "Agartala Karimganj  DEMU",
+    "from": "Agartala",
+    "to": "Karimganj Junction"
+  },
+  {
+    "trainNo": "12097",
+    "trainName": "Agartala Khongsang Jan Shatabdi Express",
+    "from": "Agartala",
+    "to": "Khongsang"
+  },
+  {
+    "trainNo": "12502",
+    "trainName": "Agartala Kolkata Garib Rath Express",
+    "from": "Agartala",
+    "to": "Kolkata"
+  },
+  {
+    "trainNo": "12520",
+    "trainName": "Agartala Mumbai LTT AC Super Fast Express",
+    "from": "Agartala",
+    "to": "Lokmanya Tilak Terminus"
+  },
+  {
+    "trainNo": "01666",
+    "trainName": "Agartala Rani Kamalapati Special",
+    "from": "Agartala",
+    "to": "Rani Kamlapati"
+  },
+  {
+    "trainNo": "75682",
+    "trainName": "Agartala Sabroom  DEMU",
+    "from": "Agartala",
+    "to": "Sabroom"
+  },
+  {
+    "trainNo": "75684",
+    "trainName": "Agartala Sabroom  DEMU",
+    "from": "Agartala",
+    "to": "Sabroom"
+  },
+  {
+    "trainNo": "75688",
+    "trainName": "Agartala Sabroom  DEMU",
+    "from": "Agartala",
+    "to": "Sabroom"
+  },
+  {
+    "trainNo": "75690",
+    "trainName": "Agartala Sabroom  DEMU",
+    "from": "Agartala",
+    "to": "Sabroom"
+  },
+  {
+    "trainNo": "05667",
+    "trainName": "Agartala Sabroom Kharchi Puja Passenger Special",
+    "from": "Agartala",
+    "to": "Sabroom"
+  },
+  {
+    "trainNo": "07029",
+    "trainName": "Agartala Secunderabad Special",
+    "from": "Agartala",
+    "to": "Charlapalli"
+  },
+  {
+    "trainNo": "15663",
+    "trainName": "Agartala Silchar Express",
+    "from": "Agartala",
+    "to": "Silchar"
+  },
+  {
+    "trainNo": "12504",
+    "trainName": "Agartala SMVT Bengaluru Humsafar Express",
+    "from": "Agartala",
+    "to": "Sir Mokshagundam Visvesvaraya Terminal"
+  },
+  {
+    "trainNo": "76827",
+    "trainName": "Agasthiyampalli Thiruvarur  DEMU",
+    "from": "Agastiyampalli",
+    "to": "Thiruvarur Junction"
+  },
+  {
+    "trainNo": "12341",
+    "trainName": "Agnibina Express",
+    "from": "Howrah Junction",
+    "to": "Asansol Junction"
+  },
+  {
+    "trainNo": "12342",
+    "trainName": "Agnibina Express",
+    "from": "Asansol Junction",
+    "to": "Howrah Junction"
+  },
+  {
+    "trainNo": "20176",
+    "trainName": "Agra Cantt Banaras Vande Bharat Express",
+    "from": "Agra Cantonment",
+    "to": "Banaras"
+  },
+  {
+    "trainNo": "64626",
+    "trainName": "Agra Cantt Etawah MEMU",
+    "from": "Agra Cantonment",
+    "to": "Etawah Junction"
+  },
+  {
+    "trainNo": "11905",
+    "trainName": "Agra Cantt Hoshiarpur Express",
+    "from": "Agra Cantonment",
+    "to": "Hoshiarpur"
+  },
+  {
+    "trainNo": "20976",
+    "trainName": "Agra Cantt Howrah Chambal Express",
+    "from": "Agra Cantonment",
+    "to": "Howrah Junction"
+  },
+  {
+    "trainNo": "13168",
+    "trainName": "Agra Cantt Kolkata Weekly Express",
+    "from": "Agra Cantonment",
+    "to": "Kolkata"
+  },
+  {
+    "trainNo": "64623",
+    "trainName": "Agra Cantt Mainpuri MEMU",
+    "from": "Agra Cantonment",
+    "to": "Mainpuri Junction"
+  },
+  {
+    "trainNo": "64957",
+    "trainName": "Agra Cantt Palwal MEMU",
+    "from": "Agra Cantonment",
+    "to": "Palwal"
+  },
+  {
+    "trainNo": "12547",
+    "trainName": "Agra Cantt Sabarmati Super Fast Express",
+    "from": "Agra Cantonment",
+    "to": "Sabarmati Bg"
+  },
+  {
+    "trainNo": "64955",
+    "trainName": "Agra Cantt Tundla MEMU",
+    "from": "Agra Cantonment",
+    "to": "Tundla Junction"
+  },
+  {
+    "trainNo": "20982",
+    "trainName": "Agra Cantt Udaipur City Vande Bharat Express",
+    "from": "Agra Cantonment",
+    "to": "Udaipur City"
+  },
+  {
+    "trainNo": "11808",
+    "trainName": "Agra Cantt Virangana Lakshmibai Jhansi MEMU Express",
+    "from": "Agra Cantonment",
+    "to": "Virangana Lakshmibai Jhansi Junction"
+  },
+  {
+    "trainNo": "01972",
+    "trainName": "Agra Cantt. - Mathura Mela Special",
+    "from": "Agra Cantonment",
+    "to": "Mathura Junction"
+  },
+  {
+    "trainNo": "12195",
+    "trainName": "Agra Fort Ajmer Intercity Super Fast Express",
+    "from": "Agra Fort",
+    "to": "Ajmer Junction"
+  },
+  {
+    "trainNo": "22988",
+    "trainName": "Agra Fort Ajmer Super Fast Express",
+    "from": "Agra Fort",
+    "to": "Ajmer Junction"
+  },
+  {
+    "trainNo": "51901",
+    "trainName": "Agra Fort Etah Passenger",
+    "from": "Agra Fort",
+    "to": "Etah"
+  },
+  {
+    "trainNo": "55334",
+    "trainName": "Agra Fort Kasganj Passenger",
+    "from": "Agra Fort",
+    "to": "Kasganj Junction"
+  },
+  {
+    "trainNo": "59814",
+    "trainName": "Agra Fort Kota Passenger",
+    "from": "Agra Fort",
+    "to": "Kota Junction"
+  },
+  {
+    "trainNo": "12180",
+    "trainName": "Agra Fort Lucknow Junction Intercity Super Fast Express",
+    "from": "Agra Fort",
+    "to": "Lucknow Junction"
+  },
+  {
+    "trainNo": "15055",
+    "trainName": "Agra Fort Ramnagar Express",
+    "from": "Agra Fort",
+    "to": "Ramnagar"
+  },
+  {
+    "trainNo": "01901",
+    "trainName": "Agra Fort Subedarganj Kumbh Mela Special",
+    "from": "Agra Fort",
+    "to": "Subedarganj"
+  },
+  {
+    "trainNo": "11902",
+    "trainName": "Agra Jhansi Express",
+    "from": "Agra Cantonment",
+    "to": "Virangana Lakshmibai Jhansi Junction"
+  },
+  {
+    "trainNo": "14211",
+    "trainName": "Agra New Delhi Intercity Express",
+    "from": "Agra Cantonment",
+    "to": "New Delhi"
+  },
+  {
+    "trainNo": "63040",
+    "trainName": "Ahamadpur Katwa Memu",
+    "from": "Ahmadpur Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "22645",
+    "trainName": "Ahilya Nagari Super Fast Express",
+    "from": "Indore Junction",
+    "to": "Thiruvananthapuram North"
+  },
+  {
+    "trainNo": "22646",
+    "trainName": "Ahilya Nagari Super Fast Express",
+    "from": "Thiruvananthapuram North",
+    "to": "Indore Junction"
+  },
+  {
+    "trainNo": "22185",
+    "trainName": "Ahimsa Super Fast Express",
+    "from": "Ahmedabad Junction",
+    "to": "Pune Junction"
+  },
+  {
+    "trainNo": "22186",
+    "trainName": "Ahimsa Super Fast Express",
+    "from": "Pune Junction",
+    "to": "Ahmedabad Junction"
+  },
+  {
+    "trainNo": "03038",
+    "trainName": "Ahmadpur Katwa MEMU Special",
+    "from": "Ahmadpur Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "53056",
+    "trainName": "Ahmadpur Katwa Passenger",
+    "from": "Ahmadpur Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "19435",
+    "trainName": "Ahmedabad Asansol Weekly Express",
+    "from": "Ahmedabad Junction",
+    "to": "Asansol Junction"
+  },
+  {
+    "trainNo": "19418",
+    "trainName": "Ahmedabad Borivali Express",
+    "from": "Ahmedabad Junction",
+    "to": "Borivali"
+  },
+  {
+    "trainNo": "09407",
+    "trainName": "Ahmedabad Danapur Summer Special",
+    "from": "Ahmedabad Junction",
+    "to": "Danapur"
+  },
+  {
+    "trainNo": "15560",
+    "trainName": "Ahmedabad Darbhanga Antyodaya Express",
+    "from": "Ahmedabad Junction",
+    "to": "Darbhanga Junction"
+  },
+  {
+    "trainNo": "09465",
+    "trainName": "Ahmedabad Darbhanga Clone Special",
+    "from": "Ahmedabad Junction",
+    "to": "Darbhanga Junction"
+  },
+  {
+    "trainNo": "19165",
+    "trainName": "Ahmedabad Darbhanga Sabarmati Express",
+    "from": "Ahmedabad Junction",
+    "to": "Darbhanga Junction"
+  },
+  {
+    "trainNo": "20947",
+    "trainName": "Ahmedabad Ekta Nagar Jan Shatabdi Express",
+    "from": "Ahmedabad Junction",
+    "to": "Ektanagar"
+  },
+  {
+    "trainNo": "09409",
+    "trainName": "Ahmedabad Ekta Nagar Steam Heritage Special",
+    "from": "Ahmedabad Junction",
+    "to": "Ektanagar"
+  },
+  {
+    "trainNo": "19489",
+    "trainName": "Ahmedabad Gorakhpur Express",
+    "from": "Ahmedabad Junction",
+    "to": "Gorakhpur Junction"
+  },
+  {
+    "trainNo": "09411",
+    "trainName": "Ahmedabad Gwalior Super Fast Summer Special",
+    "from": "Ahmedabad Junction",
+    "to": "Gwalior Junction"
+  },
+  {
+    "trainNo": "12917",
+    "trainName": "Ahmedabad Hazrat Nizamuddin Gujarat Sampark Kranti Express",
+    "from": "Ahmedabad Junction",
+    "to": "Hazrat Nizamuddin"
+  },
+  {
+    "trainNo": "12833",
+    "trainName": "Ahmedabad Howrah Super Fast Express",
+    "from": "Ahmedabad Junction",
+    "to": "Howrah Junction"
+  },
+  {
+    "trainNo": "54804",
+    "trainName": "Ahmedabad Jodhpur Passenger",
+    "from": "Rewari Junction",
+    "to": "Sikar Junction"
+  },
+  {
+    "trainNo": "20949",
+    "trainName": "Ahmedabad Kevadiya Special",
+    "from": "Ahmedabad Junction",
+    "to": "Ektanagar"
+  },
+  {
+    "trainNo": "19413",
+    "trainName": "Ahmedabad Kolkata Weekly Express",
+    "from": "Ahmedabad Junction",
+    "to": "Kolkata"
+  },
+  {
+    "trainNo": "22920",
+    "trainName": "Ahmedabad MGR Chennai Humsafar Express",
+    "from": "Ahmedabad Junction",
+    "to": "Puratchi Thalaivar Dr. MGR Central"
+  },
+  {
+    "trainNo": "20954",
+    "trainName": "Ahmedabad MGR Chennai Super Fast Express",
+    "from": "Ahmedabad Junction",
+    "to": "Puratchi Thalaivar Dr. MGR Central"
+  },
+  {
+    "trainNo": "12932",
+    "trainName": "Ahmedabad Mumbai AC Double Decker Express",
+    "from": "Ahmedabad Junction",
+    "to": "Mumbai Central"
+  },
+  {
+    "trainNo": "82902",
+    "trainName": "Ahmedabad Mumbai Irctc Tejas Express",
+    "from": "Ahmedabad Junction",
+    "to": "Mumbai Central"
+  },
+  {
+    "trainNo": "12010",
+    "trainName": "Ahmedabad Mumbai Shatabdi Express",
+    "from": "Ahmedabad Junction",
+    "to": "Mumbai Central"
+  },
+  {
+    "trainNo": "22962",
+    "trainName": "Ahmedabad Mumbai Vande Bharat Express",
+    "from": "Ahmedabad Junction",
+    "to": "Mumbai Central"
+  },
+  {
+    "trainNo": "22925",
+    "trainName": "Ahmedabad Okha Vande Bharat Express",
+    "from": "Ahmedabad Junction",
+    "to": "Okha"
+  },
+  {
+    "trainNo": "19421",
+    "trainName": "Ahmedabad Patna Weekly Express",
+    "from": "Ahmedabad Junction",
+    "to": "Patna Junction"
+  },
+  {
+    "trainNo": "09447",
+    "trainName": "Ahmedabad Patna Weekly Super Fast Clone Special",
+    "from": "Ahmedabad Junction",
+    "to": "Patna Junction"
+  },
+  {
+    "trainNo": "22967",
+    "trainName": "Ahmedabad Prayagraj Weekly Super Fast Express",
+    "from": "Ahmedabad Junction",
+    "to": "Prayagraj Junction"
+  },
+  {
+    "trainNo": "12297",
+    "trainName": "Ahmedabad Pune Duronto Express",
+    "from": "Ahmedabad Junction",
+    "to": "Pune Junction"
+  },
+  {
+    "trainNo": "12844",
+    "trainName": "Ahmedabad Puri Super Fast Express",
+    "from": "Ahmedabad Junction",
+    "to": "Puri"
+  },
+  {
+    "trainNo": "20862",
+    "trainName": "Ahmedabad Puri Super Fast Express",
+    "from": "Ahmedabad Junction",
+    "to": "Puri"
+  },
+  {
+    "trainNo": "19483",
+    "trainName": "Ahmedabad Saharsa Express",
+    "from": "Ahmedabad Junction",
+    "to": "Saharsa Junction"
+  },
+  {
+    "trainNo": "11049",
+    "trainName": "Ahmedabad Scsmt Kolhapur Express",
+    "from": "Ahmedabad Junction",
+    "to": "Chhatrapati Shahu Maharaj Terminus Kolhapur"
+  },
+  {
+    "trainNo": "09463",
+    "trainName": "Ahmedabad Sheikhpura Festival Special",
+    "from": "Ahmedabad Junction",
+    "to": "Sheikhpura Junction"
+  },
+  {
+    "trainNo": "09419",
+    "trainName": "Ahmedabad Tiruchchirappalli Special",
+    "from": "Ahmedabad Junction",
+    "to": "Tiruchirappalli"
+  },
+  {
+    "trainNo": "19036",
+    "trainName": "Ahmedabad Vadodara Intercity Express",
+    "from": "Maninagar",
+    "to": "Vadodara Junction"
+  },
+  {
+    "trainNo": "69102",
+    "trainName": "Ahmedabad Vadodara MEMU",
+    "from": "Vatva",
+    "to": "Vadodara Junction"
+  },
+  {
+    "trainNo": "69108",
+    "trainName": "Ahmedabad Vadodara MEMU",
+    "from": "Vatva",
+    "to": "Vadodara Junction"
+  },
+  {
+    "trainNo": "19167",
+    "trainName": "Ahmedabad Varanasi City Sabarmati Express",
+    "from": "Ahmedabad Junction",
+    "to": "Varanasi City"
+  },
+  {
+    "trainNo": "69185",
+    "trainName": "Ahmedabad Viramgam MEMU",
+    "from": "Ahmedabad Junction",
+    "to": "Viramgam Junction"
+  },
+  {
+    "trainNo": "22689",
+    "trainName": "Ahmedabad Yesvantpur Weekly Super Fast Express",
+    "from": "Ahmedabad Junction",
+    "to": "Yesvantpur Junction"
+  },
+  {
+    "trainNo": "71441",
+    "trainName": "Ahmednagar Amalner Bhandyache  DEMU",
+    "from": "Ahmednagar",
+    "to": "Beed"
+  },
+  {
+    "trainNo": "15070",
+    "trainName": "Aishbagh Gorakhpur Intercity Express",
+    "from": "Aishbagh",
+    "to": "Gorakhpur Junction"
+  },
+  {
+    "trainNo": "51861",
+    "trainName": "Ait Konch Shuttle",
+    "from": "Ait Junction",
+    "to": "Konch"
+  },
+  {
+    "trainNo": "51865",
+    "trainName": "Ait Konch Shuttle",
+    "from": "Ait Junction",
+    "to": "Konch"
+  },
+  {
+    "trainNo": "03126",
+    "trainName": "Ajmer - Kolkata Special Fare Super Fast Puja Special",
+    "from": "Bairabi",
+    "to": "Kolkata"
+  },
+  {
+    "trainNo": "12196",
+    "trainName": "Ajmer Agra Fort Intercity Super Fast Express",
+    "from": "Ajmer Junction",
+    "to": "Agra Fort"
+  },
+  {
+    "trainNo": "22987",
+    "trainName": "Ajmer Agra Fort Super Fast Express",
+    "from": "Ajmer Junction",
+    "to": "Agra Fort"
+  },
+  {
+    "trainNo": "19611",
+    "trainName": "Ajmer Amritsar Express",
+    "from": "Ajmer Junction",
+    "to": "Amritsar Junction"
+  },
+  {
+    "trainNo": "19613",
+    "trainName": "Ajmer Amritsar Express",
+    "from": "Ajmer Junction",
+    "to": "Amritsar Junction"
+  },
+  {
+    "trainNo": "12996",
+    "trainName": "Ajmer Bandra Super Fast Express",
+    "from": "Ajmer Junction",
+    "to": "Bandra Terminus"
+  },
+  {
+    "trainNo": "09653",
+    "trainName": "Ajmer Bandra Super Fast Special",
+    "from": "Ajmer Junction",
+    "to": "Bandra Terminus"
+  },
+  {
+    "trainNo": "09621",
+    "trainName": "Ajmer Bandra Super Fast Special",
+    "from": "Ajmer Junction",
+    "to": "Bandra Terminus"
+  },
+  {
+    "trainNo": "13424",
+    "trainName": "Ajmer Bhagalpur Weekly Express",
+    "from": "Ajmer Junction",
+    "to": "Bhagalpur Junction"
+  },
+  {
+    "trainNo": "12983",
+    "trainName": "Ajmer Chandigarh Garib Rath Express",
+    "from": "Ajmer Junction",
+    "to": "Chandigarh Junction"
+  },
+  {
+    "trainNo": "20977",
+    "trainName": "Ajmer Chandigarh Vande Bharat Express",
+    "from": "Ajmer Junction",
+    "to": "Chandigarh Junction"
+  },
+  {
+    "trainNo": "12990",
+    "trainName": "Ajmer Dadar Western Super Fast Express",
+    "from": "Ajmer Junction",
+    "to": "Dadar (WR)"
+  },
+  {
+    "trainNo": "09625",
+    "trainName": "Ajmer Daund Super Fast Summer Special",
+    "from": "Ajmer Junction",
+    "to": "Daund Junction"
+  },
+  {
+    "trainNo": "12065",
+    "trainName": "Ajmer Delhi Sarai Rohilla Jan Shatabdi Express",
+    "from": "Ajmer Junction",
+    "to": "Delhi Sarai Rohilla"
+  },
+  {
+    "trainNo": "18208",
+    "trainName": "Ajmer Durg Weekly Express",
+    "from": "Ajmer Junction",
+    "to": "Durg Junction"
+  },
+  {
+    "trainNo": "18214",
+    "trainName": "Ajmer Durg Weekly Express",
+    "from": "Ajmer Junction",
+    "to": "Durg Junction"
+  },
+  {
+    "trainNo": "79601",
+    "trainName": "Ajmer Gangapur City  DEMU",
+    "from": "Ajmer Junction",
+    "to": "Gangapur City"
+  },
+  {
+    "trainNo": "15716",
+    "trainName": "Ajmer Kishanganj Garib Nawaz Express",
+    "from": "Ajmer Junction",
+    "to": "Kishanganj"
+  },
+  {
+    "trainNo": "16531",
+    "trainName": "Ajmer KSR Bengaluru Garib Nawaz Express",
+    "from": "Ajmer Junction",
+    "to": "KSR Bengaluru City Junction"
+  },
+  {
+    "trainNo": "59601",
+    "trainName": "Ajmer Marwar Passenger",
+    "from": "Ajmer Junction",
+    "to": "Marwar Junction"
+  },
+  {
+    "trainNo": "59602",
+    "trainName": "Ajmer Marwar Passenger",
+    "from": "Marwar Junction",
+    "to": "Ajmer Junction"
+  },
+  {
+    "trainNo": "16209",
+    "trainName": "Ajmer Mysuru Express",
+    "from": "Ajmer Junction",
+    "to": "Mysuru City Junction"
+  },
+  {
+    "trainNo": "06209",
+    "trainName": "Ajmer Mysuru Festival Special",
+    "from": "Bengaluru Cantonment",
+    "to": "Kalaburagi Junction"
+  },
+  {
+    "trainNo": "06282",
+    "trainName": "Ajmer Mysuru Special",
+    "from": "Ajmer Junction",
+    "to": "Mysuru City Junction"
+  },
+  {
+    "trainNo": "20824",
+    "trainName": "Ajmer Puri Super Fast Express",
+    "from": "Ajmer Junction",
+    "to": "Puri"
+  },
+  {
+    "trainNo": "59607",
+    "trainName": "Ajmer Pushkar Passenger",
+    "from": "Udaipur City",
+    "to": "Bari Sadri"
+  },
+  {
+    "trainNo": "09619",
+    "trainName": "Ajmer Ranchi Festival Special",
+    "from": "Ajmer Junction",
+    "to": "Ranchi Junction"
+  },
+  {
+    "trainNo": "08612",
+    "trainName": "Ajmer Santragachi Special",
+    "from": "Ajmer Junction",
+    "to": "Santragachi Junction"
+  },
+  {
+    "trainNo": "18010",
+    "trainName": "Ajmer Santragachi Weekly Express",
+    "from": "Ajmer Junction",
+    "to": "Santragachi Junction"
+  },
+  {
+    "trainNo": "12988",
+    "trainName": "Ajmer Sealdah Super Fast Express",
+    "from": "Ajmer Junction",
+    "to": "Sealdah"
+  },
+  {
+    "trainNo": "09627",
+    "trainName": "Ajmer Solapur Super Fast Special Fare Special",
+    "from": "Ajmer Junction",
+    "to": "Solapur Junction"
+  },
+  {
+    "trainNo": "12120",
+    "trainName": "Ajni Amravati Intercity Super Fast Express",
+    "from": "Ajni",
+    "to": "Amravati Terminal"
+  },
+  {
+    "trainNo": "22140",
+    "trainName": "Ajni Nagpur Pune Humsafar Express",
+    "from": "Ajni",
+    "to": "Pune Junction"
+  },
+  {
+    "trainNo": "22124",
+    "trainName": "Ajni Pune AC Super Fast Express",
+    "from": "Ajni",
+    "to": "Pune Junction"
+  },
+  {
+    "trainNo": "01190",
+    "trainName": "Ajni Pune Special",
+    "from": "Ajni",
+    "to": "Pune Junction"
+  },
+  {
+    "trainNo": "02142",
+    "trainName": "Ajni Pune Super Fast Special",
+    "from": "Ajni",
+    "to": "Pune Junction"
+  },
+  {
+    "trainNo": "26102",
+    "trainName": "Ajni Pune Vande Bharat Express",
+    "from": "Ajni",
+    "to": "Pune Junction"
+  },
+  {
+    "trainNo": "12317",
+    "trainName": "Akal Takht Express",
+    "from": "Kolkata",
+    "to": "Amritsar Junction"
+  },
+  {
+    "trainNo": "12318",
+    "trainName": "Akal Takht Express",
+    "from": "Amritsar Junction",
+    "to": "Kolkata"
+  },
+  {
+    "trainNo": "59837",
+    "trainName": "Aklera Kota Passenger",
+    "from": "Aklera",
+    "to": "Kota Junction"
+  },
+  {
+    "trainNo": "59839",
+    "trainName": "Aklera Kota Passenger",
+    "from": "Aklera",
+    "to": "Kota Junction"
+  },
+  {
+    "trainNo": "77607",
+    "trainName": "Akola Akot  DEMU",
+    "from": "Akola Junction",
+    "to": "Akot"
+  },
+  {
+    "trainNo": "77608",
+    "trainName": "Akola Akot  DEMU",
+    "from": "Akot",
+    "to": "Akola Junction"
+  },
+  {
+    "trainNo": "77609",
+    "trainName": "Akola Akot  DEMU",
+    "from": "Akola Junction",
+    "to": "Akot"
+  },
+  {
+    "trainNo": "77610",
+    "trainName": "Akola Akot  DEMU",
+    "from": "Akot",
+    "to": "Akola Junction"
+  },
+  {
+    "trainNo": "77611",
+    "trainName": "Akola Akot  DEMU",
+    "from": "Akola Junction",
+    "to": "Akot"
+  },
+  {
+    "trainNo": "77612",
+    "trainName": "Akola Akot  DEMU",
+    "from": "Akot",
+    "to": "Akola Junction"
+  },
+  {
+    "trainNo": "17640",
+    "trainName": "Akola Kacheguda Intercity Express",
+    "from": "Akola Junction",
+    "to": "Kacheguda"
+  },
+  {
+    "trainNo": "77614",
+    "trainName": "Akola Parli Vaijnath  DEMU",
+    "from": "Akola Junction",
+    "to": "Parli Vaijnath"
+  },
+  {
+    "trainNo": "17683",
+    "trainName": "Akola Purna Express",
+    "from": "Akola Junction",
+    "to": "Purna Junction"
+  },
+  {
+    "trainNo": "57656",
+    "trainName": "Akola Purna Passenger",
+    "from": "Akola Junction",
+    "to": "Purna Junction"
+  },
+  {
+    "trainNo": "07606",
+    "trainName": "Akola Tirupati Super Fast Special",
+    "from": "Akola Junction",
+    "to": "Tirupati"
+  },
+  {
+    "trainNo": "14312",
+    "trainName": "Ala Hazrat Express",
+    "from": "Bhuj",
+    "to": "Bareilly Junction"
+  },
+  {
+    "trainNo": "14311",
+    "trainName": "Ala Hazrat Express",
+    "from": "Bareilly Junction",
+    "to": "Bhuj"
+  },
+  {
+    "trainNo": "14322",
+    "trainName": "Ala Hazrat Express",
+    "from": "Bhuj",
+    "to": "Bareilly Junction"
+  },
+  {
+    "trainNo": "14321",
+    "trainName": "Ala Hazrat Express",
+    "from": "Bareilly Junction",
+    "to": "Bhuj"
+  },
+  {
+    "trainNo": "13352",
+    "trainName": "Alappuzha Dhanbad Express",
+    "from": "Alappuzha",
+    "to": "Dhanbad Junction"
+  },
+  {
+    "trainNo": "66314",
+    "trainName": "Alappuzha Ernakulam Junction MEMU",
+    "from": "Alappuzha",
+    "to": "Ernakulam Junction"
+  },
+  {
+    "trainNo": "56312",
+    "trainName": "Alappuzha Ernakulam Junction Passenger",
+    "from": "Alappuzha",
+    "to": "Ernakulam Junction"
+  },
+  {
+    "trainNo": "16307",
+    "trainName": "Alappuzha Kannur Executive Express",
+    "from": "Alappuzha",
+    "to": "Kannur Main"
+  },
+  {
+    "trainNo": "66311",
+    "trainName": "Alappuzha Kollam MEMU",
+    "from": "Alappuzha",
+    "to": "Kollam Junction"
+  },
+  {
+    "trainNo": "56301",
+    "trainName": "Alappuzha Kollam Passenger",
+    "from": "Alappuzha",
+    "to": "Kollam Junction"
+  },
+  {
+    "trainNo": "22640",
+    "trainName": "Alappuzha MGR Chennai Super Fast Express",
+    "from": "Alappuzha",
+    "to": "Puratchi Thalaivar Dr. MGR Central"
+  },
+  {
+    "trainNo": "54351",
+    "trainName": "Aligarh Bareilly Passenger",
+    "from": "Aligarh Junction",
+    "to": "Bareilly Junction"
+  },
+  {
+    "trainNo": "54353",
+    "trainName": "Aligarh Bareilly Passenger",
+    "from": "Aligarh Junction",
+    "to": "Bareilly Junction"
+  },
+  {
+    "trainNo": "64101",
+    "trainName": "Aligarh Delhi Emu",
+    "from": "Aligarh Junction",
+    "to": "Delhi Junction"
+  },
+  {
+    "trainNo": "64103",
+    "trainName": "Aligarh Delhi Emu",
+    "from": "Aligarh Junction",
+    "to": "Delhi Junction"
+  },
+  {
+    "trainNo": "64151",
+    "trainName": "Aligarh Delhi MEMU",
+    "from": "Aligarh Junction",
+    "to": "Delhi Junction"
+  },
+  {
+    "trainNo": "54391",
+    "trainName": "Aligarh Gajraula Passenger",
+    "from": "Aligarh Junction",
+    "to": "Gajraula Junction"
+  },
+  {
+    "trainNo": "04190",
+    "trainName": "Aligarh Govindpuri Fast MEMU Special",
+    "from": "Aligarh Junction",
+    "to": "Govindpuri Junction"
+  },
+  {
+    "trainNo": "64105",
+    "trainName": "Aligarh New Delhi Emu",
+    "from": "Aligarh Junction",
+    "to": "New Delhi"
+  },
+  {
+    "trainNo": "64154",
+    "trainName": "Aligarh Tundla MEMU",
+    "from": "Aligarh Junction",
+    "to": "Tundla Junction"
+  },
+  {
+    "trainNo": "15769",
+    "trainName": "Alipur Duar Mariani Intercity Express",
+    "from": "Alipurduar Junction",
+    "to": "Mariani Junction"
+  },
+  {
+    "trainNo": "55465",
+    "trainName": "Alipurduar Bamanhat Passenger",
+    "from": "Alipurduar Junction",
+    "to": "Bamanhat"
+  },
+  {
+    "trainNo": "15483",
+    "trainName": "Alipurduar Delhi Sikkim Mahananda Express",
+    "from": "Alipurduar Junction",
+    "to": "Delhi Junction"
+  },
+  {
+    "trainNo": "15778",
+    "trainName": "Alipurduar Junction New Jalpaiguri Tourist Express",
+    "from": "Alipurduar Junction",
+    "to": "New Jalpaiguri Junction"
+  },
+  {
+    "trainNo": "15417",
+    "trainName": "Alipurduar Junction Silghat Rajya Rani Express",
+    "from": "Alipurduar Junction",
+    "to": "Silghat Town"
+  },
+  {
+    "trainNo": "15768",
+    "trainName": "Alipurduar Junction Siliguri Intercity Express",
+    "from": "Alipurduar Junction",
+    "to": "Siliguri Junction"
+  },
+  {
+    "trainNo": "59118",
+    "trainName": "Alirajpur Pratapnagar Passenger",
+    "from": "Alirajpur",
+    "to": "Pratapnagar"
+  },
+  {
+    "trainNo": "59120",
+    "trainName": "Alirajpur Pratapnagar Passenger",
+    "from": "Alirajpur",
+    "to": "Pratapnagar"
+  },
+  {
+    "trainNo": "51972",
+    "trainName": "Alwar Mathura Passenger",
+    "from": "Alwar Junction",
+    "to": "Mathura Junction"
+  },
+  {
+    "trainNo": "75106",
+    "trainName": "Aly-mau-dmu-SPL",
+    "from": "Gorakhpur Junction",
+    "to": "Thawe Junction"
+  },
+  {
+    "trainNo": "71442",
+    "trainName": "Amalner Bhandyache Ahmednagar  DEMU",
+    "from": "Beed",
+    "to": "Ahmednagar"
+  },
+  {
+    "trainNo": "52155",
+    "trainName": "Aman Lodge Matheran Shuttle",
+    "from": "Aman Lodge",
+    "to": "Matheran"
+  },
+  {
+    "trainNo": "52157",
+    "trainName": "Aman Lodge Matheran Shuttle",
+    "from": "Aman Lodge",
+    "to": "Matheran"
+  },
+  {
+    "trainNo": "52159",
+    "trainName": "Aman Lodge Matheran Shuttle",
+    "from": "Aman Lodge",
+    "to": "Matheran"
+  },
+  {
+    "trainNo": "52161",
+    "trainName": "Aman Lodge Matheran Shuttle",
+    "from": "Aman Lodge",
+    "to": "Matheran"
+  },
+  {
+    "trainNo": "52163",
+    "trainName": "Aman Lodge Matheran Shuttle",
+    "from": "Aman Lodge",
+    "to": "Matheran"
+  },
+  {
+    "trainNo": "52153",
+    "trainName": "Aman Lodge Matheran Shuttle",
+    "from": "Aman Lodge",
+    "to": "Matheran"
+  },
+  {
+    "trainNo": "12854",
+    "trainName": "Amarkantak Express",
+    "from": "Bhopal Junction",
+    "to": "Durg Junction"
+  },
+  {
+    "trainNo": "12853",
+    "trainName": "Amarkantak Express",
+    "from": "Durg Junction",
+    "to": "Bhopal Junction"
+  },
+  {
+    "trainNo": "64512",
+    "trainName": "AMB Andaura Haridwar MEMU",
+    "from": "Amb Andaura",
+    "to": "Haridwar"
+  },
+  {
+    "trainNo": "22710",
+    "trainName": "AMB Andaura Hazur Sahib Nanded Weekly Super Fast Express",
+    "from": "Amb Andaura",
+    "to": "Hazur Sahib Nanded"
+  },
+  {
+    "trainNo": "22448",
+    "trainName": "AMB Andaura New Delhi Vande Bharat Express",
+    "from": "Amb Andaura",
+    "to": "New Delhi"
+  },
+  {
+    "trainNo": "64564",
+    "trainName": "AMB Andaura Raipur Haryana MEMU",
+    "from": "Amb Andaura",
+    "to": "Raipur Haryana Junction"
+  },
+  {
+    "trainNo": "54551",
+    "trainName": "Ambala Cantt Bathinda Passenger",
+    "from": "Ambala Cantonment",
+    "to": "Bathinda Junction"
+  },
+  {
+    "trainNo": "74991",
+    "trainName": "Ambala Cantt Daulatpur Chowk  DEMU",
+    "from": "Ambala Cantonment",
+    "to": "Daulatpur Chowk"
+  },
+  {
+    "trainNo": "54553",
+    "trainName": "Ambala Cantt Dhuri Passenger",
+    "from": "Ambala Cantonment",
+    "to": "Dhuri Junction"
+  },
+  {
+    "trainNo": "74645",
+    "trainName": "Ambala Cantt Jalandhar City  DEMU",
+    "from": "Ambala Cantonment",
+    "to": "Jalandhar City Junction"
+  },
+  {
+    "trainNo": "54531",
+    "trainName": "Ambala Cantt Kalka Passenger",
+    "from": "Ambala Cantonment",
+    "to": "Kalka"
+  },
+  {
+    "trainNo": "64482",
+    "trainName": "Ambala Cantt Kurukshetra MEMU",
+    "from": "Ambala Cantonment",
+    "to": "Kurukshetra Junction"
+  },
+  {
+    "trainNo": "64546",
+    "trainName": "Ambala Cantt Kurukshetra MEMU",
+    "from": "Ambala Cantonment",
+    "to": "Kurukshetra Junction"
+  },
+  {
+    "trainNo": "64548",
+    "trainName": "Ambala Cantt Kurukshetra MEMU",
+    "from": "Ambala Cantonment",
+    "to": "Kurukshetra Junction"
+  },
+  {
+    "trainNo": "64521",
+    "trainName": "Ambala Cantt Ludhiana MEMU",
+    "from": "Ambala Cantonment",
+    "to": "Ludhiana Junction"
+  },
+  {
+    "trainNo": "64523",
+    "trainName": "Ambala Cantt Ludhiana MEMU",
+    "from": "Ambala Cantonment",
+    "to": "Ludhiana Junction"
+  },
+  {
+    "trainNo": "64515",
+    "trainName": "Ambala Cantt Nangal Dam MEMU",
+    "from": "Ambala Cantonment",
+    "to": "Nangal Dam"
+  },
+  {
+    "trainNo": "64517",
+    "trainName": "Ambala Cantt Nangal Dam MEMU",
+    "from": "Ambala Cantonment",
+    "to": "Nangal Dam"
+  },
+  {
+    "trainNo": "64532",
+    "trainName": "Ambala Cantt Panipat MEMU",
+    "from": "Ambala Cantonment",
+    "to": "Panipat Junction"
+  },
+  {
+    "trainNo": "54557",
+    "trainName": "Ambala Cantt Patiala Passenger",
+    "from": "Ambala Cantonment",
+    "to": "Patiala"
+  },
+  {
+    "trainNo": "64502",
+    "trainName": "Ambala Cantt Saharanpur MEMU",
+    "from": "Ambala Cantonment",
+    "to": "Saharanpur Junction"
+  },
+  {
+    "trainNo": "64504",
+    "trainName": "Ambala Cantt Saharanpur MEMU",
+    "from": "Ambala Cantonment",
+    "to": "Saharanpur Junction"
+  },
+  {
+    "trainNo": "14736",
+    "trainName": "Ambala Cantt Shri Ganganagar Express",
+    "from": "Ambala Cantonment",
+    "to": "Shri Ganganagar Junction"
+  },
+  {
+    "trainNo": "14525",
+    "trainName": "Ambala Cantt Shri Ganganagar Intercity Express",
+    "from": "Ambala Cantonment",
+    "to": "Shri Ganganagar Junction"
+  },
+  {
+    "trainNo": "14522",
+    "trainName": "Ambala Cantt. Delhi Intercity Express",
+    "from": "Ambala Cantonment",
+    "to": "Delhi Junction"
+  },
+  {
+    "trainNo": "68758",
+    "trainName": "Ambikapur Anuppur Memu",
+    "from": "Ambikapur",
+    "to": "Anuppur Junction"
+  },
+  {
+    "trainNo": "08242",
+    "trainName": "Ambikapur Durg Covid 19 Special",
+    "from": "Madgaon Junction",
+    "to": "Bilaspur Junction"
+  },
+  {
+    "trainNo": "18242",
+    "trainName": "Ambikapur Durg Express",
+    "from": "Ambikapur",
+    "to": "Durg Junction"
+  },
+  {
+    "trainNo": "22407",
+    "trainName": "Ambikapur Hazrat Nizamuddin Super Fast Express",
+    "from": "Ambikapur",
+    "to": "Hazrat Nizamuddin"
+  },
+  {
+    "trainNo": "11266",
+    "trainName": "Ambikapur Jabalpur Intercity Express",
+    "from": "Ambikapur",
+    "to": "Jabalpur Junction"
+  },
+  {
+    "trainNo": "18756",
+    "trainName": "Ambikapur Shahdol Express",
+    "from": "Ambikapur",
+    "to": "Shahdol"
+  },
+  {
+    "trainNo": "68750",
+    "trainName": "Ambikapur Shahdol MEMU",
+    "from": "Ambikapur",
+    "to": "Shahdol"
+  },
+  {
+    "trainNo": "75249",
+    "trainName": "Amha Pipra Saharsa Passenger",
+    "from": "Triveniganj",
+    "to": "Saharsa Junction"
+  },
+  {
+    "trainNo": "61123",
+    "trainName": "Amla Chhindwara MEMU",
+    "from": "Amla Junction",
+    "to": "Chhindwara Junction"
+  },
+  {
+    "trainNo": "61125",
+    "trainName": "Amla Chhindwara MEMU",
+    "from": "Amla Junction",
+    "to": "Chhindwara Junction"
+  },
+  {
+    "trainNo": "61121",
+    "trainName": "Amla Itarsi MEMU",
+    "from": "Amla Junction",
+    "to": "Itarsi Junction"
+  },
+  {
+    "trainNo": "61118",
+    "trainName": "Amla Nagpur MEMU",
+    "from": "Amla Junction",
+    "to": "Nagpur Junction"
+  },
+  {
+    "trainNo": "61120",
+    "trainName": "Amla Nagpur MEMU",
+    "from": "Amla Junction",
+    "to": "Nagpur Junction"
+  },
+  {
+    "trainNo": "15707",
+    "trainName": "Amrapali Express",
+    "from": "Katihar Junction",
+    "to": "Amritsar Junction"
+  },
+  {
+    "trainNo": "14701",
+    "trainName": "Amrapur Aravali Express",
+    "from": "Shri Ganganagar Junction",
+    "to": "Bandra Terminus"
+  },
+  {
+    "trainNo": "14702",
+    "trainName": "Amrapur Aravali Express",
+    "from": "Bandra Terminus",
+    "to": "Shri Ganganagar Junction"
+  },
+  {
+    "trainNo": "12119",
+    "trainName": "Amravati Ajni Intercity Super Fast Express",
+    "from": "Amravati Terminal",
+    "to": "Ajni"
+  },
+  {
+    "trainNo": "61112",
+    "trainName": "Amravati Badnera MEMU",
+    "from": "Amravati Terminal",
+    "to": "Badnera Junction"
+  },
+  {
+    "trainNo": "61114",
+    "trainName": "Amravati Badnera MEMU",
+    "from": "Amravati Terminal",
+    "to": "Badnera Junction"
+  },
+  {
+    "trainNo": "61116",
+    "trainName": "Amravati Badnera MEMU",
+    "from": "Amravati Terminal",
+    "to": "Badnera Junction"
+  },
+  {
+    "trainNo": "12159",
+    "trainName": "Amravati Jabalpur Super Fast Express",
+    "from": "Amravati Terminal",
+    "to": "Jabalpur Junction"
+  },
+  {
+    "trainNo": "12112",
+    "trainName": "Amravati Mumbai CSMT Super Fast Express",
+    "from": "Amravati Terminal",
+    "to": "Chhatrapati Shivaji Maharaj Terminus"
+  },
+  {
+    "trainNo": "22118",
+    "trainName": "Amravati Pune AC Super Fast Express",
+    "from": "Amravati Terminal",
+    "to": "Pune Junction"
+  },
+  {
+    "trainNo": "11406",
+    "trainName": "Amravati Pune Express",
+    "from": "Amravati Terminal",
+    "to": "Pune Junction"
+  },
+  {
+    "trainNo": "11026",
+    "trainName": "Amravati Pune Express",
+    "from": "Amravati Terminal",
+    "to": "Pune Junction"
+  },
+  {
+    "trainNo": "20926",
+    "trainName": "Amravati Surat Super Fast Express",
+    "from": "Amravati Terminal",
+    "to": "Surat"
+  },
+  {
+    "trainNo": "12766",
+    "trainName": "Amravati Tirupati Super Fast Express",
+    "from": "Amravati Terminal",
+    "to": "Tirupati"
+  },
+  {
+    "trainNo": "61107",
+    "trainName": "Amravati Wardha MEMU",
+    "from": "Amravati Terminal",
+    "to": "Wardha Junction"
+  },
+  {
+    "trainNo": "52955",
+    "trainName": "Amreli Junagadh MG Passenger",
+    "from": "Veraval Junction",
+    "to": "Junagadh Junction"
+  },
+  {
+    "trainNo": "52930",
+    "trainName": "Amreli Veraval MG Passenger",
+    "from": "Junagadh Junction",
+    "to": "Veraval Junction"
+  },
+  {
+    "trainNo": "52946",
+    "trainName": "Amreli Veraval MG Passenger",
+    "from": "Junagadh Junction",
+    "to": "Veraval Junction"
+  },
+  {
+    "trainNo": "19623",
+    "trainName": "Amrit Bharat Express",
+    "from": "Madar Junction",
+    "to": "Darbhanga Junction"
+  },
+  {
+    "trainNo": "19624",
+    "trainName": "Amrit Bharat Express",
+    "from": "Darbhanga Junction",
+    "to": "Madar Junction"
+  },
+  {
+    "trainNo": "16343",
+    "trainName": "Amritha Express",
+    "from": "Trivandrum Central",
+    "to": "Rameswaram"
+  },
+  {
+    "trainNo": "19612",
+    "trainName": "Amritsar Ajmer Express",
+    "from": "Amritsar Junction",
+    "to": "Ajmer Junction"
+  },
+  {
+    "trainNo": "19614",
+    "trainName": "Amritsar Ajmer Express",
+    "from": "Amritsar Junction",
+    "to": "Ajmer Junction"
+  },
+  {
+    "trainNo": "74661",
+    "trainName": "Amritsar Atari  DEMU",
+    "from": "Amritsar Junction",
+    "to": "Atari Shyam Singh"
+  },
+  {
+    "trainNo": "74663",
+    "trainName": "Amritsar Atari  DEMU",
+    "from": "Amritsar Junction",
+    "to": "Atari Shyam Singh"
+  },
+  {
+    "trainNo": "14720",
+    "trainName": "Amritsar Bikaner Weekly Express",
+    "from": "Amritsar Junction",
+    "to": "Bikaner Junction"
+  },
+  {
+    "trainNo": "14542",
+    "trainName": "Amritsar Chandigarh Express",
+    "from": "Amritsar Junction",
+    "to": "Chandigarh Junction"
+  },
+  {
+    "trainNo": "12412",
+    "trainName": "Amritsar Chandigarh Intercity Express",
+    "from": "Amritsar Junction",
+    "to": "Chandigarh Junction"
+  },
+  {
+    "trainNo": "14632",
+    "trainName": "Amritsar Dehradun Express",
+    "from": "Amritsar Junction",
+    "to": "Dehradun"
+  },
+  {
+    "trainNo": "22488",
+    "trainName": "Amritsar Delhi Vande Bharat Express",
+    "from": "Amritsar Junction",
+    "to": "Delhi Junction"
+  },
+  {
+    "trainNo": "74651",
+    "trainName": "Amritsar Dera Baba Nanak  DEMU",
+    "from": "Amritsar Junction",
+    "to": "Dera Baba Nanak"
+  },
+  {
+    "trainNo": "74655",
+    "trainName": "Amritsar Dera Baba Nanak  DEMU",
+    "from": "Amritsar Junction",
+    "to": "Dera Baba Nanak"
+  },
+  {
+    "trainNo": "22424",
+    "trainName": "Amritsar Gorakhpur Jansadharan Super Fast Express",
+    "from": "Amritsar Junction",
+    "to": "Gorakhpur Junction"
+  },
+  {
+    "trainNo": "12054",
+    "trainName": "Amritsar Haridwar Jan Shatabdi Express",
+    "from": "Amritsar Junction",
+    "to": "Haridwar"
+  },
+  {
+    "trainNo": "12422",
+    "trainName": "Amritsar Hazur Sahib Nanded Super Fast Express",
+    "from": "Amritsar Junction",
+    "to": "Hazur Sahib Nanded"
+  },
+  {
+    "trainNo": "14654",
+    "trainName": "Amritsar Hisar Express",
+    "from": "Amritsar Junction",
+    "to": "Hisar Junction"
+  },
+  {
+    "trainNo": "13006",
+    "trainName": "Amritsar Howrah Mail",
+    "from": "Amritsar Junction",
+    "to": "Howrah Junction"
+  },
+  {
+    "trainNo": "19326",
+    "trainName": "Amritsar Indore Express",
+    "from": "Amritsar Junction",
+    "to": "Indore Junction"
+  },
+  {
+    "trainNo": "74644",
+    "trainName": "Amritsar Jalandhar City  DEMU",
+    "from": "Amritsar Junction",
+    "to": "Jalandhar City Junction"
+  },
+  {
+    "trainNo": "04652",
+    "trainName": "Amritsar Jaynagar Clone Special",
+    "from": "Amritsar Junction",
+    "to": "Jaynagar"
+  },
+  {
+    "trainNo": "22446",
+    "trainName": "Amritsar Kanpur Weekly Super Fast Express",
+    "from": "Amritsar Junction",
+    "to": "Kanpur Central"
+  },
+  {
+    "trainNo": "15708",
+    "trainName": "Amritsar Katihar Amrapali Express",
+    "from": "Amritsar Junction",
+    "to": "Katihar Junction"
+  },
+  {
+    "trainNo": "05733",
+    "trainName": "Amritsar Katihar Special",
+    "from": "Amritsar Junction",
+    "to": "Kishanganj"
+  },
+  {
+    "trainNo": "74682",
+    "trainName": "Amritsar Khem Karan  DEMU",
+    "from": "Amritsar Junction",
+    "to": "Khem Karan"
+  },
+  {
+    "trainNo": "74684",
+    "trainName": "Amritsar Khem Karan  DEMU",
+    "from": "Amritsar Junction",
+    "to": "Khem Karan"
+  },
+  {
+    "trainNo": "15015",
+    "trainName": "Amritsar Lalkuan Weekly Express",
+    "from": "Amritsar Junction",
+    "to": "Lal Kuan Junction"
+  },
+  {
+    "trainNo": "14616",
+    "trainName": "Amritsar Lalkuan Weekly Express",
+    "from": "Amritsar Junction",
+    "to": "Lal Kuan Junction"
+  },
+  {
+    "trainNo": "11058",
+    "trainName": "Amritsar Mumbai CSMT Express",
+    "from": "Amritsar Junction",
+    "to": "Chhatrapati Shivaji Maharaj Terminus"
+  },
+  {
+    "trainNo": "22126",
+    "trainName": "Amritsar Nagpur AC Super Fast Express",
+    "from": "Amritsar Junction",
+    "to": "Nagpur Junction"
+  },
+  {
+    "trainNo": "12716",
+    "trainName": "Amritsar Nanded Sachkhand Express",
+    "from": "Amritsar Junction",
+    "to": "Hazur Sahib Nanded"
+  },
+  {
+    "trainNo": "14505",
+    "trainName": "Amritsar Nangal Dam Express",
+    "from": "Amritsar Junction",
+    "to": "Nangal Dam"
+  },
+  {
+    "trainNo": "14680",
+    "trainName": "Amritsar New Delhi Intercity Express",
+    "from": "Amritsar Junction",
+    "to": "Delhi Junction"
+  },
+  {
+    "trainNo": "12014",
+    "trainName": "Amritsar New Delhi Shatabdi Express",
+    "from": "Amritsar Junction",
+    "to": "New Delhi"
+  },
+  {
+    "trainNo": "12032",
+    "trainName": "Amritsar New Delhi Shatabdi Express",
+    "from": "Amritsar Junction",
+    "to": "New Delhi"
+  },
+  {
+    "trainNo": "12030",
+    "trainName": "Amritsar New Delhi Swarna Jayanti Shatabdi Express",
+    "from": "Amritsar Junction",
+    "to": "New Delhi"
+  },
+  {
+    "trainNo": "04654",
+    "trainName": "Amritsar New Jalpaiguri Clone Super Fast Special",
+    "from": "Amritsar Junction",
+    "to": "New Jalpaiguri Junction"
+  },
+  {
+    "trainNo": "12408",
+    "trainName": "Amritsar New Jalpaiguri Karmabhoomi Express",
+    "from": "Amritsar Junction",
+    "to": "New Jalpaiguri Junction"
+  },
+  {
+    "trainNo": "15934",
+    "trainName": "Amritsar New Tinsukia Express",
+    "from": "Amritsar Junction",
+    "to": "New Tinsukia Junction"
+  },
+  {
+    "trainNo": "74671",
+    "trainName": "Amritsar Pathankot  DEMU",
+    "from": "Amritsar Junction",
+    "to": "Pathankot Junction"
+  },
+  {
+    "trainNo": "74675",
+    "trainName": "Amritsar Pathankot  DEMU",
+    "from": "Amritsar Junction",
+    "to": "Pathankot Junction"
+  },
+  {
+    "trainNo": "04659",
+    "trainName": "Amritsar Pathankot Express Special",
+    "from": "Katihar Junction",
+    "to": "Ludhiana Junction"
+  },
+  {
+    "trainNo": "54611",
+    "trainName": "Amritsar Pathankot Passenger",
+    "from": "Amritsar Junction",
+    "to": "Pathankot Junction"
+  },
+  {
+    "trainNo": "54613",
+    "trainName": "Amritsar Pathankot Passenger",
+    "from": "Amritsar Junction",
+    "to": "Pathankot Junction"
+  },
+  {
+    "trainNo": "54615",
+    "trainName": "Amritsar Pathankot Passenger",
+    "from": "Amritsar Junction",
+    "to": "Pathankot Junction"
+  },
+  {
+    "trainNo": "14618",
+    "trainName": "Amritsar Purnia Court Jan Sewa Express",
+    "from": "Amritsar Junction",
+    "to": "Purnia Court"
+  },
+  {
+    "trainNo": "74691",
+    "trainName": "Amritsar Qadian  DEMU",
+    "from": "Amritsar Junction",
+    "to": "Qadian"
+  },
+  {
+    "trainNo": "12204",
+    "trainName": "Amritsar Saharsa Garib Rath Express",
+    "from": "Amritsar Junction",
+    "to": "Saharsa Junction"
+  },
+  {
+    "trainNo": "14604",
+    "trainName": "Amritsar Saharsa Jansadharan Express",
+    "from": "Amritsar Junction",
+    "to": "Narpatganj"
+  },
+  {
+    "trainNo": "15532",
+    "trainName": "Amritsar Saharsa Jansadharan Express",
+    "from": "Amritsar Junction",
+    "to": "Saharsa Junction"
+  },
+  {
+    "trainNo": "04618",
+    "trainName": "Amritsar Saharsa Special",
+    "from": "Amritsar Junction",
+    "to": "Saharsa Junction"
+  },
+  {
+    "trainNo": "12380",
+    "trainName": "Amritsar Sealdah Jallianwala Bagh Express",
+    "from": "Amritsar Junction",
+    "to": "Sealdah"
+  },
+  {
+    "trainNo": "26405",
+    "trainName": "Amritsar SMVD Katra Vande Bharat Express",
+    "from": "Amritsar Junction",
+    "to": "Shri Mata Vaishno Devi Katra"
+  },
+  {
+    "trainNo": "18104",
+    "trainName": "Amritsar Tatanagar Jallianwala Bagh Express",
+    "from": "Amritsar Junction",
+    "to": "Tatanagar Junction"
+  },
+  {
+    "trainNo": "12484",
+    "trainName": "Amritsar Thiruvananthapuram North Weekly Super Fast Express",
+    "from": "Amritsar Junction",
+    "to": "Thiruvananthapuram North"
+  },
+  {
+    "trainNo": "07036",
+    "trainName": "Anakapalle Charlapalli Festival Special",
+    "from": "Anakapalle",
+    "to": "Charlapalli"
+  },
+  {
+    "trainNo": "07478",
+    "trainName": "Anakapalle Charlapalli Sankranthi Special",
+    "from": "Anakapalle",
+    "to": "Charlapalli"
+  },
+  {
+    "trainNo": "07056",
+    "trainName": "Anakapalle Kacheguda Festival Special",
+    "from": "Anakapalle",
+    "to": "Secunderabad Junction"
+  },
+  {
+    "trainNo": "07060",
+    "trainName": "Anakapalle Secunderabad Festival Special",
+    "from": "Anakapalle",
+    "to": "Secunderabad Junction"
+  },
+  {
+    "trainNo": "07042",
+    "trainName": "Anakapalle Secunderabad Special",
+    "from": "Anakapalle",
+    "to": "Secunderabad Junction"
+  },
+  {
+    "trainNo": "01478",
+    "trainName": "Anakapalle Solapur Special",
+    "from": "Anakapalle",
+    "to": "Solapur Junction"
+  },
+  {
+    "trainNo": "07482",
+    "trainName": "Anakapalle Tirupati AC Festival Special",
+    "from": "Charlapalli",
+    "to": "Tirupati"
+  },
+  {
+    "trainNo": "69176",
+    "trainName": "Anand Bharuch Memu",
+    "from": "Anand Junction",
+    "to": "Bharuch Junction"
+  },
+  {
+    "trainNo": "69133",
+    "trainName": "Anand Dakor MEMU",
+    "from": "Anand Junction",
+    "to": "Dakor"
+  },
+  {
+    "trainNo": "69135",
+    "trainName": "Anand Dakor MEMU",
+    "from": "Anand Junction",
+    "to": "Dakor"
+  },
+  {
+    "trainNo": "69191",
+    "trainName": "Anand Gandhinagar Capital MEMU",
+    "from": "Anand Junction",
+    "to": "Gandhinagar Capital"
+  },
+  {
+    "trainNo": "69123",
+    "trainName": "Anand Godhra MEMU",
+    "from": "Anand Junction",
+    "to": "Godhra Junction"
+  },
+  {
+    "trainNo": "69125",
+    "trainName": "Anand Godhra MEMU",
+    "from": "Anand Junction",
+    "to": "Godhra Junction"
+  },
+  {
+    "trainNo": "69145",
+    "trainName": "Anand Godhra MEMU",
+    "from": "Anand Junction",
+    "to": "Godhra Junction"
+  },
+  {
+    "trainNo": "69147",
+    "trainName": "Anand Godhra MEMU",
+    "from": "Anand Junction",
+    "to": "Godhra Junction"
+  },
+  {
+    "trainNo": "69189",
+    "trainName": "Anand Godhra MEMU",
+    "from": "Anand Junction",
+    "to": "Godhra Junction"
+  },
+  {
+    "trainNo": "69215",
+    "trainName": "Anand Khambhat MEMU",
+    "from": "Anand Junction",
+    "to": "Khambhat"
+  },
+  {
+    "trainNo": "69217",
+    "trainName": "Anand Khambhat MEMU",
+    "from": "Anand Junction",
+    "to": "Khambhat"
+  },
+  {
+    "trainNo": "69219",
+    "trainName": "Anand Khambhat MEMU",
+    "from": "Anand Junction",
+    "to": "Khambhat"
+  },
+  {
+    "trainNo": "69221",
+    "trainName": "Anand Khambhat MEMU",
+    "from": "Anand Junction",
+    "to": "Khambhat"
+  },
+  {
+    "trainNo": "69223",
+    "trainName": "Anand Khambhat MEMU",
+    "from": "Anand Junction",
+    "to": "Khambhat"
+  },
+  {
+    "trainNo": "69225",
+    "trainName": "Anand Khambhat MEMU",
+    "from": "Anand Junction",
+    "to": "Khambhat"
+  },
+  {
+    "trainNo": "69227",
+    "trainName": "Anand Khambhat MEMU",
+    "from": "Anand Junction",
+    "to": "Khambhat"
+  },
+  {
+    "trainNo": "69229",
+    "trainName": "Anand Khambhat MEMU",
+    "from": "Anand Junction",
+    "to": "Khambhat"
+  },
+  {
+    "trainNo": "09429",
+    "trainName": "Anand Khambhat MEMU Special",
+    "from": "Sabarmati Bg",
+    "to": "Gorakhpur Junction"
+  },
+  {
+    "trainNo": "69104",
+    "trainName": "Anand Vadodara MEMU",
+    "from": "Anand Junction",
+    "to": "Vadodara Junction"
+  },
+  {
+    "trainNo": "69129",
+    "trainName": "Anand Vatva MEMU",
+    "from": "Anand Junction",
+    "to": "Vatva"
+  },
+  {
+    "trainNo": "02802",
+    "trainName": "Anand Vihar Bhubaneshwar Super Fast Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Bhubaneswar"
+  },
+  {
+    "trainNo": "14012",
+    "trainName": "Anand Vihar Radhikapur Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Radhikapur"
+  },
+  {
+    "trainNo": "20502",
+    "trainName": "Anand Vihar Terminal Agartala Tejas Rajdhani Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Agartala"
+  },
+  {
+    "trainNo": "04214",
+    "trainName": "Anand Vihar Terminal Ayodhya Cantt Summer Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Ayodhya Cantonment"
+  },
+  {
+    "trainNo": "22426",
+    "trainName": "Anand Vihar Terminal Ayodhya Cantt Vande Bharat Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Ayodhya Cantonment"
+  },
+  {
+    "trainNo": "04056",
+    "trainName": "Anand Vihar Terminal Ballia Clone Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Ballia"
+  },
+  {
+    "trainNo": "05038",
+    "trainName": "Anand Vihar Terminal Banaras AC Festival Special",
+    "from": "Panvel Junction",
+    "to": "Gomti Nagar"
+  },
+  {
+    "trainNo": "22542",
+    "trainName": "Anand Vihar Terminal Banaras Garib Rath Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Banaras"
+  },
+  {
+    "trainNo": "15568",
+    "trainName": "Anand Vihar Terminal Bapudham Motihari Amrit Bharat Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Bapudham Motihari"
+  },
+  {
+    "trainNo": "04020",
+    "trainName": "Anand Vihar Terminal Barauni Summer Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Barauni Junction"
+  },
+  {
+    "trainNo": "22406",
+    "trainName": "Anand Vihar Terminal Bhagalpur Garib Rath Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Bhagalpur Junction"
+  },
+  {
+    "trainNo": "04412",
+    "trainName": "Anand Vihar Terminal Bhagalpur Summer Special",
+    "from": "Hazrat Nizamuddin",
+    "to": "Virangana Lakshmibai Jhansi Junction"
+  },
+  {
+    "trainNo": "04438",
+    "trainName": "Anand Vihar Terminal Bhubaneswar One Way Mahakumbh Special",
+    "from": "New Delhi",
+    "to": "Rajendra Nagar Terminal (Patna)"
+  },
+  {
+    "trainNo": "22806",
+    "trainName": "Anand Vihar Terminal Bhubaneswar Weekly Super Fast Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Bhubaneswar"
+  },
+  {
+    "trainNo": "05114",
+    "trainName": "Anand Vihar Terminal Chhapra Summer Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Chhapra Junction"
+  },
+  {
+    "trainNo": "13258",
+    "trainName": "Anand Vihar Terminal Danapur Jan Sadharan Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Danapur"
+  },
+  {
+    "trainNo": "15558",
+    "trainName": "Anand Vihar Terminal Darbhanga Amrit Bharat Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Darbhanga Junction"
+  },
+  {
+    "trainNo": "22457",
+    "trainName": "Anand Vihar Terminal Dehradun Vande Bharat Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Dehradun"
+  },
+  {
+    "trainNo": "22410",
+    "trainName": "Anand Vihar Terminal Gaya Garib Rath Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Gaya Junction"
+  },
+  {
+    "trainNo": "12572",
+    "trainName": "Anand Vihar Terminal Gorakhpur Humsafar Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Gorakhpur Junction"
+  },
+  {
+    "trainNo": "12596",
+    "trainName": "Anand Vihar Terminal Gorakhpur Humsafar Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Gorakhpur Junction"
+  },
+  {
+    "trainNo": "15058",
+    "trainName": "Anand Vihar Terminal Gorakhpur Weekly Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Gorakhpur Junction"
+  },
+  {
+    "trainNo": "12444",
+    "trainName": "Anand Vihar Terminal Haldia Super Fast Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Haldia"
+  },
+  {
+    "trainNo": "12436",
+    "trainName": "Anand Vihar Terminal Jaynagar Garib Rath Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Jaynagar"
+  },
+  {
+    "trainNo": "15622",
+    "trainName": "Anand Vihar Terminal Kamakhya Weekly Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Kamakhya Junction"
+  },
+  {
+    "trainNo": "14152",
+    "trainName": "Anand Vihar Terminal Kanpur Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Kanpur Central"
+  },
+  {
+    "trainNo": "14089",
+    "trainName": "Anand Vihar Terminal Kotdwar Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Kotdwar"
+  },
+  {
+    "trainNo": "15060",
+    "trainName": "Anand Vihar Terminal Lalkuan Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Lal Kuan Junction"
+  },
+  {
+    "trainNo": "12584",
+    "trainName": "Anand Vihar Terminal Lucknow Junction AC Double Decker Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Lucknow Junction"
+  },
+  {
+    "trainNo": "12236",
+    "trainName": "Anand Vihar Terminal Madhupur Humsafar Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Madhupur Junction"
+  },
+  {
+    "trainNo": "13430",
+    "trainName": "Anand Vihar Terminal Malda Weekly Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Malda Town"
+  },
+  {
+    "trainNo": "15026",
+    "trainName": "Anand Vihar Terminal Mau Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Mau Junction"
+  },
+  {
+    "trainNo": "22540",
+    "trainName": "Anand Vihar Terminal Mau Super Fast Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Mau Junction"
+  },
+  {
+    "trainNo": "01676",
+    "trainName": "Anand Vihar Terminal Muzaffarpur Festival Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Muzaffarpur Junction"
+  },
+  {
+    "trainNo": "12212",
+    "trainName": "Anand Vihar Terminal Muzaffarpur Garib Rath Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Muzaffarpur Junction"
+  },
+  {
+    "trainNo": "04030",
+    "trainName": "Anand Vihar Terminal Muzaffarpur Summer Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Muzaffarpur Junction"
+  },
+  {
+    "trainNo": "04018",
+    "trainName": "Anand Vihar Terminal Muzaffarpur Summer Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Muzaffarpur Junction"
+  },
+  {
+    "trainNo": "12524",
+    "trainName": "Anand Vihar Terminal New Jalpaiguri Super Fast Express",
+    "from": "Anand Vihar Terminus",
+    "to": "New Jalpaiguri Junction"
+  },
+  {
+    "trainNo": "22438",
+    "trainName": "Anand Vihar Terminal Prayagraj Humsafar Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Prayagraj Junction"
+  },
+  {
+    "trainNo": "04436",
+    "trainName": "Anand Vihar Terminal Puri One Way Mahakumbh Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Bhagalpur Junction"
+  },
+  {
+    "trainNo": "18428",
+    "trainName": "Anand Vihar Terminal Puri Weekly Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Puri"
+  },
+  {
+    "trainNo": "03222",
+    "trainName": "Anand Vihar Terminal Rajgir Festival Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Rajgir"
+  },
+  {
+    "trainNo": "14018",
+    "trainName": "Anand Vihar Terminal Raxaul Sadbhavana Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Raxaul Junction"
+  },
+  {
+    "trainNo": "14008",
+    "trainName": "Anand Vihar Terminal Raxaul Sadbhavana Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Raxaul Junction"
+  },
+  {
+    "trainNo": "14016",
+    "trainName": "Anand Vihar Terminal Raxaul Sadbhavana Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Raxaul Junction"
+  },
+  {
+    "trainNo": "12428",
+    "trainName": "Anand Vihar Terminal Rewa Super Fast Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Rewa"
+  },
+  {
+    "trainNo": "05578",
+    "trainName": "Anand Vihar Terminal Saharsa Garib Rath Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Saharsa Junction"
+  },
+  {
+    "trainNo": "15530",
+    "trainName": "Anand Vihar Terminal Saharsa Jan Sadharan Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Saharsa Junction"
+  },
+  {
+    "trainNo": "20508",
+    "trainName": "Anand Vihar Terminal Sairang Rajdhani Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Sairang"
+  },
+  {
+    "trainNo": "22858",
+    "trainName": "Anand Vihar Terminal Santragachi Weekly Super Fast Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Santragachi Junction"
+  },
+  {
+    "trainNo": "02058",
+    "trainName": "Anand Vihar Terminal Silchar One Way AC Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Silchar"
+  },
+  {
+    "trainNo": "14014",
+    "trainName": "Anand Vihar Terminal Sultanpur Sadbhavana Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Sultanpur Junction"
+  },
+  {
+    "trainNo": "05530",
+    "trainName": "Anand Viharterminal Darbhanga Chhath Puja Special",
+    "from": "Anand Vihar Terminus",
+    "to": "Darbhanga Junction"
+  },
+  {
+    "trainNo": "04512",
+    "trainName": "Anandpur Sahib Special",
+    "from": "Ambala Cantonment",
+    "to": "Katihar Junction"
+  },
+  {
+    "trainNo": "66560",
+    "trainName": "Anantapur KSR Bengaluru MEMU",
+    "from": "Anantapur",
+    "to": "KSR Bengaluru City Junction"
+  },
+  {
+    "trainNo": "20635",
+    "trainName": "Ananthapuri Superfast Express",
+    "from": "Chennai Egmore",
+    "to": "Kollam Junction"
+  },
+  {
+    "trainNo": "20636",
+    "trainName": "Ananthapuri Superfast Express",
+    "from": "Kollam Junction",
+    "to": "Chennai Egmore"
+  },
+  {
+    "trainNo": "12315",
+    "trainName": "Ananya Express",
+    "from": "Kolkata",
+    "to": "Udaipur City"
+  },
+  {
+    "trainNo": "63550",
+    "trainName": "Andal Barddhaman MEMU",
+    "from": "Andal Junction",
+    "to": "Barddhaman Junction"
+  },
+  {
+    "trainNo": "63529",
+    "trainName": "Andal Rampurhat Memu",
+    "from": "Andal Junction",
+    "to": "Rampur Hat Junction"
+  },
+  {
+    "trainNo": "63531",
+    "trainName": "Andal Sainthia Memu",
+    "from": "Andal Junction",
+    "to": "Sainthia Junction"
+  },
+  {
+    "trainNo": "63533",
+    "trainName": "Andal Sainthia Memu",
+    "from": "Andal Junction",
+    "to": "Sainthia Junction"
+  },
+  {
+    "trainNo": "63535",
+    "trainName": "Andal Sainthia Memu",
+    "from": "Andal Junction",
+    "to": "Sainthia Junction"
+  },
+  {
+    "trainNo": "63537",
+    "trainName": "Andal Sainthia Memu",
+    "from": "Andal Junction",
+    "to": "Sainthia Junction"
+  },
+  {
+    "trainNo": "16032",
+    "trainName": "Andaman Express",
+    "from": "Shri Mata Vaishno Devi Katra",
+    "to": "Puratchi Thalaivar Dr. MGR Central"
+  },
+  {
+    "trainNo": "16031",
+    "trainName": "Andaman Express",
+    "from": "Puratchi Thalaivar Dr. MGR Central",
+    "to": "Shri Mata Vaishno Devi Katra"
+  },
+  {
+    "trainNo": "20805",
+    "trainName": "Andhra Pradesh Express",
+    "from": "Visakhapatnam Junction",
+    "to": "New Delhi"
+  },
+  {
+    "trainNo": "20806",
+    "trainName": "Andhra Pradesh Express",
+    "from": "New Delhi",
+    "to": "Visakhapatnam Junction"
+  },
+  {
+    "trainNo": "12707",
+    "trainName": "Andhra Pradesh Sampark Kranti Express",
+    "from": "Tirupati",
+    "to": "Hazrat Nizamuddin"
+  },
+  {
+    "trainNo": "12708",
+    "trainName": "Andhra Pradesh Sampark Kranti Express",
+    "from": "Hazrat Nizamuddin",
+    "to": "Tirupati"
+  },
+  {
+    "trainNo": "12253",
+    "trainName": "Anga Express",
+    "from": "Sir Mokshagundam Visvesvaraya Terminal",
+    "to": "Bhagalpur Junction"
+  },
+  {
+    "trainNo": "02254",
+    "trainName": "Anga Super Fast Special Fare Special",
+    "from": "New Delhi",
+    "to": "Patna Junction"
+  },
+  {
+    "trainNo": "68421",
+    "trainName": "Angul Puri Fast MEMU",
+    "from": "Angul",
+    "to": "Puri"
+  },
+  {
+    "trainNo": "08019",
+    "trainName": "Angul Puri Rath Yatra MEMU Special",
+    "from": "Angul",
+    "to": "Puri"
+  },
+  {
+    "trainNo": "08433",
+    "trainName": "Angul Puri Special",
+    "from": "Angul",
+    "to": "Puri"
+  },
+  {
+    "trainNo": "78818",
+    "trainName": "Antagarh Durg  DEMU",
+    "from": "Antagarh",
+    "to": "Durg Junction"
+  },
+  {
+    "trainNo": "78816",
+    "trainName": "Antagarh Raipur  DEMU",
+    "from": "Antagarh",
+    "to": "Raipur Junction"
+  },
+  {
+    "trainNo": "04772",
+    "trainName": "Anupgarh Bathinda Passenger",
+    "from": "Anupgarh",
+    "to": "Bathinda Junction"
+  },
+  {
+    "trainNo": "59712",
+    "trainName": "Anupgarh Suratgarh Passenger",
+    "from": "Anupgarh",
+    "to": "Suratgarh Junction"
+  },
+  {
+    "trainNo": "59714",
+    "trainName": "Anupgarh Suratgarh Passenger",
+    "from": "Anupgarh",
+    "to": "Suratgarh Junction"
+  },
+  {
+    "trainNo": "59718",
+    "trainName": "Anupgarh Suratgarh Passenger",
+    "from": "Anupgarh",
+    "to": "Suratgarh Junction"
+  },
+  {
+    "trainNo": "51756",
+    "trainName": "Anuppur Chirimiri Passenger",
+    "from": "Anuppur Junction",
+    "to": "Chirimiri"
+  },
+  {
+    "trainNo": "68759",
+    "trainName": "Anuppur Manendragarh MEMU",
+    "from": "Anuppur Junction",
+    "to": "Manendragarh"
+  },
+  {
+    "trainNo": "22631",
+    "trainName": "Anuvrat AC Super Fast Express",
+    "from": "Madurai Junction",
+    "to": "Bikaner Junction"
+  },
+  {
+    "trainNo": "22632",
+    "trainName": "Anuvrat AC Super Fast Express",
+    "from": "Bikaner Junction",
+    "to": "Madurai Junction"
+  },
+  {
+    "trainNo": "15134",
+    "trainName": "ANVT CPR Amrit Bharat Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Chhapra Junction"
+  },
+  {
+    "trainNo": "63229",
+    "trainName": "Ara Banaras MEMU",
+    "from": "Ara Junction",
+    "to": "Banaras"
+  },
+  {
+    "trainNo": "63317",
+    "trainName": "Ara Bhabua Road MEMU",
+    "from": "Ara Junction",
+    "to": "Bhabua Road"
+  },
+  {
+    "trainNo": "13226",
+    "trainName": "Ara Jaynagar Intercity Express",
+    "from": "Ara Junction",
+    "to": "Jaynagar"
+  },
+  {
+    "trainNo": "13248",
+    "trainName": "Ara Kamakhya Capital Express",
+    "from": "Ara Junction",
+    "to": "Kamakhya Junction"
+  },
+  {
+    "trainNo": "13128",
+    "trainName": "Ara Kolkata Special",
+    "from": "Ara Junction",
+    "to": "Kolkata"
+  },
+  {
+    "trainNo": "13246",
+    "trainName": "Ara New Jalpaiguri Capital Express",
+    "from": "Ara Junction",
+    "to": "New Jalpaiguri Junction"
+  },
+  {
+    "trainNo": "63214",
+    "trainName": "Ara Patna MEMU",
+    "from": "Ara Junction",
+    "to": "Patna Junction"
+  },
+  {
+    "trainNo": "63224",
+    "trainName": "Ara Patna MEMU",
+    "from": "Ara Junction",
+    "to": "Patna Junction"
+  },
+  {
+    "trainNo": "18639",
+    "trainName": "Ara Ranchi Express",
+    "from": "Ara Junction",
+    "to": "Ranchi Junction"
+  },
+  {
+    "trainNo": "63319",
+    "trainName": "Ara Sasaram MEMU",
+    "from": "Ara Junction",
+    "to": "Sasaram Junction"
+  },
+  {
+    "trainNo": "63369",
+    "trainName": "Ara Sasaram MEMU",
+    "from": "Ara Junction",
+    "to": "Sasaram Junction"
+  },
+  {
+    "trainNo": "63371",
+    "trainName": "Ara Sasaram MEMU",
+    "from": "Ara Junction",
+    "to": "Sasaram Junction"
+  },
+  {
+    "trainNo": "63372",
+    "trainName": "Ara Sasaram Memu",
+    "from": "Sasaram Junction",
+    "to": "Ara Junction"
+  },
+  {
+    "trainNo": "56003",
+    "trainName": "Arakkonam - Chengalpattu Passenger",
+    "from": "Tirunelveli Junction",
+    "to": "Tiruchendur"
+  },
+  {
+    "trainNo": "56005",
+    "trainName": "Arakkonam Chengulpattu Passenger",
+    "from": "Ernakulam Junction",
+    "to": "Kottayam"
+  },
+  {
+    "trainNo": "66016",
+    "trainName": "Arakkonam Chennai Beach Fast MEMU",
+    "from": "Arakkonam Junction",
+    "to": "Chennai Central Suburban"
+  },
+  {
+    "trainNo": "66050",
+    "trainName": "Arakkonam Chennai MEMU",
+    "from": "Avadi",
+    "to": "Chennai Central Suburban"
+  },
+  {
+    "trainNo": "66040",
+    "trainName": "Arakkonam Chennai Memu",
+    "from": "Nellore",
+    "to": "Sullurupeta"
+  },
+  {
+    "trainNo": "07238",
+    "trainName": "Arakkonam Chennai Special",
+    "from": "Arakkonam Junction",
+    "to": "Chennai Central Suburban"
+  },
+  {
+    "trainNo": "66010",
+    "trainName": "Arakkonam Chennai Suburban Terminal Fast MEMU",
+    "from": "Arakkonam Junction",
+    "to": "Chennai Central Suburban"
+  },
+  {
+    "trainNo": "66008",
+    "trainName": "Arakkonam Chennai Suburban Terminal MEMU",
+    "from": "Arakkonam Junction",
+    "to": "Chennai Central Suburban"
+  },
+  {
+    "trainNo": "66014",
+    "trainName": "Arakkonam Chennai Suburban Terminal MEMU",
+    "from": "Arakkonam Junction",
+    "to": "Chennai Central Suburban"
+  },
+  {
+    "trainNo": "16085",
+    "trainName": "Arakkonam Jolarpettai MEMU Express",
+    "from": "Arakkonam Junction",
+    "to": "Jolarpettai Junction"
+  },
+  {
+    "trainNo": "66001",
+    "trainName": "Arakkonam Kadapa Passenger",
+    "from": "Arakkonam Junction",
+    "to": "Kadapa"
+  },
+  {
+    "trainNo": "66057",
+    "trainName": "Arakkonam Katpadi MEMU",
+    "from": "Arakkonam Junction",
+    "to": "Katpadi Junction"
+  },
+  {
+    "trainNo": "66019",
+    "trainName": "Arakkonam Salem MEMU",
+    "from": "Villupuram Junction",
+    "to": "Mayiladuturai Junction"
+  },
+  {
+    "trainNo": "16087",
+    "trainName": "Arakkonam Salem MEMU Express",
+    "from": "Arakkonam Junction",
+    "to": "Salem Junction"
+  },
+  {
+    "trainNo": "66043",
+    "trainName": "Arakkonam Tirupati MEMU",
+    "from": "Arakkonam Junction",
+    "to": "Tiruchanur"
+  },
+  {
+    "trainNo": "66049",
+    "trainName": "Arakkonam Tiruttani MEMU",
+    "from": "Arakkonam Junction",
+    "to": "Tiruttani"
+  },
+  {
+    "trainNo": "66061",
+    "trainName": "Arakkonam Vellore Cantonment Memu",
+    "from": "Arakkonam Junction",
+    "to": "Vellore Cantonment"
+  },
+  {
+    "trainNo": "66063",
+    "trainName": "Arakkonam Vellore Cantonment Memu",
+    "from": "Villupuram Junction",
+    "to": "Puducherry"
+  },
+  {
+    "trainNo": "66059",
+    "trainName": "Arakkonam Vellore Cantt MEMU",
+    "from": "Arakkonam Junction",
+    "to": "Vellore Cantonment"
+  },
+  {
+    "trainNo": "12885",
+    "trainName": "Aranyak Express",
+    "from": "Kolkata Shalimar",
+    "to": "Bhojudih Junction"
+  },
+  {
+    "trainNo": "12886",
+    "trainName": "Aranyak Express",
+    "from": "Bhojudih Junction",
+    "to": "Kolkata Shalimar"
+  },
+  {
+    "trainNo": "05701",
+    "trainName": "Arariya Court Siliguri Intercity Inaugural Special",
+    "from": "Arariya Court",
+    "to": "Siliguri Junction"
+  },
+  {
+    "trainNo": "12507",
+    "trainName": "Aronai Express",
+    "from": "Trivandrum Central",
+    "to": "Silchar"
+  },
+  {
+    "trainNo": "07266",
+    "trainName": "Arsikere Hyderabad Summer Special",
+    "from": "Vikarabad Junction",
+    "to": "Narasapur"
+  },
+  {
+    "trainNo": "56224",
+    "trainName": "Arsikere KSR Bengaluru Passenger",
+    "from": "Arsikere Junction",
+    "to": "KSR Bengaluru City Junction"
+  },
+  {
+    "trainNo": "06213",
+    "trainName": "Arsikere Mysuru Express Special",
+    "from": "KSR Bengaluru City Junction",
+    "to": "Ashokapuram"
+  },
+  {
+    "trainNo": "56267",
+    "trainName": "Arsikere Mysuru Passenger",
+    "from": "Arsikere Junction",
+    "to": "Mysuru City Junction"
+  },
+  {
+    "trainNo": "56265",
+    "trainName": "Arsikere Mysuru Passenger",
+    "from": "Arsikere Junction",
+    "to": "Mysuru City Junction"
+  },
+  {
+    "trainNo": "07202",
+    "trainName": "Arsikere Narasapur Summer Special",
+    "from": "Arsikere Junction",
+    "to": "Narasapur"
+  },
+  {
+    "trainNo": "16213",
+    "trainName": "Arsikere SSS Hubballi Express",
+    "from": "Arsikere Junction",
+    "to": "Hubballi Junction"
+  },
+  {
+    "trainNo": "22411",
+    "trainName": "Arunachal AC Super Fast Express",
+    "from": "Naharlagun",
+    "to": "Anand Vihar Terminus"
+  },
+  {
+    "trainNo": "22412",
+    "trainName": "Arunachal AC Super Fast Express",
+    "from": "Anand Vihar Terminus",
+    "to": "Naharlagun"
+  },
+  {
+    "trainNo": "68046",
+    "trainName": "Asansol Adra Memu",
+    "from": "Asansol Junction",
+    "to": "Adra Junction"
+  },
+  {
+    "trainNo": "68062",
+    "trainName": "Asansol Adra MEMU",
+    "from": "Asansol Junction",
+    "to": "Adra Junction"
+  },
+  {
+    "trainNo": "68064",
+    "trainName": "Asansol Adra MEMU",
+    "from": "Asansol Junction",
+    "to": "Adra Junction"
+  },
+  {
+    "trainNo": "68066",
+    "trainName": "Asansol Adra MEMU",
+    "from": "Asansol Junction",
+    "to": "Adra Junction"
+  },
+  {
+    "trainNo": "68068",
+    "trainName": "Asansol Adra MEMU",
+    "from": "Asansol Junction",
+    "to": "Adra Junction"
+  },
+  {
+    "trainNo": "68070",
+    "trainName": "Asansol Adra MEMU",
+    "from": "Asansol Junction",
+    "to": "Adra Junction"
+  },
+  {
+    "trainNo": "19436",
+    "trainName": "Asansol Ahmedabad Weekly Express",
+    "from": "Asansol Junction",
+    "to": "Ahmedabad Junction"
+  },
+  {
+    "trainNo": "63552",
+    "trainName": "Asansol Andal MEMU",
+    "from": "Asansol Junction",
+    "to": "Andal Junction"
+  },
+  {
+    "trainNo": "68060",
+    "trainName": "Asansol Barabhum MEMU",
+    "from": "Asansol Junction",
+    "to": "Barabhum"
+  },
+  {
+    "trainNo": "63506",
+    "trainName": "Asansol Barddhaman MEMU",
+    "from": "Asansol Junction",
+    "to": "Barddhaman Junction"
+  },
+  {
+    "trainNo": "63508",
+    "trainName": "Asansol Barddhaman MEMU",
+    "from": "Asansol Junction",
+    "to": "Barddhaman Junction"
+  },
+  {
+    "trainNo": "63512",
+    "trainName": "Asansol Barddhaman MEMU",
+    "from": "Asansol Junction",
+    "to": "Barddhaman Junction"
+  },
+  {
+    "trainNo": "63514",
+    "trainName": "Asansol Barddhaman MEMU",
+    "from": "Asansol Junction",
+    "to": "Barddhaman Junction"
+  },
+  {
+    "trainNo": "63516",
+    "trainName": "Asansol Barddhaman MEMU",
+    "from": "Asansol Junction",
+    "to": "Barddhaman Junction"
+  },
+  {
+    "trainNo": "63518",
+    "trainName": "Asansol Barddhaman MEMU",
+    "from": "Asansol Junction",
+    "to": "Barddhaman Junction"
+  },
+  {
+    "trainNo": "63522",
+    "trainName": "Asansol Barddhaman MEMU",
+    "from": "Asansol Junction",
+    "to": "Barddhaman Junction"
+  },
+  {
+    "trainNo": "63524",
+    "trainName": "Asansol Barddhaman MEMU",
+    "from": "Asansol Junction",
+    "to": "Barddhaman Junction"
+  },
+  {
+    "trainNo": "63526",
+    "trainName": "Asansol Barddhaman MEMU",
+    "from": "Asansol Junction",
+    "to": "Barddhaman Junction"
+  },
+  {
+    "trainNo": "03530",
+    "trainName": "Asansol Barddhaman MEMU Special",
+    "from": "Gorakhpur Junction",
+    "to": "Asansol Junction"
+  },
+  {
+    "trainNo": "63555",
+    "trainName": "Asansol Barkakana MEMU",
+    "from": "Asansol Junction",
+    "to": "Barkakana Junction"
+  },
+  {
+    "trainNo": "13506",
+    "trainName": "Asansol Digha Express",
+    "from": "Asansol Junction",
+    "to": "Digha"
+  },
+  {
+    "trainNo": "63528",
+    "trainName": "Asansol Durgapur MEMU",
+    "from": "Asansol Junction",
+    "to": "Durgapur"
+  },
+  {
+    "trainNo": "63545",
+    "trainName": "Asansol Gaya MEMU",
+    "from": "Andal Junction",
+    "to": "Jasidih Junction"
+  },
+  {
+    "trainNo": "13545",
+    "trainName": "Asansol Gaya MEMU Express",
+    "from": "Asansol Junction",
+    "to": "Gaya Junction"
+  },
+  {
+    "trainNo": "13509",
+    "trainName": "Asansol Gonda Express",
+    "from": "Asansol Junction",
+    "to": "Gonda Junction"
+  },
+  {
+    "trainNo": "13507",
+    "trainName": "Asansol Gorakhpur Express",
+    "from": "Asansol Junction",
+    "to": "Gorakhpur Junction"
+  },
+  {
+    "trainNo": "22330",
+    "trainName": "Asansol Haldia Super Fast Express",
+    "from": "Asansol Junction",
+    "to": "Haldia"
+  },
+  {
+    "trainNo": "13513",
+    "trainName": "Asansol Hatia Express",
+    "from": "Asansol Junction",
+    "to": "Hatia"
+  },
+  {
+    "trainNo": "63561",
+    "trainName": "Asansol Jasidih MEMU",
+    "from": "Asansol Junction",
+    "to": "Jasidih Junction"
+  },
+  {
+    "trainNo": "63563",
+    "trainName": "Asansol Jasidih MEMU",
+    "from": "Asansol Junction",
+    "to": "Jasidih Junction"
+  },
+  {
+    "trainNo": "63569",
+    "trainName": "Asansol Jasidih MEMU",
+    "from": "Asansol Junction",
+    "to": "Jasidih Junction"
+  },
+  {
+    "trainNo": "68044",
+    "trainName": "Asansol Kharagpur Memu",
+    "from": "Rourkela Junction",
+    "to": "Tatanagar Junction"
+  },
+  {
+    "trainNo": "18028",
+    "trainName": "Asansol Kharagpur MEMU Express",
+    "from": "Asansol Junction",
+    "to": "Kharagpur Junction"
+  },
+  {
+    "trainNo": "01146",
+    "trainName": "Asansol Mumbai CSMT Summer Special",
+    "from": "Asansol Junction",
+    "to": "Chhatrapati Shivaji Maharaj Terminus"
+  },
+  {
+    "trainNo": "12361",
+    "trainName": "Asansol Mumbai CSMT Super Fast Express",
+    "from": "Asansol Junction",
+    "to": "Chhatrapati Shivaji Maharaj Terminus"
+  },
+  {
+    "trainNo": "63541",
+    "trainName": "Asansol NSCB Junction Gomoh MEMU",
+    "from": "Asansol Junction",
+    "to": "Netaji Subhas Chandra Bose Junction"
+  },
+  {
+    "trainNo": "63543",
+    "trainName": "Asansol NSCB Junction Gomoh MEMU",
+    "from": "Asansol Junction",
+    "to": "Netaji Subhas Chandra Bose Junction"
+  },
+  {
+    "trainNo": "63594",
+    "trainName": "Asansol Purulia MEMU",
+    "from": "Asansol Junction",
+    "to": "Purulia Junction"
+  },
+  {
+    "trainNo": "63598",
+    "trainName": "Asansol Ranchi MEMU",
+    "from": "Asansol Junction",
+    "to": "Ranchi Junction"
+  },
+  {
+    "trainNo": "12384",
+    "trainName": "Asansol Sealdah Super Fast Intercity Express",
+    "from": "Asansol Junction",
+    "to": "Sealdah"
+  },
+  {
+    "trainNo": "13512",
+    "trainName": "Asansol Tatanagar Express",
+    "from": "Asansol Junction",
+    "to": "Tatanagar Junction"
+  },
+  {
+    "trainNo": "68055",
+    "trainName": "Asansol Tatanagar MEMU",
+    "from": "Asansol Junction",
+    "to": "Tatanagar Junction"
+  },
+  {
+    "trainNo": "03561",
+    "trainName": "Asansol Tundla Mahakumbh Special",
+    "from": "Asansol Junction",
+    "to": "Tundla Junction"
+  },
+  {
+    "trainNo": "13553",
+    "trainName": "Asansol Varanasi MEMU Express",
+    "from": "Asansol Junction",
+    "to": "Varanasi Junction"
+  },
+  {
+    "trainNo": "69243",
+    "trainName": "Asarva Chittaurgarh Memu",
+    "from": "Asarva Junction",
+    "to": "Chittaurgarh Junction"
+  },
+  {
+    "trainNo": "09401",
+    "trainName": "Asarva Himmatnagar  DEMU Special",
+    "from": "Sabarmati Bg",
+    "to": "Gurgaon"
+  },
+  {
+    "trainNo": "69245",
+    "trainName": "Asarva Himmatnagar Memu",
+    "from": "Asarva Junction",
+    "to": "Himmatnagar Junction"
+  },
+  {
+    "trainNo": "12982",
+    "trainName": "Asarva Jaipur Super Fast Express",
+    "from": "Asarva Junction",
+    "to": "Jaipur Junction"
+  },
+  {
+    "trainNo": "19821",
+    "trainName": "Asarva Kota Express",
+    "from": "Asarva Junction",
+    "to": "Kota Junction"
+  },
+  {
+    "trainNo": "20988",
+    "trainName": "Asarva Udaipur City Intercity Super Fast Express",
+    "from": "Asarva Junction",
+    "to": "Udaipur City"
+  },
+  {
+    "trainNo": "12786",
+    "trainName": "Ashokapuram Kacheguda Super Fast Express",
+    "from": "Ashokapuram",
+    "to": "Kacheguda"
+  },
+  {
+    "trainNo": "66552",
+    "trainName": "Ashokapuram KSR Bengaluru MEMU",
+    "from": "Ashokapuram",
+    "to": "KSR Bengaluru City Junction"
+  },
+  {
+    "trainNo": "66554",
+    "trainName": "Ashokapuram KSR Bengaluru MEMU",
+    "from": "Ashokapuram",
+    "to": "KSR Bengaluru City Junction"
+  },
+  {
+    "trainNo": "66580",
+    "trainName": "Ashokapuram KSR Bengaluru MEMU",
+    "from": "Ashokapuram",
+    "to": "KSR Bengaluru City Junction"
+  },
+  {
+    "trainNo": "16552",
+    "trainName": "Ashokapuram MGR Chennai Express",
+    "from": "Ashokapuram",
+    "to": "Puratchi Thalaivar Dr. MGR Central"
+  },
+  {
+    "trainNo": "06231",
+    "trainName": "Ashokapuram Mysore Inaugural MEMU Special",
+    "from": "Mysuru City Junction",
+    "to": "Jaipur Junction"
+  },
+  {
+    "trainNo": "12915",
+    "trainName": "Ashram Express",
+    "from": "Sabarmati Bg",
+    "to": "Delhi Junction"
+  },
+  {
+    "trainNo": "74662",
+    "trainName": "Atari Amritsar  DEMU",
+    "from": "Atari Shyam Singh",
+    "to": "Amritsar Junction"
+  },
+  {
+    "trainNo": "74664",
+    "trainName": "Atari Amritsar  DEMU",
+    "from": "Atari Shyam Singh",
+    "to": "Amritsar Junction"
+  },
+  {
+    "trainNo": "12954",
+    "trainName": "August Kranti Tejas Rajdhani Express",
+    "from": "Hazrat Nizamuddin",
+    "to": "Mumbai Central"
+  },
+  {
+    "trainNo": "12953",
+    "trainName": "August Kranti Tejas Rajdhani Express",
+    "from": "Mumbai Central",
+    "to": "Hazrat Nizamuddin"
+  },
+  {
+    "trainNo": "75102",
+    "trainName": "Aunrihar Chhapra  DEMU",
+    "from": "Aunrihar Junction",
+    "to": "Chhapra Junction"
+  },
+  {
+    "trainNo": "17254",
+    "trainName": "Aurangabad Guntur Express",
+    "from": "Chhatrapati Sambhaji Nagar",
+    "to": "Guntur Junction"
+  },
+  {
+    "trainNo": "17619",
+    "trainName": "Aurangabad Hazur Sahib Nanded Weekly Express",
+    "from": "Chhatrapati Sambhaji Nagar",
+    "to": "Hazur Sahib Nanded"
+  },
+  {
+    "trainNo": "17621",
+    "trainName": "Aurangabad Tirupati Weekly Express",
+    "from": "Chhatrapati Sambhaji Nagar",
+    "to": "Tirupati"
+  },
+  {
+    "trainNo": "05163",
+    "trainName": "Aurnihar Sarnath  DEMU Special",
+    "from": "Aunrihar Junction",
+    "to": "Sarnath"
+  },
+  {
+    "trainNo": "15909",
+    "trainName": "Avadh Assam Express",
+    "from": "Dibrugarh",
+    "to": "Lalgarh Junction"
+  },
+  {
+    "trainNo": "15910",
+    "trainName": "Avadh Assam Express",
+    "from": "Lalgarh Junction",
+    "to": "Dibrugarh"
+  },
+  {
+    "trainNo": "19038",
+    "trainName": "Avadh Express",
+    "from": "Barauni Junction",
+    "to": "Bandra Terminus"
+  },
+  {
+    "trainNo": "66006",
+    "trainName": "Avadi Chennai Moore Market Complex MEMU",
+    "from": "Kadapa",
+    "to": "Arakkonam Junction"
+  },
+  {
+    "trainNo": "66000",
+    "trainName": "Avadi Chennai Suburban Terminal MEMU",
+    "from": "Avadi",
+    "to": "Chennai Central Suburban"
+  },
+  {
+    "trainNo": "66002",
+    "trainName": "Avadi Chennai Suburban Terminal MEMU",
+    "from": "Avadi",
+    "to": "Chennai Central Suburban"
+  },
+  {
+    "trainNo": "12961",
+    "trainName": "Avantika Super Fast Express",
+    "from": "Mumbai Central",
+    "to": "Indore Junction"
+  },
+  {
+    "trainNo": "12962",
+    "trainName": "Avantika Super Fast Express",
+    "from": "Indore Junction",
+    "to": "Mumbai Central"
+  },
+  {
+    "trainNo": "01976",
+    "trainName": "AWR-MTJ Mela SPL",
+    "from": "Alwar Junction",
+    "to": "Mathura Junction"
+  },
+  {
+    "trainNo": "08854",
+    "trainName": "Ayodhya Cantonment Ambikapur Special",
+    "from": "Ayodhya Cantonment",
+    "to": "Raj Nandgaon"
+  },
+  {
+    "trainNo": "04213",
+    "trainName": "Ayodhya Cantt Anand Vihar Terminal Summer Special",
+    "from": "Ayodhya Cantonment",
+    "to": "Anand Vihar Terminus"
+  },
+  {
+    "trainNo": "22425",
+    "trainName": "Ayodhya Cantt Anand Vihar Terminal Vande Bharat Express",
+    "from": "Ayodhya Cantonment",
+    "to": "Anand Vihar Terminus"
+  },
+  {
+    "trainNo": "64215",
+    "trainName": "Ayodhya Cantt Lucknow MEMU",
+    "from": "Ayodhya Cantonment",
+    "to": "Lucknow Charbagh NR"
+  },
+  {
+    "trainNo": "64218",
+    "trainName": "Ayodhya Cantt Mankapur MEMU",
+    "from": "Ayodhya Cantonment",
+    "to": "Mankapur Junction"
+  },
+  {
+    "trainNo": "64220",
+    "trainName": "Ayodhya Cantt Mankapur MEMU",
+    "from": "Ayodhya Cantonment",
+    "to": "Mankapur Junction"
+  },
+  {
+    "trainNo": "22104",
+    "trainName": "Ayodhya Cantt Mumbai LTT Super Fast Express",
+    "from": "Ayodhya Cantonment",
+    "to": "Lokmanya Tilak Terminus"
+  },
+  {
+    "trainNo": "65116",
+    "trainName": "Ayodhya Dham Bhatni MEMU",
+    "from": "Ayodhya Junction",
+    "to": "Bhatni Junction"
+  },
+  {
+    "trainNo": "05077",
+    "trainName": "Ayodhya Dham Gonda Mela Special",
+    "from": "Ayodhya Cantonment",
+    "to": "Gonda Junction"
+  },
+  {
+    "trainNo": "64224",
+    "trainName": "Ayodhya Dham Mankapur MEMU",
+    "from": "Ayodhya Junction",
+    "to": "Mankapur Junction"
+  },
+  {
+    "trainNo": "14206",
+    "trainName": "Ayodhya Express",
+    "from": "Delhi Junction",
+    "to": "Ayodhya Cantonment"
+  },
+  {
+    "trainNo": "14205",
+    "trainName": "Ayodhya Express",
+    "from": "Ayodhya Cantonment",
+    "to": "Delhi Junction"
+  },
+  {
+    "trainNo": "12130",
+    "trainName": "Azad Hind Express",
+    "from": "Howrah Junction",
+    "to": "Pune Junction"
+  },
+  {
+    "trainNo": "05080",
+    "trainName": "Azamgarh Dibrugarh One Way Special",
+    "from": "Gonda Junction",
+    "to": "Mankapur Junction"
+  },
+  {
+    "trainNo": "13138",
+    "trainName": "Azamgarh Kolkata Weekly Express",
+    "from": "Azamgarh",
+    "to": "Kolkata"
+  },
+  {
+    "trainNo": "20104",
+    "trainName": "Azamgarh Mumbai LTT Super Fast Express",
+    "from": "Azamgarh",
+    "to": "Lokmanya Tilak Terminus"
+  },
+  {
+    "trainNo": "65109",
+    "trainName": "Azamgarh Varanasi City MEMU",
+    "from": "Azamgarh",
+    "to": "Varanasi City"
+  },
+  {
+    "trainNo": "12947",
+    "trainName": "Azimabad Super Fast Express",
+    "from": "Ahmedabad Junction",
+    "to": "Rajgir"
+  },
+  {
+    "trainNo": "12948",
+    "trainName": "Azimabad Super Fast Express",
+    "from": "Rajgir",
+    "to": "Ahmedabad Junction"
+  },
+  {
+    "trainNo": "53433",
+    "trainName": "Azimganj Barharwa Passenger",
+    "from": "Azimganj Junction",
+    "to": "Barharwa Junction"
+  },
+  {
+    "trainNo": "53029",
+    "trainName": "Azimganj Bhagalpur Passenger",
+    "from": "Azimganj Junction",
+    "to": "Bhagalpur Junction"
+  },
+  {
+    "trainNo": "63042",
+    "trainName": "Azimganj Cossimbazar Memu",
+    "from": "Azimganj Junction",
+    "to": "Cossimbazar"
+  },
+  {
+    "trainNo": "63046",
+    "trainName": "Azimganj Cossimbazar Memu",
+    "from": "Azimganj Junction",
+    "to": "Cossimbazar"
+  },
+  {
+    "trainNo": "63058",
+    "trainName": "Azimganj Cossimbazar Memu",
+    "from": "Azimganj Junction",
+    "to": "Cossimbazar"
+  },
+  {
+    "trainNo": "03004",
+    "trainName": "Azimganj Howrah Express Special",
+    "from": "Fatuha Junction",
+    "to": "Barddhaman Junction"
+  },
+  {
+    "trainNo": "13028",
+    "trainName": "Azimganj Howrah Kaviguru Express",
+    "from": "Azimganj Junction",
+    "to": "Howrah Junction"
+  },
+  {
+    "trainNo": "53002",
+    "trainName": "Azimganj Howrah Passenger",
+    "from": "Azimganj Junction",
+    "to": "Howrah Junction"
+  },
+  {
+    "trainNo": "63010",
+    "trainName": "Azimganj Katwa Memu",
+    "from": "Azimganj Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "63020",
+    "trainName": "Azimganj Katwa Memu",
+    "from": "Azimganj Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "63032",
+    "trainName": "Azimganj Katwa Memu",
+    "from": "Azimganj Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "53006",
+    "trainName": "Azimganj Katwa Passenger",
+    "from": "Azimganj Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "53012",
+    "trainName": "Azimganj Katwa Passenger",
+    "from": "Azimganj Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "53014",
+    "trainName": "Azimganj Katwa Passenger",
+    "from": "Azimganj Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "53016",
+    "trainName": "Azimganj Katwa Passenger",
+    "from": "Azimganj Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "53018",
+    "trainName": "Azimganj Katwa Passenger",
+    "from": "Azimganj Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "53436",
+    "trainName": "Azimganj Katwa Passenger",
+    "from": "Azimganj Junction",
+    "to": "Katwa Junction"
+  },
+  {
+    "trainNo": "53092",
+    "trainName": "Azimganj Krishnanagar City Passenger",
+    "from": "Azimganj Junction",
+    "to": "Krishnanagar City Junction"
+  },
+  {
+    "trainNo": "53027",
+    "trainName": "Azimganj Malda Passenger",
+    "from": "Azimganj Junction",
+    "to": "Malda Town"
+  },
+  {
+    "trainNo": "63033",
+    "trainName": "Azimganj Nalhati Memu",
+    "from": "Azimganj Junction",
+    "to": "Nalhati Junction"
+  },
+  {
+    "trainNo": "53051",
+    "trainName": "Azimganj Nimtita Passenger",
+    "from": "Azimganj Junction",
+    "to": "Nimtita"
+  },
+  {
+    "trainNo": "63023",
+    "trainName": "Azimganj Rampurhat MEMU",
+    "from": "Azimganj Junction",
+    "to": "Rampur Hat Junction"
+  },
+  {
+    "trainNo": "63025",
+    "trainName": "Azimganj Rampurhat MEMU",
+    "from": "Azimganj Junction",
+    "to": "Rampur Hat Junction"
+  },
+  {
+    "trainNo": "63433",
+    "trainName": "Azimganj Rampurhat MEMU",
+    "from": "Azimganj Junction",
+    "to": "Rampur Hat Junction"
+  },
+  {
+    "trainNo": "63021",
+    "trainName": "Azimganj Rampurhat Memu",
+    "from": "Azimganj Junction",
+    "to": "Rampur Hat Junction"
+  },
+  {
+    "trainNo": "63051",
+    "trainName": "Azimganj Rampurhat MEMU",
+    "from": "Azimganj Junction",
+    "to": "Rampur Hat Junction"
+  },
+  {
+    "trainNo": "63421",
+    "trainName": "Azimganj Sahibganj MEMU",
+    "from": "Azimganj Junction",
+    "to": "Sahibganj"
+  }
+]
