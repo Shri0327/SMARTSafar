@@ -3,6 +3,11 @@ import Auth from "./pages/Auth";
 import Home from "./pages/Home";
 import Users from "./pages/Users";
 import ProtectedRoute from "./components/ProtectedRoute";
+import SearchTrains from "./pages/trains/SearchTrains";
+import SearchPage from "./pages/trains/SearchPage";
+import PNRStatus from "./pages/trains/PNRStatus";
+import LiveTrain from "./pages/trains/LiveTrain";
+import SeatAvailability from "./pages/trains/SeatAvailability";
 
 function App() {
   return (
@@ -10,14 +15,14 @@ function App() {
       <Routes>
         <Route path="/auth" element={<Auth />} />
 
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <Home />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/" element={<Home />} />
+
+        {/* Train Features */}
+        <Route path="/trains/search" element={<SearchTrains />} />
+        <Route path="/search-page" element={<SearchPage />} />
+        <Route path="/trains/pnr" element={<PNRStatus />} />
+        <Route path="/trains/live" element={<LiveTrain />} />
+        <Route path="/trains/seats" element={<SeatAvailability />} />
 
         <Route
           path="/users"
@@ -35,3 +40,5 @@ function App() {
 }
 
 export default App;
+
+//right now its direct access, need to change it later

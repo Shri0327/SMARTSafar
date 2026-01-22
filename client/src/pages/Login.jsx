@@ -8,24 +8,27 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-const handleLogin = async () => {
-  try {
-    console.log("LOGIN PAYLOAD FROM FRONTEND", {
-  username,
-  password
-});
-    const res = await loginUser({ username, password });
+  const handleLogin = async () => {
+    try {
+      setLoading(true);
+      console.log("LOGIN PAYLOAD FROM FRONTEND", {
+        username,
+        password
+      });
+      const res = await loginUser({ username, password });
 
-    console.log("LOGIN RESPONSE", res);   // 👈 ADD THIS
+      console.log("LOGIN RESPONSE", res);
 
-    localStorage.setItem("token", res.data.token);
-    alert("Login success");
-    navigate("/");
-  } catch (err) {
-    console.log("LOGIN ERROR", err);      // 👈 ADD THIS
-    alert("Login failed");
-  }
-};
+      localStorage.setItem("token", res.data.token);
+      alert("Login success");
+      navigate("/");
+    } catch (err) {
+      console.log("LOGIN ERROR", err);
+      alert("Login failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
 
   return (

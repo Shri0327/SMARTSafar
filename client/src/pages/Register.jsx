@@ -13,7 +13,8 @@ export default function Register() {
       alert("Registration successful");
       setUsername("");
       setPassword("");
-    } catch (err) {
+    } catch (error) {
+      console.error(error);
       alert("Registration failed");
     } finally {
       setLoading(false);
@@ -21,42 +22,42 @@ export default function Register() {
   };
 
   return (
-      <div className="w-full max-w-sm bg-white rounded-xl shadow-md p-6">
-        
-        <h2 className="text-2xl font-bold text-center text-blue-600 mb-6">
-          Create Account
-        </h2>
+    <div className="w-full max-w-sm bg-white rounded-xl shadow-md p-6">
 
-        <div className="space-y-4">
-          <input
-            type="text"
-            placeholder="Username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
+      <h2 className="text-2xl font-bold text-center text-blue-600 mb-6">
+        Create Account
+      </h2>
 
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
+      <div className="space-y-4">
+        <input
+          type="text"
+          placeholder="Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
 
-          <button
-            onClick={handleRegister}
-            disabled={loading}
-            className={`w-full py-2 rounded-lg font-semibold text-white transition
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+
+        <button
+          onClick={handleRegister}
+          disabled={loading}
+          className={`w-full py-2 rounded-lg font-semibold text-white transition
               ${loading
-                ? "bg-blue-300 cursor-not-allowed"
-                : "bg-blue-600 hover:bg-blue-700"
-              }`}
-          >
-            {loading ? "Registering..." : "Register"}
-          </button>
-        </div>
-
+              ? "bg-blue-300 cursor-not-allowed"
+              : "bg-blue-600 hover:bg-blue-700"
+            }`}
+        >
+          {loading ? "Registering..." : "Register"}
+        </button>
       </div>
+
+    </div>
   );
 }
