@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { searchTrains } from "../../api/trains.api";
 
 import PageLayout from "../../components/layout/PageLayout";
 
