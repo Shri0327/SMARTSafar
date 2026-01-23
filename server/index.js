@@ -4,8 +4,8 @@ import dotenv from "dotenv";
 
 import userRouter from "./routers/userRouter.js";
 import scrapeRouter from "./routers/scrapeRouter.js";
-import listTrainsRouter from "./routers/listTrains.routes.js";
-import stationRouter from "./routers/stations.routes.js";
+import trainRouter from "./routers/trainRouter.js";
+import stationRouter from "./routers/stationRouter.js";
 
 dotenv.config();
 
@@ -17,12 +17,8 @@ app.use(express.json());
 app.use("/users", userRouter);
 app.use("/scrape", scrapeRouter);
 
-// ✅ WORKING DRAFT APIs
-app.use("/trains", listTrainsRouter);
+app.use("/trains", trainRouter);
 app.use("/stations", stationRouter);
-
-// ❌ REMOVE THIS (DO NOT USE)
-// app.use("/api/train-routes", trainRoutesRouter);
 
 const PORT = process.env.PORT || 4000;
 
