@@ -6,10 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.smartsafar.auth.dto.LoginRequest;
 import com.smartsafar.auth.dto.LoginResponse;
@@ -24,7 +21,7 @@ public class AuthController {
 
     @Autowired
     private AuthenticationManager authenticationManager;
-    
+
     @Autowired
     private PasswordEncoder passwordEncoder;
 
@@ -33,27 +30,36 @@ public class AuthController {
 
     @Autowired
     private UserRepository userRepository;
-    
-    @PostMapping("/register")
-    public String register(@RequestBody RegisterRequest request) {
 
-        // Check if user already exists
-        if (userRepository.existsById(request.getUsername())) {
-            return "User already exists";
+    // ---------------- REGISTER ----------------
+
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
+
+        if (userRepository.existsByEmail(request.getEmail())) {
+            return ResponseEntity
+                    .status(HttpStatus.BAD_REQUEST)
+                    .body("Email already exists");
+        }
+
+        if (userRepository.existsByPhone(request.getPhone())) {
+            return ResponseEntity
+                    .status(HttpStatus.BAD_REQUEST)
+                    .body("Phone already exists");
         }
 
         User user = new User();
-        user.setUsername(request.getUsername());
-        user.setPassword(
-            passwordEncoder.encode(request.getPassword())
-        );
-        user.setRole(request.getRole());
+        user.setName(request.getName());
+        user.setEmail(request.getEmail());
+        user.setPhone(request.getPhone());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         userRepository.save(user);
 
-        return "User registered successfully";
+        return ResponseEntity.ok("User registered successfully");
     }
 
+    // ---------------- LOGIN ----------------
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
@@ -61,26 +67,32 @@ public class AuthController {
         try {
             authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                    request.getUsername(),
+                    request.getIdentifier(),
                     request.getPassword()
                 )
             );
         } catch (Exception e) {
             return ResponseEntity
                     .status(HttpStatus.UNAUTHORIZED)
-                    .body("Invalid username or password");
+                    .body("Invalid email or password");
+        }
+        
+        User user;
+
+        if (request.getIdentifier().contains("@")) {
+            user = userRepository.findByEmail(request.getIdentifier())
+                    .orElseThrow();
+        } else {
+            user = userRepository.findByPhone(request.getIdentifier())
+                    .orElseThrow();
         }
 
-        User user = userRepository.findById(request.getUsername()).get();
-
-        String token = jwtUtil.generateToken(
-                user.getUsername(),
-                user.getRole()
-        );
+        String token = jwtUtil.generateToken(user.getEmail());
 
         return ResponseEntity.ok(
-                new LoginResponse(token, user.getUsername(), user.getRole())
+                new LoginResponse(token, user.getEmail())
         );
-    }
 
+
+    }
 }

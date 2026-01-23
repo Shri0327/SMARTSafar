@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fetchTrainStatus } from "../services/trainStatusService";
+import { fetchTrainStatus } from "../api/train.api";
 import JourneySlider from "./JourneySlider";
 
 export default function TrainStatus() {

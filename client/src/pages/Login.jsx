@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 export default function Login() {
-  const [username, setUsername] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -11,11 +11,13 @@ export default function Login() {
   const handleLogin = async () => {
     try {
       setLoading(true);
+
       console.log("LOGIN PAYLOAD FROM FRONTEND", {
-        username,
-        password
+        identifier,
+        password,
       });
-      const res = await loginUser({ username, password });
+
+      const res = await loginUser({ identifier, password });
 
       console.log("LOGIN RESPONSE", res);
 
@@ -30,7 +32,6 @@ export default function Login() {
     }
   };
 
-
   return (
     <div className="bg-white rounded-xl shadow-md p-6">
       <h2 className="text-2xl font-bold text-center text-green-600 mb-6">
@@ -40,10 +41,10 @@ export default function Login() {
       <div className="space-y-4">
         <input
           type="text"
-          placeholder="Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400"
+          placeholder="Email or Phone"
+          value={identifier}
+          onChange={(e) => setIdentifier(e.target.value)}
+          className="w-full px-4 py-2 border rounded-lg focus:outline-none placeholder-gray-400 text-black focus:ring-2 focus:ring-green-400"
         />
 
         <input
@@ -51,7 +52,7 @@ export default function Login() {
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400"
+          className="w-full px-4 py-2 border rounded-lg focus:outline-none placeholder-gray-400 text-black focus:ring-2 focus:ring-green-400"
         />
 
         <button
