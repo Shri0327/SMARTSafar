@@ -64,29 +64,28 @@ export default function SearchTrains() {
           </button>
         </div>
 
-         {trains.map((t) => (
-  <div
-    key={t.train_id}
-    onClick={() => handleTrainClick(t)}
-    className="bg-white rounded-2xl p-6 shadow-lg text-slate-800
-               cursor-pointer hover:shadow-xl hover:scale-[1.01]
-               transition-all"
-  >
-    <h3 className="text-xl font-bold text-slate-900">
-      {t.train_number} – {t.train_name}
-    </h3>
+        {trains.map((t) => (
+          <div
+            key={t.train_id}
+            onClick={() => handleTrainClick(t)}
+            className="bg-white rounded-2xl p-6 shadow-lg text-slate-800
+                       cursor-pointer hover:shadow-xl hover:scale-[1.01]
+                       transition-all"
+          >
+            <h3 className="text-xl font-bold text-slate-900">
+              {t.train_number} – {t.train_name}
+            </h3>
 
-    <p className="text-sm text-slate-600 mt-1">
-      {t.from_station} ({t.from_departure}) →{" "}
-      {t.to_station} ({t.to_arrival})
-    </p>
+            <p className="text-sm text-slate-600 mt-1">
+              {t.from_station} ({t.from_departure}) →{" "}
+              {t.to_station} ({t.to_arrival})
+            </p>
 
-    <div className="mt-4 text-indigo-600 font-semibold">
-      Book Seats →
-    </div>
-  </div>
-))}
-
+            <div className="mt-4 text-indigo-600 font-semibold">
+              Book Seats →
+            </div>
+          </div>
+        ))}
 
       </div>
     </PageLayout>

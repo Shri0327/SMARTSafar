@@ -15,11 +15,11 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/users", userRouter);
-app.use("/api/scrape", scrapeRouter);
+app.use("/scrape", scrapeRouter);
 
 // ✅ WORKING DRAFT APIs
-app.use("/api/trains", listTrainsRouter);
-app.use("/api/stations", stationRouter);
+app.use("/trains", listTrainsRouter);
+app.use("/stations", stationRouter);
 
 // ❌ REMOVE THIS (DO NOT USE)
 // app.use("/api/train-routes", trainRoutesRouter);

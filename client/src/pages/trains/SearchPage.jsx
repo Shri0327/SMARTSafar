@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import axios from "axios";
 import PageLayout from "../../components/layout/PageLayout";
 import TrainTimeline from "../../components/trains/TrainTimeline";
+import { fetchTrainStatus } from "../../api/train.api";
 
 export default function SearchPage() {
   const location = useLocation();
@@ -11,7 +11,7 @@ export default function SearchPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const fetchTrainStatus = async (trainNo) => {
+  const loadTrainStatus = async (trainNo) => {
     if (!trainNo) return;
 
     setLoading(true);
@@ -22,8 +22,8 @@ export default function SearchPage() {
       // Extract number if the user typed "12345 - Express"
       const cleanTrainNo = trainNo.split(" ")[0].trim();
 
-      const response = await axios.get(`http://localhost:4000/api/scrape/train/${cleanTrainNo}`);
-      setTrainData(response.data);
+      const res = await fetchTrainStatus(cleanTrainNo);
+      setTrainData(res.data);
     } catch (err) {
       console.error("Error fetching train status:", err);
       setError("Could not fetch status. Please check the train number and try again.");
@@ -34,13 +34,13 @@ export default function SearchPage() {
 
   useEffect(() => {
     if (query) {
-      fetchTrainStatus(query);
+      loadTrainStatus(query);
     }
-  }, []); // Run once on mount if query exists
+  }, []);
 
   const handleSearch = (e) => {
     e.preventDefault();
-    fetchTrainStatus(query);
+    loadTrainStatus(query);
   };
 
   return (
