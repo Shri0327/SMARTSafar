@@ -1,0 +1,125 @@
+.timeline-container {
+  max-width: 980px;
+  margin: 40px auto;
+  padding: 0 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+/* TIMELINE */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ROW */
+.timeline-item {
+  display: flex;
+  gap: 16px;
+}
+
+/* LEFT RAIL */
+.rail-col {
+  position: relative;
+  width: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 6px;
+  z-index: 2;
+}
+
+.rail-line {
+  position: absolute;
+  top: 18px;
+  bottom: -18px;
+  width: 2px;
+  background: #ddd;
+}
+
+/* CARD */
+.card {
+  flex: 1;
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.station {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.date {
+  font-size: 13px;
+  color: #777;
+}
+
+.times {
+  margin-top: 6px;
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+}
+
+/* STATUS TEXT */
+.delay {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #d32f2f;
+}
+
+.ontime {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #2e7d32;
+}
+
+/* STATES */
+
+/* PAST */
+.timeline-item.past .dot {
+  background: #2e7d32;
+}
+
+.timeline-item.past .rail-line {
+  background: #2e7d32;
+}
+
+/* CURRENT */
+.timeline-item.current .dot {
+  background: #1976d2;
+  box-shadow: 0 0 0 6px rgba(25,118,210,0.15);
+}
+
+.timeline-item.current .card {
+  transform: translateX(4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+/* UPCOMING */
+.timeline-item.upcoming .dot {
+  background: #999;
+}
+
+.timeline-item.upcoming .card {
+  opacity: 0.85;
+}

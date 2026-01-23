@@ -8,13 +8,13 @@ import SearchPage from "./pages/trains/SearchPage";
 import PNRStatus from "./pages/trains/PNRStatus";
 import LiveTrain from "./pages/trains/LiveTrain";
 import SeatAvailability from "./pages/trains/SeatAvailability";
+import TrainStatus from "./components/TrainStatus";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/auth" element={<Auth />} />
-
         <Route path="/" element={<Home />} />
 
         {/* Train Features */}
@@ -23,6 +23,7 @@ function App() {
         <Route path="/trains/pnr" element={<PNRStatus />} />
         <Route path="/trains/live" element={<LiveTrain />} />
         <Route path="/trains/seats" element={<SeatAvailability />} />
+        <Route path="/trains/status" element={<TrainStatus />} />
 
         <Route
           path="/users"
@@ -40,5 +41,3 @@ function App() {
 }
 
 export default App;
-
-//right now its direct access, need to change it later

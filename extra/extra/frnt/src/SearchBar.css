@@ -1,0 +1,38 @@
+.search-wrapper {
+  max-width: 980px;
+  margin: 30px auto;
+  position: relative;
+  padding: 0 16px;
+}
+
+.search-wrapper input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.dropdown {
+  position: absolute;
+  top: 48px;
+  width: calc(100% - 32px);
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  z-index: 20;
+}
+
+.dropdown-item {
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #f3f6fa;
+}
+
+.route {
+  font-size: 12px;
+  color: #666;
+}

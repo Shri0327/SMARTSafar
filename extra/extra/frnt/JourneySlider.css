@@ -1,0 +1,88 @@
+.journey-wrapper {
+  max-width: 900px;
+  margin: 40px auto;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+}
+
+.journey-title {
+  margin-bottom: 30px;
+}
+
+/* TRACK */
+.track-container {
+  position: relative;
+  height: 60px;
+  margin-bottom: 25px;
+}
+
+.track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #ddd;
+  transform: translateY(-50%);
+  border-radius: 2px;
+}
+
+/* STATION DOTS */
+.station-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.station-dot.ontime {
+  background: #2ecc71;
+}
+
+.station-dot.delayed {
+  background: #e74c3c;
+}
+
+/* TRAIN */
+.train {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 24px;
+  transition: left 0.4s ease-in-out;
+}
+
+/* SLIDER */
+.slider {
+  width: 100%;
+  margin: 20px 0;
+}
+
+/* CARD */
+.station-card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.badge.delayed {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+.badge.ontime {
+  background: #eafaf1;
+  color: #27ae60;
+}
