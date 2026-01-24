@@ -9,6 +9,9 @@ import PNRStatus from "./pages/trains/PNRStatus";
 import LiveTrain from "./pages/trains/LiveTrain";
 import SeatAvailability from "./pages/trains/SeatAvailability";
 import TrainStatus from "./components/TrainStatus";
+import TcTrains from "./pages/tc/TcTrains";
+import TcTrainSeats from "./pages/tc/TcTrainSeats";
+import TcVerifySeats from "./pages/tc/TcVerifySeats";
 
 function App() {
   return (
@@ -24,6 +27,11 @@ function App() {
         <Route path="/trains/live" element={<LiveTrain />} />
         <Route path="/trains/seats" element={<SeatAvailability />} />
         <Route path="/trains/status" element={<TrainStatus />} />
+
+        {/* TC PANEL */}
+        <Route path="/tc" element={<TcTrains />} />
+        <Route path="/tc/train-seats" element={<TcTrainSeats />} />
+        <Route path="/tc/verify-seats" element={<TcVerifySeats />} />
 
         <Route
           path="/users"

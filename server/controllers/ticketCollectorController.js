@@ -7,52 +7,12 @@ dotenv.config();
 const SECRET = process.env.JWT_SECRET;
 
 /**
- * Ticket Collector Login
- */
-export const loginTicketCollector = async (req, res, next) => {
-  try {
-    const { employeeCode, password } = req.body;
-
-    const tc =
-      await ticketCollectorModel.findTicketCollectorByCode(employeeCode);
-
-    if (!tc) {
-      return res.status(401).json({ message: "Invalid credentials" });
-    }
-
-    // ⚠️ TEMP password check (replace with bcrypt later)
-    if (password !== tc.password_hash) {
-      return res.status(401).json({ message: "Invalid credentials" });
-    }
-
-    // 🔐 GENERATE JWT
-    const token = jwt.sign(
-      {
-        tcId: tc.tc_id,
-        employeeCode: tc.employee_code,
-      },
-      SECRET,
-      { expiresIn: "8h" }
-    );
-
-    // ✅ SEND TOKEN TO CLIENT
-    res.json({
-      message: "Ticket Collector logged in successfully",
-      ticketCollectorId: tc.tc_id,
-      token,
-    });
-  } catch (err) {
-    next(err);
-  }
-};
-
-/**
  * Mark a seat as vacant (TC verification)
  */
 export const verifyVacantSeat = async (req, res, next) => {
   try {
     const { seatId, stationId, journeyDate } = req.body;
-    const ticketCollectorId = req.ticketCollector.tcId;
+    const ticketCollectorId = 1;
 
     await ticketCollectorModel.markSeatVacant(
       ticketCollectorId,
