@@ -6,6 +6,7 @@ import userRouter from "./routers/userRouter.js";
 import scrapeRouter from "./routers/scrapeRouter.js";
 import trainRouter from "./routers/trainRouter.js";
 import stationRouter from "./routers/stationRouter.js";
+import ticketCollectorRouter from "./routers/ticketCollectorRouter.js";
 
 dotenv.config();
 
@@ -16,9 +17,9 @@ app.use(express.json());
 
 app.use("/users", userRouter);
 app.use("/scrape", scrapeRouter);
-
 app.use("/trains", trainRouter);
 app.use("/stations", stationRouter);
+app.use("/ticket-collectors", ticketCollectorRouter); 
 
 const PORT = process.env.PORT || 4000;
 
