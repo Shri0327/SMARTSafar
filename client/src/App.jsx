@@ -12,6 +12,7 @@ import TrainStatus from "./components/TrainStatus";
 import TcTrains from "./pages/tc/TcTrains";
 import TcTrainSeats from "./pages/tc/TcTrainSeats";
 import TcVerifySeats from "./pages/tc/TcVerifySeats";
+import BookSeats from "./pages/booking/BookSeats";
 
 function App() {
   return (
@@ -32,6 +33,8 @@ function App() {
         <Route path="/tc" element={<TcTrains />} />
         <Route path="/tc/train-seats" element={<TcTrainSeats />} />
         <Route path="/tc/verify-seats" element={<TcVerifySeats />} />
+
+        <Route path="/booking/seats" element={<BookSeats />} />
 
         <Route
           path="/users"

@@ -2,6 +2,7 @@ import { useState } from "react";
 import PageLayout from "../../components/layout/PageLayout";
 import StationAutocomplete from "../../components/trains/StationAutocomplete";
 import { getTrainRoutes } from "../../api/train.api";
+import { useNavigate } from "react-router-dom";
 
 export default function SearchTrains() {
   const [fromStation, setFromStation] = useState(null);
@@ -9,6 +10,7 @@ export default function SearchTrains() {
   const [date, setDate] = useState("");
   const [trains, setTrains] = useState([]);
   const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
   const handleSearch = async () => {
     if (!fromStation || !toStation || !date) {
@@ -19,19 +21,26 @@ export default function SearchTrains() {
     const res = await getTrainRoutes(
       fromStation.station_id,
       toStation.station_id,
-      date
+      date,
     );
 
     setTrains(res.data.data);
   };
 
+  const handleTrainClick = (train) => {
+    navigate(
+      `/booking/seats?trainId=${train.train_id}` +
+        `&journeyDate=${date}` +
+        `&fromStationId=${fromStation.station_id}` +
+        `&toStationId=${toStation.station_id}`,
+    );
+  };
+
   return (
     <PageLayout title="Search Trains">
       <div className="max-w-6xl mx-auto space-y-10">
-
         <div className="bg-white/5 rounded-3xl p-10">
           <div className="grid md:grid-cols-3 gap-8">
-
             <StationAutocomplete
               label="From Station"
               placeholder="New Delhi"
@@ -52,9 +61,7 @@ export default function SearchTrains() {
             />
           </div>
 
-          {error && (
-            <p className="text-red-400 mt-6 text-center">{error}</p>
-          )}
+          {error && <p className="text-red-400 mt-6 text-center">{error}</p>}
 
           <button
             onClick={handleSearch}
@@ -77,8 +84,8 @@ export default function SearchTrains() {
             </h3>
 
             <p className="text-sm text-slate-600 mt-1">
-              {t.from_station} ({t.from_departure}) →{" "}
-              {t.to_station} ({t.to_arrival})
+              {t.from_station} ({t.from_departure}) → {t.to_station} (
+              {t.to_arrival})
             </p>
 
             <div className="mt-4 text-indigo-600 font-semibold">
@@ -86,7 +93,6 @@ export default function SearchTrains() {
             </div>
           </div>
         ))}
-
       </div>
     </PageLayout>
   );

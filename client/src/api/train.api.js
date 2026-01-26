@@ -23,3 +23,38 @@ export const fetchAllTrains = async () => {
 export const fetchLiveTrainStatus = (trainNo) => {
   return api.get(`/scrape/train/${trainNo}`);
 };
+
+
+// =========================
+// Booking / Seat APIs
+// =========================
+
+export const fetchTrainClasses = async (trainId) => {
+  const res = await api.get(`/trains/${trainId}/classes`);
+  return res.data.data; // returns ["1A","2A","3A"]
+};
+
+export const fetchAvailableSeats = async ({
+  trainId,
+  journeyDate,
+  fromStationId,
+  toStationId,
+  classCode,
+}) => {
+  const res = await api.get(`/trains/${trainId}/seats/available`, {
+    params: {
+      journeyDate,
+      fromStationId,
+      toStationId,
+      classCode,
+    },
+  });
+
+  return res.data.data; // returns array of seats
+};
+
+export const fetchFare = async (trainId, params) => {
+  const res = await api.get(`/trains/${trainId}/fare`, { params });
+  return res.data.data;
+};
+
