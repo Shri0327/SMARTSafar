@@ -12,7 +12,13 @@ import TrainStatus from "./components/TrainStatus";
 import TcTrains from "./pages/tc/TcTrains";
 import TcTrainSeats from "./pages/tc/TcTrainSeats";
 import TcVerifySeats from "./pages/tc/TcVerifySeats";
+import TcLogin from "./pages/tc/TcLogin";
+import TcDashboard from "./pages/tc/TcDashboard";
+import TcCoachSelect from "./pages/tc/TcCoachSelect";
+import TcVerifyCoach from "./pages/tc/TcVerifyCoach";
+import TcChart from "./pages/tc/TcChart";
 import BookSeats from "./pages/booking/BookSeats";
+import ProtectedTcRoute from "./components/ProtectedTcRoute";
 
 function App() {
   return (
@@ -30,9 +36,49 @@ function App() {
         <Route path="/trains/status" element={<TrainStatus />} />
 
         {/* TC PANEL */}
-        <Route path="/tc" element={<TcTrains />} />
-        <Route path="/tc/train-seats" element={<TcTrainSeats />} />
-        <Route path="/tc/verify-seats" element={<TcVerifySeats />} />
+        <Route path="/tc/login" element={<TcLogin />} />
+
+        <Route path="/tc" element={
+          <ProtectedTcRoute>
+            <TcTrains />
+          </ProtectedTcRoute>
+        } />
+
+        <Route path="/tc/dashboard" element={
+          <ProtectedTcRoute>
+            <TcDashboard />
+          </ProtectedTcRoute>
+        } />
+
+        <Route path="/tc/coaches" element={
+          <ProtectedTcRoute>
+            <TcCoachSelect />
+          </ProtectedTcRoute>
+        } />
+
+        <Route path="/tc/verify-coach" element={
+          <ProtectedTcRoute>
+            <TcVerifyCoach />
+          </ProtectedTcRoute>
+        } />
+
+        <Route path="/tc/train-seats" element={
+          <ProtectedTcRoute>
+            <TcTrainSeats />
+          </ProtectedTcRoute>
+        } />
+
+        <Route path="/tc/chart" element={
+          <ProtectedTcRoute>
+            <TcChart />
+          </ProtectedTcRoute>
+        } />
+
+        <Route path="/tc/verify-seats" element={
+          <ProtectedTcRoute>
+            <TcVerifySeats />
+          </ProtectedTcRoute>
+        } />
 
         <Route path="/booking/seats" element={<BookSeats />} />
 

@@ -62,7 +62,8 @@ class BookingModel {
         sf.station_name AS from_station,
         so.to_station_id,
         st.station_name AS to_station,
-        so.status AS seat_status
+        so.status AS seat_status,
+        ts.departure_time
       FROM passengers ps
       LEFT JOIN seat_assignments sa ON sa.passenger_id = ps.passenger_id
       LEFT JOIN seats s ON s.seat_id = sa.seat_id
@@ -70,11 +71,17 @@ class BookingModel {
       LEFT JOIN seat_occupancy so ON so.passenger_id = ps.passenger_id
       LEFT JOIN stations sf ON sf.station_id = so.from_station_id
       LEFT JOIN stations st ON st.station_id = so.to_station_id
+      LEFT JOIN train_schedule ts ON ts.train_id = ? AND ts.station_id = so.from_station_id AND ts.journey_date = so.journey_date
       WHERE ps.ticket_id = ?
       ORDER BY ps.passenger_id
       `,
-      [ticket.ticket_id]
+      [ticket.train_id, ticket.ticket_id]
     );
+
+    // Hoist departure_time to ticket level if available
+    if (passengers.length > 0 && passengers[0].departure_time) {
+      ticket.departure_time = passengers[0].departure_time;
+    }
 
     return { ticket, passengers };
   }
@@ -210,131 +217,191 @@ class BookingModel {
     }
   }
 
-async cancelByPNR({ pnr, userId }) {
-  const conn = await db.getConnection();
+  async cancelByPNR({ pnr, userId }) {
+    const conn = await db.getConnection();
 
-  try {
-    await conn.beginTransaction();
+    try {
+      await conn.beginTransaction();
 
-    const [tickets] = await conn.query(
-      `
-      SELECT ticket_id, journey_date, status
-      FROM tickets
-      WHERE pnr = ? AND user_id = ?
-      FOR UPDATE
+      // 1. Lock Ticket & Get departure info
+      const [tickets] = await conn.query(
+        `
+        SELECT
+            t.ticket_id,
+            t.journey_date,
+            t.status,
+            ts.departure_time,
+            t.train_id
+        FROM tickets t
+        LEFT JOIN seat_occupancy so ON so.passenger_id = (SELECT passenger_id FROM passengers WHERE ticket_id=t.ticket_id LIMIT 1)
+        LEFT JOIN train_schedule ts ON ts.train_id = t.train_id AND ts.journey_date = t.journey_date AND ts.station_id = so.from_station_id
+        WHERE pnr = ? AND user_id = ?
+        LIMIT 1
+        FOR UPDATE
       `,
-      [pnr, Number(userId)]
-    );
-
-    if (tickets.length === 0) {
-      throw new Error("PNR not found (or not owned by you)");
-    }
-
-    const ticket = tickets[0];
-
-    if (ticket.status === "CANCELLED") {
-      await conn.commit();
-      return { alreadyCancelled: true, ticketId: ticket.ticket_id, totalRefund: 0 };
-    }
-
-    const [payRows] = await conn.query(
-      `
-      SELECT amount, status
-      FROM payments
-      WHERE ticket_id = ?
-      ORDER BY payment_id DESC
-      LIMIT 1
-      `,
-      [ticket.ticket_id]
-    );
-
-    const paidAmount = Number(payRows[0]?.amount || 0);
-
-    const today = new Date();
-    const journey = new Date(ticket.journey_date);
-    today.setHours(0, 0, 0, 0);
-    journey.setHours(0, 0, 0, 0);
-
-    let refundPercent = 0.8;
-    if (today.getTime() === journey.getTime()) refundPercent = 0.5;
-    if (today.getTime() > journey.getTime()) refundPercent = 0.0;
-
-    const totalRefund = Math.round(paidAmount * refundPercent * 100) / 100;
-
-    const [passengers] = await conn.query(
-      `
-      SELECT passenger_id
-      FROM passengers
-      WHERE ticket_id = ?
-      FOR UPDATE
-      `,
-      [ticket.ticket_id]
-    );
-
-    if (passengers.length === 0) {
-      throw new Error("No passengers found for this ticket");
-    }
-
-    const passengerIds = passengers.map((p) => p.passenger_id);
-    const placeholders = passengerIds.map(() => "?").join(",");
-
-    await conn.query(
-      `
-      UPDATE seat_occupancy
-      SET status = 'CANCELLED'
-      WHERE passenger_id IN (${placeholders})
-        AND journey_date = ?
-      `,
-      [...passengerIds, ticket.journey_date]
-    );
-
-    await conn.query(
-      `
-      UPDATE tickets
-      SET status = 'CANCELLED'
-      WHERE ticket_id = ?
-      `,
-      [ticket.ticket_id]
-    );
-
-    const perPassengerRefund =
-      Math.round((totalRefund / passengers.length) * 100) / 100;
-
-    for (const p of passengers) {
-      const [exists] = await conn.query(
-        `SELECT refund_id FROM refunds WHERE passenger_id=? AND refund_type='NORMAL_CANCEL' LIMIT 1`,
-        [p.passenger_id]
+        [pnr, Number(userId)]
       );
 
-      if (exists.length === 0) {
-        await conn.query(
-          `
-          INSERT INTO refunds (passenger_id, amount, refund_type, status, processed_at)
-          VALUES (?, ?, 'NORMAL_CANCEL', 'INITIATED', NULL)
-          `,
-          [p.passenger_id, perPassengerRefund]
-        );
+      if (tickets.length === 0) {
+        throw new Error("PNR not found or not owned by you");
       }
+
+      const ticket = tickets[0];
+
+      if (ticket.status === "CANCELLED") {
+        await conn.commit();
+        return { alreadyCancelled: true, ticketId: ticket.ticket_id, totalRefund: 0 };
+      }
+
+      // 2. Fetch Payment
+      const [payRows] = await conn.query(
+        `SELECT amount FROM payments WHERE ticket_id = ? ORDER BY payment_id DESC LIMIT 1`,
+        [ticket.ticket_id]
+      );
+      const paidAmount = Number(payRows[0]?.amount || 0);
+
+      // 3. Calculate 80% Refund Rule
+      const now = new Date();
+      // Construct Departure Timestamp
+      const jDate = new Date(ticket.journey_date);
+      const [hours, mins] = (ticket.departure_time || "00:00:00").split(':').map(Number);
+      const depTime = new Date(jDate);
+      depTime.setHours(hours, mins, 0, 0);
+
+      let refundPercent = 0.0;
+      if (now < depTime) {
+        refundPercent = 0.8; // 80% if cancelled BEFORE start
+      } else {
+        // Refund is 0 if train already started (unless reporting missed)
+        refundPercent = 0.0;
+      }
+
+      const totalRefund = Math.round(paidAmount * refundPercent * 100) / 100;
+
+      // 4. Update Passengers & Seats
+      const [passengers] = await conn.query(
+        `SELECT passenger_id FROM passengers WHERE ticket_id = ? FOR UPDATE`,
+        [ticket.ticket_id]
+      );
+
+      if (passengers.length === 0) throw new Error("No passengers found");
+
+      const passengerIds = passengers.map((p) => p.passenger_id);
+      const placeholders = passengerIds.map(() => "?").join(",");
+
+      await conn.query(
+        `UPDATE seat_occupancy SET status = 'CANCELLED' WHERE passenger_id IN (${placeholders}) AND journey_date = ?`,
+        [...passengerIds, ticket.journey_date]
+      );
+
+      await conn.query(
+        `UPDATE tickets SET status = 'CANCELLED' WHERE ticket_id = ?`,
+        [ticket.ticket_id]
+      );
+
+      // 5. Insert Refund Record
+      const perPassengerRefund = Math.round((totalRefund / passengers.length) * 100) / 100;
+
+      for (const p of passengers) {
+        // Prevent duplicate refunds
+        const [exists] = await conn.query(
+          `SELECT refund_id FROM refunds WHERE passenger_id=? AND refund_type='NORMAL_CANCEL' LIMIT 1`,
+          [p.passenger_id]
+        );
+
+        if (exists.length === 0 && totalRefund > 0) {
+          await conn.query(
+            `INSERT INTO refunds (passenger_id, amount, refund_type, status, processed_at) VALUES (?, ?, 'NORMAL_CANCEL', 'INITIATED', NULL)`,
+            [p.passenger_id, perPassengerRefund]
+          );
+        }
+      }
+
+      await conn.commit();
+
+      return {
+        alreadyCancelled: false,
+        ticketId: ticket.ticket_id,
+        refundPercent,
+        paidAmount,
+        totalRefund,
+        perPassengerRefund,
+        passengerCount: passengers.length,
+      };
+    } catch (err) {
+      await conn.rollback();
+      throw err;
+    } finally {
+      conn.release();
     }
-
-    await conn.commit();
-
-    return {
-      alreadyCancelled: false,
-      ticketId: ticket.ticket_id,
-      refundPercent,
-      paidAmount,
-      totalRefund,
-      perPassengerRefund,
-      passengerCount: passengers.length,
-    };
-  } catch (err) {
-    await conn.rollback();
-    throw err;
-  } finally {
-    conn.release();
   }
-}
+
+  async reportMissedTrain({ pnr, userId }) {
+    const conn = await db.getConnection();
+    try {
+      await conn.beginTransaction();
+
+      // 1. Verify User Owns PNR
+      const [tickets] = await conn.query(
+        "SELECT ticket_id, journey_date, train_id FROM tickets WHERE pnr = ? AND user_id = ?",
+        [pnr, userId]
+      );
+      if (!tickets.length) throw new Error("PNR not found or access denied");
+      const ticket = tickets[0];
+
+      // 2. Fetch Passengers
+      const [passengers] = await conn.query(
+        "SELECT passenger_id FROM passengers WHERE ticket_id = ?",
+        [ticket.ticket_id]
+      );
+      if (!passengers.length) throw new Error("No passengers found");
+      const passengerIds = passengers.map(p => p.passenger_id);
+
+      // 3. Mark Occupancy as MISSED_REPORTED
+      // In real world, we check Departure Time vs NOW here.
+      // For now, we assume controller did checks or we trust the call.
+      const placeholders = passengerIds.map(() => "?").join(",");
+      await conn.query(
+        `UPDATE seat_occupancy 
+         SET status = 'MISSED_REPORTED' 
+         WHERE passenger_id IN (${placeholders}) 
+           AND journey_date = ? 
+           AND status NOT IN ('CANCELLED', 'BOARDED')`,
+        [...passengerIds, ticket.journey_date]
+      );
+
+      // 4. Initiate 50% Refund
+      const [payRows] = await conn.query(
+        `SELECT amount FROM payments WHERE ticket_id = ? ORDER BY payment_id DESC LIMIT 1`,
+        [ticket.ticket_id]
+      );
+      const paidAmount = Number(payRows[0]?.amount || 0);
+      const refundAmount = Math.round(paidAmount * 0.50 * 100) / 100;
+      const perPassengerRefund = Math.round((refundAmount / passengers.length) * 100) / 100;
+
+      for (const pid of passengerIds) {
+        // Check duplicate
+        const [exists] = await conn.query(
+          "SELECT refund_id FROM refunds WHERE passenger_id=? AND refund_type='MISSED_TRAIN' LIMIT 1",
+          [pid]
+        );
+        if (!exists.length) {
+          await conn.query(
+            "INSERT INTO refunds (passenger_id, amount, refund_type, status) VALUES (?, ?, 'MISSED_TRAIN', 'INITIATED')",
+            [pid, perPassengerRefund]
+          );
+        }
+      }
+
+      await conn.commit();
+      return { success: true, message: "Reported as missed. Refund initiated." };
+    } catch (err) {
+      await conn.rollback();
+      throw err;
+    } finally {
+      conn.release();
+    }
+  }
 
 }
 

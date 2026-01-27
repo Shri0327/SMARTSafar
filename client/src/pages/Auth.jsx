@@ -27,6 +27,24 @@ export default function Auth() {
             <Register />
           </div>
         </div>
+
+        {/* TC Login Link */}
+        <div className="absolute bottom-8 text-center w-full z-20">
+          <a
+            href="/tc/login"
+            className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all font-medium text-sm backdrop-blur-md group"
+          >
+            <svg
+              className="w-4 h-4 text-indigo-400 group-hover:text-indigo-300 transition-colors"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11.536 19.464a1.5 1.5 0 01-2.122 0l-.343-.343+1.414-1.414a1.5 1.5 0 000-2.122l-1.414-1.414a1.5 1.5 0 00-2.122 0l-.343-.343L12 11.293a6 6 0 015 5.707z" />
+            </svg>
+            Ticket Collector Access
+          </a>
+        </div>
       </div>
     </div>
   );

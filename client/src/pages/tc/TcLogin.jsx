@@ -23,7 +23,7 @@ export default function TcLogin() {
             localStorage.setItem("token", res.data.token);
 
             // Redirect to TC dashboard
-            navigate("/tc");
+            navigate("/tc/dashboard");
         } catch (err) {
             setError(err.response?.data?.error || "Invalid credentials");
         }

@@ -9,5 +9,6 @@ const bookingController = new BookingController();
 router.post("/checkout", authenticate, bookingController.checkout);
 router.get("/pnr/:pnr", authenticate, bookingController.getPNRStatus);
 router.post("/:pnr/cancel", authenticate, bookingController.cancelPNR);
+router.post("/:pnr/missed", authenticate, bookingController.reportMissed);
 
 export default router;

@@ -14,3 +14,8 @@ export const cancelBookingByPNR = async (pnr) => {
   const res = await api.post(`/bookings/${pnr}/cancel`, {});
   return res.data;
 };
+
+export const reportMissedTrain = async (pnr) => {
+  const res = await api.post(`/bookings/${pnr}/missed`, {});
+  return res.data;
+};

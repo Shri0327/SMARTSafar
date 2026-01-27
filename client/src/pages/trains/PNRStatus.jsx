@@ -135,10 +135,9 @@ export default function PNRStatus() {
                 onClick={handleCancel}
                 disabled={!canCancel || loading}
                 className={`w-full md:w-auto px-6 py-3 rounded-2xl font-bold transition-all
-                  ${
-                    canCancel
-                      ? "bg-red-600 hover:bg-red-500 active:scale-95"
-                      : "bg-white/10 text-white/40 cursor-not-allowed"
+                  ${canCancel
+                    ? "bg-red-600 hover:bg-red-500 active:scale-95"
+                    : "bg-white/10 text-white/40 cursor-not-allowed"
                   } disabled:opacity-60`}
               >
                 {loading ? "Processing..." : "Cancel Ticket"}
@@ -149,6 +148,55 @@ export default function PNRStatus() {
                   Ticket can only be cancelled when status is BOOKED.
                 </div>
               )}
+
+              {/* REPORT MISSED TRAIN (Demo Specific) */}
+              {result.ticket.status === 'BOOKED' && (() => {
+                // Time Validation Logic
+                const now = new Date();
+                const jDate = new Date(result.ticket.journey_date);
+                const [hours, mins] = (result.ticket.departure_time || "00:00:00").split(':').map(Number);
+
+                // Set departure timestamp
+                const depTime = new Date(jDate);
+                depTime.setHours(hours, mins, 0, 0);
+
+                // 15 Minutes Window
+                const windowEnd = new Date(depTime.getTime() + 15 * 60 * 1000);
+
+                // Check if active
+                const hasStarted = now >= depTime;
+                const isWithinWindow = now <= windowEnd;
+                const isReportable = hasStarted && isWithinWindow;
+
+                // Override for Demo (Optional: if date is wrong, we might strictly fail)
+                // For now, strict check as requested.
+
+                if (!isReportable) return null;
+
+                return (
+                  <div className="flex flex-col gap-2 w-full md:w-auto">
+                    <button
+                      onClick={async () => {
+                        if (!confirm("Are you sure you missed the train? You will get 50% refund.")) return;
+                        setLoading(true);
+                        try {
+                          const { reportMissedTrain } = await import("../../api/booking.api");
+                          await reportMissedTrain(result.ticket.pnr);
+                          alert("Reported! Refund initiated.");
+                          handleCheck();
+                        } catch (e) {
+                          alert(e?.response?.data?.message || "Failed to report.");
+                        } finally {
+                          setLoading(false);
+                        }
+                      }}
+                      className="px-6 py-3 rounded-2xl font-bold transition-all shadow-lg bg-orange-600 hover:bg-orange-500 text-white shadow-orange-900/20"
+                    >
+                      I Missed My Train
+                    </button>
+                  </div>
+                );
+              })()}
             </div>
 
             <div className="mt-6">
