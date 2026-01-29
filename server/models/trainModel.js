@@ -1,6 +1,14 @@
 import db from "../config/db.js";
 
 class TrainModel {
+  async getTrainDetailsByNumber(trainNumber) {
+    const [rows] = await db.query(
+      "SELECT train_id, train_number, train_name FROM trains WHERE train_number = ?",
+      [trainNumber]
+    );
+    return rows[0] || null;
+  }
+
   /* Station A → Station B */
   async getTrainsBetweenStations(fromId, toId, journeyDate) {
     const sql = `
@@ -70,7 +78,7 @@ class TrainModel {
     return rows;
   }
 
-    async searchTrains(from, to, journeyDate) {
+  async searchTrains(from, to, journeyDate) {
     const sql = `
       SELECT DISTINCT
         t.train_id,
@@ -113,7 +121,7 @@ class TrainModel {
     return rows;
   }
 
-    /* Available classes for a train (based on coaches) */
+  /* Available classes for a train (based on coaches) */
   async getTrainClasses(trainId) {
     const sql = `
       SELECT DISTINCT class_code
@@ -164,8 +172,8 @@ class TrainModel {
   }
 
   // Fare calculation: (distance_to - distance_from) * price_per_km * passengerCount
-async calculateFare(trainId, fromStationId, toStationId, classCode, passengerCount = 1) {
-  const sql = `
+  async calculateFare(trainId, fromStationId, toStationId, classCode, passengerCount = 1) {
+    const sql = `
     SELECT
       t.train_id,
       ? AS from_station_id,
@@ -184,22 +192,22 @@ async calculateFare(trainId, fromStationId, toStationId, classCode, passengerCou
     LIMIT 1;
   `;
 
-  const [rows] = await db.query(sql, [
-    Number(fromStationId),
-    Number(toStationId),
-    classCode,
-    Number(passengerCount),
-    Number(fromStationId),
-    Number(toStationId),
-    classCode,
-    Number(trainId),
-  ]);
+    const [rows] = await db.query(sql, [
+      Number(fromStationId),
+      Number(toStationId),
+      classCode,
+      Number(passengerCount),
+      Number(fromStationId),
+      Number(toStationId),
+      classCode,
+      Number(trainId),
+    ]);
 
-  return rows[0] || null;
-}
+    return rows[0] || null;
+  }
 
   //Add more train related database queries here as needed
-  
+
 
 }
 

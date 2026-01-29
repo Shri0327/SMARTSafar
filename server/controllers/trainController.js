@@ -86,9 +86,9 @@ class TrainController {
     }
   };
 
-    /**
-   * GET /api/trains/:trainId/classes
-   */
+  /**
+ * GET /api/trains/:trainId/classes
+ */
   getTrainClasses = async (req, res, next) => {
     try {
       const { trainId } = req.params;
@@ -112,10 +112,10 @@ class TrainController {
     }
   };
 
-    /**
-   * GET /api/trains/:trainId/seats/available
-   * ?journeyDate=2026-02-01&fromStationId=1&toStationId=5&classCode=3A
-   */
+  /**
+ * GET /api/trains/:trainId/seats/available
+ * ?journeyDate=2026-02-01&fromStationId=1&toStationId=5&classCode=3A
+ */
   getAvailableSeats = async (req, res, next) => {
     try {
       const { trainId } = req.params;
@@ -150,41 +150,56 @@ class TrainController {
   /**
  * GET /trains/:trainId/fare?fromStationId=1&toStationId=5&classCode=2A&passengers=2
  */
-getFare = async (req, res, next) => {
-  try {
-    const { trainId } = req.params;
-    const { fromStationId, toStationId, classCode, passengers } = req.query;
+  getFare = async (req, res, next) => {
+    try {
+      const { trainId } = req.params;
+      const { fromStationId, toStationId, classCode, passengers } = req.query;
 
-    if (!fromStationId || !toStationId || !classCode) {
-      return res.status(400).json({
-        success: false,
-        message: "fromStationId, toStationId and classCode are required",
-      });
+      if (!fromStationId || !toStationId || !classCode) {
+        return res.status(400).json({
+          success: false,
+          message: "fromStationId, toStationId and classCode are required",
+        });
+      }
+
+      const passengerCount = passengers ? Number(passengers) : 1;
+
+      const fare = await trainModel.calculateFare(
+        Number(trainId),
+        Number(fromStationId),
+        Number(toStationId),
+        classCode,
+        passengerCount
+      );
+
+      if (!fare) {
+        return res.status(404).json({
+          success: false,
+          message: "Fare not found (check train route or fare_rules)",
+        });
+      }
+
+      res.json({ success: true, data: fare });
+    } catch (err) {
+      next(err);
     }
+  };
 
-    const passengerCount = passengers ? Number(passengers) : 1;
 
-    const fare = await trainModel.calculateFare(
-      Number(trainId),
-      Number(fromStationId),
-      Number(toStationId),
-      classCode,
-      passengerCount
-    );
+  getTrainByNumber = async (req, res, next) => {
+    try {
+      const { trainNumber } = req.params;
+      const train = await trainModel.getTrainDetailsByNumber(trainNumber);
 
-    if (!fare) {
-      return res.status(404).json({
-        success: false,
-        message: "Fare not found (check train route or fare_rules)",
-      });
+      if (!train) {
+        return res.status(404).json({ success: false, message: "Train not found" });
+      }
+
+      res.json({ success: true, data: train });
+    } catch (err) {
+      next(err);
     }
-
-    res.json({ success: true, data: fare });
-  } catch (err) {
-    next(err);
-  }
-};
-
+  };
 
   // Add train-related controller methods here ( after creating corresponding model methods )
 }

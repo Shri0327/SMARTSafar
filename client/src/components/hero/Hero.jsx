@@ -33,9 +33,9 @@ export default function Hero() {
 
                 {/* Search Widget Container */}
                 <div className="w-full max-w-5xl z-10 animate-fade-in-up delay-200">
-                    <div className="transition-all duration-500 hover:scale-[1.01] hover:shadow-2xl shadow-brand-900/20">
-                        <SearchBar />
-                    </div>
+// This was a thought, I need to check SearchBar logic first.
+                // I will skip this replace for now and inspect SearchBar.
+
                 </div>
 
                 {/* Trust Indicators */}

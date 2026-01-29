@@ -1,21 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
-import {
-  fetchTrainClasses,
-  fetchAvailableSeats,
-  fetchFare,
-} from "../../api/train.api";
+import { fetchTrainClasses, fetchAvailableSeats, fetchFare } from "../../api/train.api";
 import { checkoutBooking } from "../../api/booking.api";
 import SeatIcon from "../../components/common/SeatIcon";
+import PageLayout from "../../components/layout/PageLayout";
 
 export default function BookSeats() {
   const [sp] = useSearchParams();
-
   const trainId = sp.get("trainId");
   const journeyDate = sp.get("journeyDate");
   const fromStationId = sp.get("fromStationId");
   const toStationId = sp.get("toStationId");
-
   const navigate = useNavigate();
 
   const [classes, setClasses] = useState([]);
@@ -25,13 +20,10 @@ export default function BookSeats() {
   const [seats, setSeats] = useState([]);
   const [selected, setSelected] = useState(new Set());
 
-  const [passengers, setPassengers] = useState([
-    { name: "", age: "", gender: "M" },
-  ]);
+  const [passengers, setPassengers] = useState([{ name: "", age: "", gender: "M" }]);
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState("");
   const [confirmedPNR, setConfirmedPNR] = useState(null);
-
   const [fare, setFare] = useState(null);
 
   useEffect(() => {
@@ -43,22 +35,13 @@ export default function BookSeats() {
   }, [trainId]);
 
   useEffect(() => {
-    // rebuild passenger fields when count changes
-    setPassengers((prev) => {
-      const next = Array.from(
-        { length: passengerCount },
-        (_, i) => prev[i] ?? { name: "", age: "", gender: "M" },
-      );
-      return next;
-    });
-
+    setPassengers((prev) => Array.from({ length: passengerCount }, (_, i) => prev[i] ?? { name: "", age: "", gender: "M" }));
     setSelected(new Set());
-    setFare(null); // ✅ fare depends on passenger count
+    setFare(null);
     setConfirmedPNR(null);
   }, [passengerCount]);
 
   useEffect(() => {
-    // ✅ fare depends on class as well
     setFare(null);
     setSelected(new Set());
     setConfirmedPNR(null);
@@ -81,44 +64,21 @@ export default function BookSeats() {
   const loadSeats = async () => {
     setMsg("");
     setConfirmedPNR(null);
-
-    if (
-      !trainId ||
-      !journeyDate ||
-      !fromStationId ||
-      !toStationId ||
-      !classCode
-    ) {
-      setMsg(
-        "Missing booking details. Please go back and select a train again.",
-      );
+    if (!trainId || !journeyDate || !fromStationId || !toStationId || !classCode) {
+      setMsg("Missing booking details.");
       return;
     }
 
     setLoading(true);
     try {
-      // ✅ 1) Fetch seats
-      const seatData = await fetchAvailableSeats({
-        trainId,
-        journeyDate,
-        fromStationId,
-        toStationId,
-        classCode,
-      });
+      const seatData = await fetchAvailableSeats({ trainId, journeyDate, fromStationId, toStationId, classCode });
       setSeats(seatData || []);
       setSelected(new Set());
-
-      // ✅ 2) Fetch fare
-      const fareData = await fetchFare(trainId, {
-        fromStationId,
-        toStationId,
-        classCode,
-        passengers: passengerCount,
-      });
+      const fareData = await fetchFare(trainId, { fromStationId, toStationId, classCode, passengers: passengerCount });
       setFare(fareData);
     } catch (e) {
       setFare(null);
-      setMsg(e?.response?.data?.message || "Failed to load seats/fare");
+      setMsg(e?.response?.data?.message || "Failed to load info");
     } finally {
       setLoading(false);
     }
@@ -126,19 +86,8 @@ export default function BookSeats() {
 
   const confirmBooking = async () => {
     setMsg("");
-
-    if (!fare) {
-      setMsg("Please check availability to calculate fare first.");
-      return;
-    }
-
-    if (selectedIds.length !== passengerCount) {
-      setMsg(`Select exactly ${passengerCount} seats`);
-      return;
-    }
-
-    if (passengers.some((p) => !p.name.trim())) {
-      setMsg("Enter all passenger names");
+    if (!fare || selectedIds.length !== passengerCount || passengers.some((p) => !p.name.trim())) {
+      setMsg("Please complete all details and select seats.");
       return;
     }
 
@@ -149,306 +98,298 @@ export default function BookSeats() {
         journeyDate,
         fromStationId: Number(fromStationId),
         toStationId: Number(toStationId),
-        passengers: passengers.map((p) => ({
-          name: p.name,
-          age: p.age ? Number(p.age) : null,
-          gender: p.gender,
-        })),
+        passengers: passengers.map((p) => ({ name: p.name, age: p.age ? Number(p.age) : null, gender: p.gender })),
         selectedSeatIds: selectedIds.map(Number),
-        amount: Number(fare.total_fare ?? 0), // ✅ real fare
+        amount: Number(fare.total_fare ?? 0),
       });
 
       setConfirmedPNR(res?.data?.pnr);
       setMsg("✅ Booking confirmed!");
     } catch (e) {
-      setMsg(
-        e?.response?.data?.error ||
-        e?.response?.data?.message ||
-        e.message ||
-        "Booking failed",
-      );
+      setMsg(e?.response?.data?.error || "Booking failed");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white pb-20">
-      {/* Header */}
-      <div className="bg-slate-900 border-b border-white/10 px-6 py-4 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
+    <div className="min-h-screen bg-slate-950 text-white font-sans selection:bg-indigo-500/30">
+      {/* TOP NAV / HEADER */}
+      <div className="bg-slate-900/80 backdrop-blur-md border-b border-white/5 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold">Book Seats</h1>
-            <p className="text-xs text-white/50">
-              Train #{trainId} • {journeyDate} • {fromStationId} → {toStationId}
-            </p>
+            <h1 className="text-lg font-bold font-display tracking-tight text-white flex items-center gap-2">
+              <span className="text-indigo-400">SELECT SEATS</span>
+              <span className="text-slate-600">/</span>
+              <span className="text-sm font-mono text-slate-400">#{trainId}</span>
+            </h1>
           </div>
-          <div className="text-sm font-mono text-emerald-400">
-            {selectedIds.length}/{passengerCount} Selected
+          <div className="flex items-center gap-4">
+            <div className="text-xs uppercase font-bold text-slate-500 tracking-wider hidden md:block">
+              {fromStationId} ➔ {toStationId}
+            </div>
+            <div className="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg shadow-indigo-500/20">
+              {journeyDate}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-        {/* LEFT COLUMN: Controls & Seat Map */}
-        <div className="lg:col-span-2 space-y-6">
+        {/* LEFT: COACH MAP (8 Cols) */}
+        <div className="lg:col-span-8 space-y-6">
 
-          {/* Controls Card */}
-          <div className="bg-slate-900 border border-white/10 rounded-2xl p-5 shadow-lg">
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 items-end">
-              <div>
-                <label className="block text-[10px] uppercase font-bold text-white/50 mb-1">Class</label>
-                <select
-                  value={classCode}
-                  onChange={(e) => setClassCode(e.target.value)}
-                  className="w-full rounded bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:border-indigo-500 outline-none"
-                >
-                  {classes.map((c) => <option key={c} value={c}>{c}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="block text-[10px] uppercase font-bold text-white/50 mb-1">Passengers</label>
-                <div className="flex items-center gap-3 bg-slate-800 border border-slate-700 rounded px-2 py-1.5">
-                  <button onClick={() => setPassengerCount(Math.max(1, passengerCount - 1))} className="text-slate-400 hover:text-white px-2 font-bold">-</button>
-                  <span className="flex-1 text-center font-mono">{passengerCount}</span>
-                  <button onClick={() => setPassengerCount(Math.min(6, passengerCount + 1))} className="text-slate-400 hover:text-white px-2 font-bold">+</button>
-                </div>
-              </div>
-              <button
-                onClick={loadSeats}
-                disabled={loading}
-                className="rounded bg-indigo-600 hover:bg-indigo-500 py-2 font-bold uppercase text-xs tracking-wider transition-all disabled:opacity-50"
+          {/* Control Bar (Glassmorphism) */}
+          <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-4 rounded-2xl flex flex-wrap md:flex-nowrap gap-4 items-end shadow-xl">
+            <div className="w-full md:w-auto flex-1">
+              <label className="text-[10px] uppercase font-bold text-indigo-300 tracking-wider mb-1 block">Class</label>
+              <select
+                value={classCode}
+                onChange={(e) => setClassCode(e.target.value)}
+                className="w-full bg-slate-900 border border-slate-700 text-white text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
               >
-                {loading ? "Searching..." : "Show Seats"}
-              </button>
+                {classes.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
             </div>
+            <div className="w-1/2 md:w-auto md:min-w-[140px]">
+              <label className="text-[10px] uppercase font-bold text-indigo-300 tracking-wider mb-1 block">Travelers</label>
+              <div className="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-2">
+                <button onClick={() => setPassengerCount(Math.max(1, passengerCount - 1))} className="p-2 text-slate-400 hover:text-white transition-colors text-lg font-bold">-</button>
+                <span className="flex-1 text-center font-mono font-bold">{passengerCount}</span>
+                <button onClick={() => setPassengerCount(Math.min(6, passengerCount + 1))} className="p-2 text-slate-400 hover:text-white transition-colors text-lg font-bold">+</button>
+              </div>
+            </div>
+            <button
+              onClick={loadSeats}
+              disabled={loading}
+              className="w-auto md:flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm uppercase tracking-wide py-3 px-6 rounded-xl shadow-lg shadow-indigo-600/20 hover:shadow-indigo-600/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading ? "Searching..." : "Show Map"}
+            </button>
           </div>
 
-          {/* SEAT MAP - COACH VIEW */}
-          <div className="bg-slate-900 border border-white/10 rounded-2xl p-6 shadow-lg lg:min-h-[500px] overflow-hidden">
-            {!loading && seats.length === 0 && <div className="text-center text-white/30 py-10">Select details to view map</div>}
-            {loading && <div className="text-center text-indigo-400 py-10 animate-pulse">Loading Coach Layout...</div>}
+          {/* THE VISUAL MAP CONTAINER */}
+          <div className="bg-slate-900 border border-white/5 rounded-3xl p-1 shadow-2xl overflow-hidden min-h-[500px] relative">
 
-            {seats.length > 0 && (
-              <div className="w-full overflow-x-auto">
-                <div className="min-w-[300px] mx-auto">
-                  {/* LEGEND */}
-                  <div className="flex justify-center gap-6 mb-6 text-xs font-bold uppercase text-slate-400">
-                    <div className="flex items-center gap-2"><div className="w-4 h-4 bg-white border border-slate-300 rounded"></div> Available</div>
-                    <div className="flex items-center gap-2"><div className="w-4 h-4 bg-slate-200 border border-slate-300 rounded"></div> Booked</div>
-                    <div className="flex items-center gap-2"><div className="w-4 h-4 bg-green-500 border border-green-600 rounded"></div> Selected</div>
-                  </div>
+            {(!loading && seats.length === 0) && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-600">
+                <svg className="w-16 h-16 mb-4 opacity-20" fill="currentColor" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                <p className="text-sm font-medium">Select Class & Passengers to Load Map</p>
+              </div>
+            )}
 
-                  {/* COACH RENDERER */}
-                  {(() => {
-                    // Detect Type
-                    const isCC = classCode.includes('CC') || classCode.includes('EC') || classCode.includes('2S');
-                    // Group by Coach
-                    const seatsByCoach = seats.reduce((acc, seat) => {
-                      const c = seat.coach_number;
-                      if (!acc[c]) acc[c] = [];
-                      acc[c].push(seat);
-                      return acc;
-                    }, {});
-
-                    return Object.keys(seatsByCoach).map(coachNum => {
-                      const coachSeats = seatsByCoach[coachNum];
-
-                      return (
-                        <div key={coachNum} className="mb-12">
-                          <div className="text-center text-slate-500 font-bold mb-2 uppercase tracking-widest text-sm">Coach {coachNum}</div>
-
-                          {/* THE COACH CONTAINER - Light Theme */}
-                          <div className="bg-slate-100 border-2 border-slate-300 rounded-3xl p-4 md:p-8 relative shadow-inner max-w-2xl mx-auto">
-
-                            {/* Engine/Vestibule Indicator at Top */}
-                            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-2 bg-slate-300 rounded-b-lg"></div>
-
-                            {isCC ? (
-                              // --- CHAIR CAR LAYOUT ---
-                              <div className="space-y-4">
-                                {/* Header Labels */}
-                                <div className="grid grid-cols-7 gap-2 text-[9px] font-black uppercase text-slate-400 text-center mb-2">
-                                  <div className="col-span-1 text-left pl-2">Window</div> {/* A */}
-                                  <div className="col-span-1">Middle</div> {/* B */}
-                                  <div className="col-span-1 text-right pr-2">Aisle</div>  {/* C */}
-                                  <div className="col-span-1"></div> {/* AISLE GAP */}
-                                  <div className="col-span-1 text-left pl-2">Aisle</div>  {/* D */}
-                                  <div className="col-span-2 text-right pr-2">Window</div> {/* E */}
-                                </div>
-
-                                {Array.from({ length: Math.ceil(coachSeats.length / 5) }).map((_, i) => (
-                                  <div key={i} className="grid grid-cols-7 gap-2 items-center">
-                                    {/* Left: 3 Seats */}
-                                    <div className="col-span-3 grid grid-cols-3 gap-1">
-                                      {coachSeats.slice(i * 5, i * 5 + 3).map(s => (
-                                        <SeatIcon key={s.seat_id} type="CHAIR"
-                                          label={s.seat_number} subLabel={s.seat_type} status={selected.has(s.seat_id) ? 'SELECTED' : 'AVAILABLE'} onClick={() => toggleSeat(s.seat_id)}
-                                        />
-                                      ))}
-                                    </div>
-                                    {/* Gap */}
-                                    <div className="col-span-1 flex justify-center items-center">
-                                      <div className="text-[10px] font-mono text-slate-300 transform -rotate-90 opacity-20">{i % 2 === 0 ? 'AISLE' : ''}</div>
-                                    </div>
-                                    {/* Right: 2 Seats */}
-                                    <div className="col-span-3 grid grid-cols-3 gap-1">
-                                      <div className="col-span-2 grid grid-cols-2 gap-1">
-                                        {coachSeats.slice(i * 5 + 3, i * 5 + 5).map(s => (
-                                          <SeatIcon key={s.seat_id} type="CHAIR" className=""
-                                            label={s.seat_number} subLabel={s.seat_type} status={selected.has(s.seat_id) ? 'SELECTED' : 'AVAILABLE'} onClick={() => toggleSeat(s.seat_id)}
-                                          />
-                                        ))}
-                                      </div>
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            ) : (
-                              // --- SLEEPER LAYOUT ---
-                              <div className="flex flex-col gap-4 relative">
-                                {Array.from({ length: Math.ceil(coachSeats.length / 8) }).map((_, i) => (
-                                  <div key={i} className="flex gap-6 relative">
-
-                                    {/* Explicit Row Labels for First Bay */}
-                                    {i === 0 && (
-                                      <div className="absolute -left-12 top-0 h-full flex flex-col justify-between py-2 text-[8px] font-black text-slate-400 text-right pr-2 ">
-                                        <div className="h-12 flex items-center justify-end">UPPER</div>
-                                        <div className="h-12 flex items-center justify-end">MIDDLE</div>
-                                        <div className="h-12 flex items-center justify-end">LOWER</div>
-                                      </div>
-                                    )}
-
-                                    {/* Main Compartment (Left) */}
-                                    <div className="w-2/3 border border-slate-300 rounded bg-white p-2 shadow-sm">
-                                      <div className="grid grid-cols-2 gap-x-8 gap-y-2">
-                                        {/* Render columns of berths. We want 3,2,1 (Top down) */}
-                                        {[0, 3].map(offset => (
-                                          <div key={offset} className="flex flex-col-reverse gap-2">
-                                            {/* Reverse because slice gives 1,2,3 (LB,MB,UB). Flex-reverse makes 1(LB) bottom, 3(UB) top. */}
-                                            {coachSeats.slice(i * 8 + offset, i * 8 + offset + 3).map(s => (
-                                              <SeatIcon key={s.seat_id} type="BERTH"
-                                                label={s.seat_number} subLabel={s.seat_type} status={selected.has(s.seat_id) ? 'SELECTED' : 'AVAILABLE'} onClick={() => toggleSeat(s.seat_id)}
-                                              />
-                                            ))}
-                                          </div>
-                                        ))}
-                                      </div>
-                                    </div>
-
-                                    {/* Aisle Gap */}
-                                    <div className="w-8 flex items-center justify-center"></div>
-
-                                    {/* Side Berths (Right) */}
-                                    <div className="w-1/3 flex flex-col justify-between border border-slate-300 rounded bg-white p-2 shadow-sm">
-                                      {coachSeats.slice(i * 8 + 6, i * 8 + 8).reverse().map(s => ( // Reverse so 8(SU) is Top, 7(SL) is Bot
-                                        <SeatIcon key={s.seat_id} type="BERTH"
-                                          label={s.seat_number} subLabel={s.seat_type} status={selected.has(s.seat_id) ? 'SELECTED' : 'AVAILABLE'} onClick={() => toggleSeat(s.seat_id)}
-                                        />
-                                      ))}
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    });
-                  })()}
+            {loading && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm z-10 transition-all">
+                <div className="flex flex-col items-center">
+                  <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                  <span className="text-indigo-400 font-bold text-sm tracking-widest uppercase">Loading Coach Layout...</span>
                 </div>
               </div>
             )}
+
+            {/* LEGEND */}
+            {seats.length > 0 && (
+              <div className="absolute top-4 left-4 z-10 bg-black/60 backdrop-blur rounded-lg p-2 border border-white/10 flex flex-col gap-2 shadow-lg">
+                <div className="flex items-center gap-2"><div className="w-3 h-3 bg-white border border-slate-500 rounded-sm"></div> <span className="text-[10px] font-bold text-white uppercase">Avail</span></div>
+                <div className="flex items-center gap-2"><div className="w-3 h-3 bg-slate-800 border border-slate-700 rounded-sm"></div> <span className="text-[10px] font-bold text-slate-500 uppercase">Booked</span></div>
+                <div className="flex items-center gap-2"><div className="w-3 h-3 bg-indigo-500 border border-indigo-400 rounded-sm shadow-[0_0_8px_rgba(99,102,241,0.6)]"></div> <span className="text-[10px] font-bold text-indigo-300 uppercase">Selected</span></div>
+              </div>
+            )}
+
+            <div className="p-8 h-full overflow-auto custom-scrollbar">
+              {/* COACH RENDERER */}
+              {seats.length > 0 && (() => {
+                const isCC = classCode.includes('CC') || classCode.includes('EC') || classCode.includes('2S');
+                const seatsByCoach = seats.reduce((acc, seat) => {
+                  const c = seat.coach_number;
+                  if (!acc[c]) acc[c] = [];
+                  acc[c].push(seat);
+                  return acc;
+                }, {});
+
+                return Object.keys(seatsByCoach).map(coachNum => {
+                  const coachSeats = seatsByCoach[coachNum];
+                  return (
+                    <div key={coachNum} className="mb-16">
+                      <div className="text-center mb-4">
+                        <span className="inline-block bg-slate-800 text-slate-300 text-xs font-bold px-3 py-1 rounded-full border border-slate-700 uppercase tracking-widest">
+                          Coach {coachNum}
+                        </span>
+                      </div>
+
+                      {/* REALISTIC COACH CONTAINER */}
+                      <div className="relative bg-slate-200 rounded-[2.5rem] p-3 shadow-[inset_0_4px_20px_rgba(0,0,0,0.2)] max-w-2xl mx-auto border-4 border-slate-400">
+                        {/* Exterior Windows Pattern (Decoration) */}
+                        <div className="absolute -left-1 top-12 bottom-12 w-1 bg-slate-400 flex flex-col justify-around py-4">
+                          {[...Array(6)].map((_, i) => <div key={i} className="h-6 bg-slate-900/20 w-full mb-8 rounded-r"></div>)}
+                        </div>
+                        <div className="absolute -right-1 top-12 bottom-12 w-1 bg-slate-400 flex flex-col justify-around py-4">
+                          {[...Array(6)].map((_, i) => <div key={i} className="h-6 bg-slate-900/20 w-full mb-8 rounded-l"></div>)}
+                        </div>
+
+                        {/* Interior Floor */}
+                        <div className="bg-[#e2e8f0] rounded-[2rem] p-6 min-h-[400px]">
+                          {isCC ? (
+                            // --- CHAIR CAR LAYOUT (Visual Grid) ---
+                            <div className="flex flex-col gap-6">
+                              {Array.from({ length: Math.ceil(coachSeats.length / 5) }).map((_, i) => (
+                                <div key={i} className="flex justify-between items-center px-4">
+                                  {/* Left Side (3 Seats) */}
+                                  <div className="flex gap-2">
+                                    {coachSeats.slice(i * 5, i * 5 + 3).map(s => (
+                                      <SeatIcon key={s.seat_id} type="CHAIR" className="transform hover:-translate-y-1"
+                                        label={s.seat_number} subLabel={s.seat_type} status={selected.has(s.seat_id) ? 'SELECTED' : s.status || 'AVAILABLE'} onClick={() => toggleSeat(s.seat_id)}
+                                      />
+                                    ))}
+                                  </div>
+                                  {/* Aisle */}
+                                  <div className="w-8 flex justify-center"><div className="h-full w-px bg-slate-300 dashed"></div></div>
+                                  {/* Right Side (2 Seats) */}
+                                  <div className="flex gap-2">
+                                    {coachSeats.slice(i * 5 + 3, i * 5 + 5).map(s => (
+                                      <SeatIcon key={s.seat_id} type="CHAIR" className="transform hover:-translate-y-1"
+                                        label={s.seat_number} subLabel={s.seat_type} status={selected.has(s.seat_id) ? 'SELECTED' : s.status || 'AVAILABLE'} onClick={() => toggleSeat(s.seat_id)}
+                                      />
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            // --- SLEEPER LAYOUT (Visual Compartments) ---
+                            <div className="flex flex-col gap-6">
+                              {Array.from({ length: Math.ceil(coachSeats.length / 8) }).map((_, i) => (
+                                <div key={i} className="flex gap-8 relative p-2 border border-slate-300/50 rounded-lg">
+                                  <div className="w-2/3 grid grid-cols-2 gap-x-12 gap-y-2">
+                                    {/* Berths Left */}
+                                    <div className="flex flex-col-reverse gap-2">
+                                      {coachSeats.slice(i * 8, i * 8 + 3).map(s => (
+                                        <SeatIcon key={s.seat_id} type="BERTH" className="w-[70px] h-[35px]"
+                                          label={s.seat_number} subLabel={s.seat_type} status={selected.has(s.seat_id) ? 'SELECTED' : s.status || 'AVAILABLE'} onClick={() => toggleSeat(s.seat_id)}
+                                        />
+                                      ))}
+                                    </div>
+                                    {/* Berths Right (Facing) */}
+                                    <div className="flex flex-col-reverse gap-2">
+                                      {coachSeats.slice(i * 8 + 3, i * 8 + 6).map(s => (
+                                        <SeatIcon key={s.seat_id} type="BERTH" className="w-[70px] h-[35px]"
+                                          label={s.seat_number} subLabel={s.seat_type} status={selected.has(s.seat_id) ? 'SELECTED' : s.status || 'AVAILABLE'} onClick={() => toggleSeat(s.seat_id)}
+                                        />
+                                      ))}
+                                    </div>
+                                  </div>
+                                  {/* Side Berths */}
+                                  <div className="w-1/3 flex flex-col justify-between border-l border-slate-300 pl-4">
+                                    {coachSeats.slice(i * 8 + 6, i * 8 + 8).reverse().map(s => (
+                                      <SeatIcon key={s.seat_id} type="BERTH" className="w-[70px] h-[35px]"
+                                        label={s.seat_number} subLabel={s.seat_type} status={selected.has(s.seat_id) ? 'SELECTED' : s.status || 'AVAILABLE'} onClick={() => toggleSeat(s.seat_id)}
+                                      />
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                });
+              })()}
+            </div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Sticky Summary */}
-        <div className="md:col-span-1">
-          <div className="sticky top-24 space-y-4">
+        {/* RIGHT: DETAILS (4 Cols) */}
+        <div className="lg:col-span-4">
+          <div className="sticky top-24 space-y-6">
 
-            {/* Passenger Form */}
-            <div className="bg-slate-900 border border-white/10 rounded-2xl p-5 shadow-lg">
-              <h3 className="text-sm font-bold uppercase text-white/50 mb-4">Passenger Details</h3>
-              <div className="space-y-3">
+            {/* 1. Passenger Input */}
+            <div className="bg-slate-900 border border-white/10 rounded-2xl p-6 shadow-xl">
+              <h3 className="text-xs font-bold uppercase text-indigo-400 tracking-widest mb-4 flex items-center gap-2">
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                Passenger Info
+              </h3>
+              <div className="space-y-4">
                 {passengers.map((p, i) => (
-                  <div key={i} className="flex gap-2">
-                    <input
-                      className="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-sm text-white"
-                      placeholder="Name"
-                      value={p.name}
-                      onChange={(e) => {
-                        const v = e.target.value;
-                        setPassengers(prev => prev.map((x, idx) => idx === i ? { ...x, name: v } : x))
-                      }}
-                    />
-                    <input
-                      className="w-16 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-sm text-white"
-                      placeholder="Age"
-                      value={p.age}
-                      onChange={(e) => {
-                        const v = e.target.value;
-                        setPassengers(prev => prev.map((x, idx) => idx === i ? { ...x, age: v } : x))
-                      }}
-                    />
-                    <select
-                      className="bg-slate-800 border border-slate-700 rounded px-1 py-1 text-sm text-white"
-                      value={p.gender}
-                      onChange={(e) => {
-                        const v = e.target.value;
-                        setPassengers(prev => prev.map((x, idx) => idx === i ? { ...x, gender: v } : x))
-                      }}
-                    >
-                      <option value="M">M</option>
-                      <option value="F">F</option>
-                    </select>
+                  <div key={i} className="space-y-2">
+                    <div className="text-[10px] uppercase font-bold text-slate-500">Passenger {i + 1}</div>
+                    <div className="flex gap-2">
+                      <input
+                        className="flex-1 bg-slate-800/50 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-600 focus:border-indigo-500 outline-none transition-colors"
+                        placeholder="Full Name"
+                        value={p.name}
+                        onChange={(e) => setPassengers(prev => prev.map((x, idx) => idx === i ? { ...x, name: e.target.value } : x))}
+                      />
+                      <input
+                        className="w-16 bg-slate-800/50 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-indigo-500 outline-none transition-colors"
+                        placeholder="Age"
+                        value={p.age}
+                        onChange={(e) => setPassengers(prev => prev.map((x, idx) => idx === i ? { ...x, age: e.target.value } : x))}
+                      />
+                      <select
+                        className="bg-slate-800/50 border border-slate-700 rounded-lg px-2 py-2 text-sm text-white focus:border-indigo-500 outline-none transition-colors"
+                        value={p.gender}
+                        onChange={(e) => setPassengers(prev => prev.map((x, idx) => idx === i ? { ...x, gender: e.target.value } : x))}
+                      >
+                        <option value="M">M</option>
+                        <option value="F">F</option>
+                      </select>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Fare Summary */}
-            <div className="bg-white text-slate-900 rounded-2xl p-5 shadow-2xl">
-              <h3 className="text-sm font-bold uppercase text-slate-400 mb-4">Fare Summary</h3>
+            {/* 2. Fare Breakdown */}
+            <div className="bg-gradient-to-br from-indigo-900/50 to-purple-900/50 border border-indigo-500/20 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/20 blur-[60px] rounded-full"></div>
+
+              <h3 className="text-xs font-bold uppercase text-indigo-300 tracking-widest mb-6 relative z-10">Payment Summary</h3>
 
               {fare ? (
-                <div className="space-y-2 mb-6">
-                  <div className="flex justify-between text-sm">
-                    <span>Ticket Price (x{passengerCount})</span>
-                    <span className="font-mono font-bold">₹{fare.fare_per_passenger * passengerCount}</span>
+                <div className="space-y-4 relative z-10">
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-slate-300">Base Fare x {passengerCount}</span>
+                    <span className="text-white font-mono">₹{fare.fare_per_passenger * passengerCount}</span>
                   </div>
-                  <div className="flex justify-between text-sm">
-                    <span>Tax & Fees</span>
-                    <span className="font-mono font-bold">₹0</span>
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-slate-300">GST & Fees</span>
+                    <span className="text-white font-mono">₹{Math.floor(fare.total_fare * 0.05)}</span>
                   </div>
-                  <div className="border-t border-slate-200 pt-2 flex justify-between text-lg font-black">
-                    <span>Total</span>
-                    <span>₹{fare.total_fare}</span>
+                  <div className="h-px bg-white/10 my-2"></div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-white font-bold uppercase tracking-wide">Total Payable</span>
+                    <span className="text-2xl font-black text-white font-mono">₹{fare.total_fare}</span>
                   </div>
+
+                  <button
+                    onClick={confirmBooking}
+                    disabled={loading || selectedIds.length !== passengerCount}
+                    className="w-full mt-4 py-4 bg-white text-indigo-900 font-black uppercase tracking-widest rounded-xl hover:bg-indigo-50 hover:scale-[1.02] active:scale-100 transition-all shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {loading ? 'Processing...' : `Pay ₹${fare.total_fare}`}
+                  </button>
                 </div>
               ) : (
-                <div className="text-center text-slate-400 text-sm py-4 italic">Select seats to calculate fare</div>
+                <div className="text-center py-8 text-slate-400 text-sm italic relative z-10">
+                  Select seats to view fare
+                </div>
               )}
 
-              <button
-                onClick={confirmBooking}
-                disabled={loading || !fare || selectedIds.length !== passengerCount}
-                className="w-full py-3 bg-slate-900 text-white font-bold uppercase tracking-widest rounded-lg hover:bg-black transition-all disabled:opacity-50 shadow-xl"
-              >
-                {loading ? 'Processing...' : 'Pay & Book'}
-              </button>
-
-              {msg && <div className="mt-3 text-center text-xs text-red-600 font-bold">{msg}</div>}
+              {msg && <div className="mt-4 p-3 bg-red-500/20 border border-red-500/30 rounded-lg text-red-200 text-xs text-center font-bold">{msg}</div>}
 
               {confirmedPNR && (
-                <div className="mt-4 bg-green-100 border border-green-300 rounded p-3 text-center">
-                  <div className="text-green-800 font-bold text-xs uppercase">Booking Confirmed</div>
-                  <div className="text-2xl font-black text-green-900 font-mono tracking-tighter my-1">{confirmedPNR}</div>
-                  <button onClick={() => navigate(`/trains/pnr?pnr=${confirmedPNR}`)} className="text-xs underline text-green-700 font-bold">View Ticket</button>
+                <div className="absolute inset-0 z-20 bg-green-600 flex flex-col items-center justify-center p-6 animate-in fade-in zoom-in duration-300">
+                  <div className="text-white font-bold text-sm uppercase tracking-widest mb-2">Booking Success</div>
+                  <div className="text-4xl font-black text-white font-mono mb-4">{confirmedPNR}</div>
+                  <button onClick={() => navigate(`/trains/pnr?pnr=${confirmedPNR}`)} className="bg-white text-green-700 px-6 py-2 rounded-full font-bold uppercase text-xs hover:bg-green-50 shadow-lg">
+                    View Ticket
+                  </button>
                 </div>
               )}
             </div>
-
           </div>
         </div>
 

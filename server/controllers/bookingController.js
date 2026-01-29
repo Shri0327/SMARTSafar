@@ -201,6 +201,23 @@ class BookingController {
   };
 
 
+
+
+  getUserBookings = async (req, res, next) => {
+    try {
+      const email = req.user?.sub;
+      if (!email) return res.status(401).json({ success: false, message: "Invalid token" });
+
+      const userId = await bookingModel.getUserIdByEmail(email);
+      if (!userId) return res.status(404).json({ success: false, message: "User not found" });
+
+      const bookings = await bookingModel.getUserBookings(userId);
+      res.json({ success: true, data: bookings });
+    } catch (err) {
+      next(err);
+    }
+  };
+
 }
 
 export default BookingController;

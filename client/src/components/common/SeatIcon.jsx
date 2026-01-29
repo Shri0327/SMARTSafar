@@ -1,62 +1,70 @@
 import React from 'react';
 
-// Color mapping for Seat Type text
-const getTypeColor = (type, isSelected) => {
-    if (isSelected) return 'text-white';
-    if (type?.includes('LOWER')) return 'text-green-600';
-    if (type?.includes('MIDDLE')) return 'text-orange-500'; // EaseMyTrip uses different colors sometimes
-    if (type?.includes('UPPER')) return 'text-blue-500';
-    if (type?.includes('SIDE')) return 'text-purple-600';
-    return 'text-slate-400';
-};
-
 const SeatIcon = ({ type = 'BERTH', status = 'AVAILABLE', label, subLabel, onClick, className = '' }) => {
-    // subLabel e.g., "LB", "MB", "SL" -> Convert to "LOWER", "MIDDLE"
+    // Label Logic
     let typeText = subLabel || '';
     if (subLabel === 'LB') typeText = 'LOWER';
     if (subLabel === 'MB') typeText = 'MIDDLE';
     if (subLabel === 'UB') typeText = 'UPPER';
-    if (subLabel === 'SL') typeText = 'S-LOWER';
-    if (subLabel === 'SU') typeText = 'S-UPPER';
-    if (subLabel === 'WS') typeText = 'WINDOW';
-    if (subLabel === 'MS') typeText = 'MIDDLE';
+    if (subLabel === 'SL') typeText = 'SIDE LOWER';
+    if (subLabel === 'SU') typeText = 'SIDE UPPER';
+    if (subLabel === 'WS') typeText = 'WIN';
+    if (subLabel === 'MS') typeText = 'MID';
     if (subLabel === 'AS') typeText = 'AISLE';
 
-    let bg = "bg-white";
-    let border = "border-slate-300";
-    let text = "text-slate-700";
-    let typeColor = getTypeColor(typeText, false);
-    let shadow = "shadow-sm";
+    // Status Colors
+    const isBooked = status === 'BOOKED';
+    const isSelected = status === 'SELECTED';
 
-    if (status === 'BOOKED') {
-        bg = "bg-slate-100";
-        border = "border-slate-200";
-        text = "text-slate-300";
-        typeColor = "text-slate-300";
-        shadow = "";
-    }
-    if (status === 'SELECTED') {
-        bg = "bg-blue-500"; // EaseMyTrip uses Blue/Green
-        border = "border-blue-600";
-        text = "text-white";
-        typeColor = "text-blue-100";
-    }
+    // Base Classes
+    let fillClass = isBooked ? "fill-slate-200" : isSelected ? "fill-indigo-500" : "fill-white";
+    let strokeClass = isBooked ? "stroke-slate-300" : isSelected ? "stroke-indigo-600" : "stroke-slate-300";
+    let textClass = isBooked ? "text-slate-400" : isSelected ? "text-white" : "text-slate-600";
+    let subTextClass = isBooked ? "text-slate-300" : isSelected ? "text-indigo-200" : "text-slate-400";
+    let hoverClass = isBooked ? "" : "hover:fill-indigo-50 hover:stroke-indigo-400 group-hover:shadow-lg";
+
+    // Pulse effect for available sc
+    const pulseEffect = (!isBooked && !isSelected) ? "active:scale-95 transition-transform" : "";
 
     return (
         <div
-            onClick={status !== 'BOOKED' ? onClick : undefined}
-            className={`
-                relative w-14 h-14 rounded-md border ${bg} ${border} ${shadow}
-                flex flex-col items-center justify-center
-                cursor-pointer transition-all hover:shadow-md select-none
-                ${status === 'BOOKED' ? 'cursor-not-allowed opacity-80' : 'hover:border-blue-400'}
-                ${className}
-            `}
+            onClick={!isBooked ? onClick : undefined}
+            className={`relative flex flex-col items-center justify-center p-1 ${!isBooked ? 'cursor-pointer group' : 'cursor-not-allowed'} ${className} ${pulseEffect}`}
+            title={isBooked ? `Seat ${label} - Booked` : `Seat ${label} (${typeText})`}
         >
-            <span className={`text-sm font-bold ${text}`}>{label}</span>
-            <span className={`text-[8px] font-bold uppercase tracking-tighter ${typeColor}`}>
+            {/* SVG ICON based on TYPE */}
+            <div className="relative">
+                {type === 'CHAIR' ? (
+                    // CHAIR CAR ICON
+                    <svg width="40" height="40" viewBox="0 0 40 40" className={`transition-all duration-300 drop-shadow-sm ${fillClass} ${strokeClass} ${hoverClass}`}>
+                        {/* Backrest & Seat */}
+                        <path d="M10 10 C 10 5, 30 5, 30 10 L 30 28 L 10 28 Z" strokeWidth="2" />
+                        {/* Armrests */}
+                        <path d="M8 20 L 8 30 L 12 30" strokeWidth="2" strokeLinecap="round" fill="none" />
+                        <path d="M32 20 L 32 30 L 28 30" strokeWidth="2" strokeLinecap="round" fill="none" />
+                        {/* Bottom Cushion */}
+                        <rect x="9" y="28" width="22" height="6" rx="2" strokeWidth="2" />
+                    </svg>
+                ) : (
+                    // SLEEPER BERTH ICON (Landscape Rectangle)
+                    <svg width="60" height="35" viewBox="0 0 60 35" className={`transition-all duration-300 drop-shadow-sm ${fillClass} ${strokeClass} ${hoverClass}`}>
+                        {/* Berth Rect */}
+                        <rect x="2" y="5" width="56" height="25" rx="4" strokeWidth="2" />
+                        {/* Pillow (Left) */}
+                        <path d="M6 8 L 12 8 Q 14 8, 14 17.5 Q 14 27, 12 27 L 6 27 Z" className={isSelected ? 'fill-indigo-400' : isBooked ? 'fill-slate-300' : 'fill-slate-100'} stroke="none" />
+                    </svg>
+                )}
+
+                {/* SEAT NUMBER OVERLAY */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span className={`text-[10px] font-bold font-mono ${textClass}`}>{label}</span>
+                </div>
+            </div>
+
+            {/* SEAT TYPE TEXT BELOW */}
+            <div className={`text-[7px] font-bold uppercase tracking-wider mt-0.5 ${subTextClass}`}>
                 {typeText}
-            </span>
+            </div>
         </div>
     );
 };

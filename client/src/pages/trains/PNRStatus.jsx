@@ -137,11 +137,30 @@ export default function PNRStatus() {
                 className={`w-full md:w-auto px-6 py-3 rounded-2xl font-bold transition-all
                   ${canCancel
                     ? "bg-red-600 hover:bg-red-500 active:scale-95"
-                    : "bg-white/10 text-white/40 cursor-not-allowed"
+                    : "hidden" // Hide if not bookable (e.g. MISSED/CANCELLED/COMPLETED)
                   } disabled:opacity-60`}
               >
                 {loading ? "Processing..." : "Cancel Ticket"}
               </button>
+
+              {/* Status Messages */}
+              {result.ticket.status === 'CANCELLED' && (
+                <div className="bg-red-500/20 text-red-200 px-6 py-3 rounded-2xl font-bold border border-red-500/30">
+                  Ticket Cancelled
+                </div>
+              )}
+
+              {result.ticket.status === 'MISSED' && (
+                <div className="bg-orange-500/20 text-orange-200 px-6 py-3 rounded-2xl font-bold border border-orange-500/30">
+                  Missed Train Reported. Refund Initiated.
+                </div>
+              )}
+
+              {result.ticket.status === 'COMPLETED' && (
+                <div className="bg-green-500/20 text-green-200 px-6 py-3 rounded-2xl font-bold border border-green-500/30">
+                  Journey Completed
+                </div>
+              )}
 
               {!canCancel && (
                 <div className="text-white/60 text-sm flex items-center">
@@ -152,13 +171,13 @@ export default function PNRStatus() {
               {/* REPORT MISSED TRAIN (Demo Specific) */}
               {result.ticket.status === 'BOOKED' && (() => {
                 // Time Validation Logic
+                // Time Validation Logic
                 const now = new Date();
-                const jDate = new Date(result.ticket.journey_date);
+                // Safe Local Parsing
+                const [y, m, d] = result.ticket.journey_date.split("-").map(Number);
                 const [hours, mins] = (result.ticket.departure_time || "00:00:00").split(':').map(Number);
 
-                // Set departure timestamp
-                const depTime = new Date(jDate);
-                depTime.setHours(hours, mins, 0, 0);
+                const depTime = new Date(y, m - 1, d, hours, mins, 0, 0); // Local time construction
 
                 // 15 Minutes Window
                 const windowEnd = new Date(depTime.getTime() + 15 * 60 * 1000);
@@ -171,7 +190,17 @@ export default function PNRStatus() {
                 // Override for Demo (Optional: if date is wrong, we might strictly fail)
                 // For now, strict check as requested.
 
-                if (!isReportable) return null;
+                if (!isReportable) {
+                  console.log("DEBUG MISSED TRAIN:", {
+                    now: now.toString(),
+                    depTime: depTime.toString(),
+                    windowEnd: windowEnd.toString(),
+                    hasStarted,
+                    isWithinWindow,
+                    hours, mins
+                  });
+                  return null;
+                }
 
                 return (
                   <div className="flex flex-col gap-2 w-full md:w-auto">

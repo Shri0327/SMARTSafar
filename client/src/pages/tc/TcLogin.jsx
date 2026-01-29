@@ -21,6 +21,7 @@ export default function TcLogin() {
 
             // Store token (compatible with global api interceptor)
             localStorage.setItem("token", res.data.token);
+            localStorage.setItem("tcUser", JSON.stringify(res.data.tc));
 
             // Redirect to TC dashboard
             navigate("/tc/dashboard");

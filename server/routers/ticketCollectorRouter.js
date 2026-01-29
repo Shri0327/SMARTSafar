@@ -11,6 +11,7 @@ import {
   getTrainChart,
   markSeatAbsent,
   allocateSeat,
+  getAssignedTrains,
 } from "../controllers/ticketCollectorController.js";
 import { protectTC } from "../middlewares/auth.js";
 
@@ -20,6 +21,7 @@ router.post("/login", loginTicketCollector);
 
 // Protected Routes
 router.use(protectTC);
+router.get("/assignments", getAssignedTrains);
 router.get("/search", searchTrainsForTC);
 router.get("/coaches", getCoachesForTrain);
 router.get("/coaches/:coachId/seats", getCoachSeats);

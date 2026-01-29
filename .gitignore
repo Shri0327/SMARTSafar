@@ -1,2 +1,5 @@
 .vscode/
+real_seed.sql
 .fake
+extra
+dummy_data.sql

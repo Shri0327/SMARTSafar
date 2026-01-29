@@ -4,6 +4,11 @@ export const fetchTrainStatus = (trainNo) => {
   return api.get(`/scrape/train/${trainNo}`);
 };
 
+export const fetchTrainByNumber = async (trainNumber) => {
+  const res = await api.get(`/trains/classes/by-number/${trainNumber}`);
+  return res.data.data;
+};
+
 export const fetchStations = async (query) => {
   const res = await api.get(`/stations?q=${query}`);
   return res.data;

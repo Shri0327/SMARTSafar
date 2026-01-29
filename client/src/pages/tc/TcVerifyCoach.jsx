@@ -22,6 +22,20 @@ export default function TcVerifyCoach() {
     const [allocateForm, setAllocateForm] = useState({ name: "", age: "", gender: "M" });
     const [isAllocating, setIsAllocating] = useState(false);
 
+
+    const loadSeats = async (coachIdParam = coachId) => {
+        if (!coachIdParam) return;
+        try {
+            setLoading(true);
+            const res = await api.get(`/ticket-collectors/coaches/${coachIdParam}/seats`, { params: { journeyDate } });
+            setSeats(res.data);
+        } catch (err) {
+            console.error("Failed to reload seats:", err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
     useEffect(() => {
         if (!trainQuery) {
             console.error("Missing trainQuery:", { trainQuery, journeyDate });
@@ -44,27 +58,10 @@ export default function TcVerifyCoach() {
             }
         };
 
-        const fetchSeats = async () => {
-            if (!coachId) {
-                // If no coachId is present, we are likely waiting for fetchCoaches to auto-redirect us.
-                // Do NOT set loading to false here, or we will flash empty content.
-                // setLoading(false); 
-                return;
-            }
-            try {
-                console.log("Fetching seats for:", { coachId, journeyDate });
-                const res = await api.get(`/ticket-collectors/coaches/${coachId}/seats`, { params: { journeyDate } });
-                console.log("Seats loaded:", res.data.length);
-                setSeats(res.data);
-            } catch (err) {
-                console.error("Failed to load seats:", err);
-            } finally {
-                setLoading(false);
-            }
-        };
+
 
         fetchCoaches();
-        fetchSeats();
+        loadSeats();
     }, [coachId, journeyDate, trainQuery]);
 
     const handleSeatClick = (seat) => {
@@ -394,6 +391,20 @@ export default function TcVerifyCoach() {
                                             </select>
                                         </div>
                                     </div>
+
+                                    {/* Penalty / Extra Charge Input */}
+                                    <div>
+                                        <label className="text-[10px] text-yellow-500 uppercase font-bold">Fine / Extra Charge (₹)</label>
+                                        <input
+                                            type="number" min="0"
+                                            className="w-full bg-slate-800 border border-yellow-700/50 rounded p-2 text-yellow-400 focus:border-yellow-500 focus:outline-none font-mono"
+                                            placeholder="0"
+                                            value={allocateForm.penalty || ""}
+                                            onChange={e => setAllocateForm({ ...allocateForm, penalty: e.target.value })}
+                                        />
+                                        <div className="text-[9px] text-slate-500 mt-1">* This amount will be added to the base fare</div>
+                                    </div>
+
                                     <div className="grid grid-cols-2 gap-3 pt-2">
                                         <button
                                             type="button"
@@ -406,7 +417,7 @@ export default function TcVerifyCoach() {
                                             type="submit"
                                             className="py-3 bg-indigo-600 text-white font-bold rounded uppercase text-xs tracking-widest hover:bg-indigo-500 shadow-lg shadow-indigo-900/20"
                                         >
-                                            Confirm
+                                            Confirm & Board
                                         </button>
                                     </div>
                                 </form>

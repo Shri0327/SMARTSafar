@@ -15,6 +15,44 @@ class BookingModel {
     return "PNR" + Date.now().toString().slice(-10);
   }
 
+  async getUserBookings(userId) {
+    const [rows] = await db.query(
+      `
+      SELECT 
+        t.ticket_id, 
+        t.pnr, 
+        t.journey_date, 
+        t.status, 
+        t.booking_time,
+        tr.train_number, 
+        tr.train_name,
+        (SELECT amount FROM payments WHERE ticket_id = t.ticket_id LIMIT 1) as amount,
+        (SELECT COUNT(*) FROM passengers WHERE ticket_id = t.ticket_id) as passenger_count,
+        -- Attempt to get stations from first passenger
+        (SELECT s.station_name FROM stations s 
+         WHERE s.station_id = (
+             SELECT so.from_station_id FROM seat_occupancy so 
+             JOIN passengers p ON p.passenger_id = so.passenger_id 
+             WHERE p.ticket_id = t.ticket_id LIMIT 1
+         )
+        ) as from_station,
+        (SELECT s.station_name FROM stations s 
+         WHERE s.station_id = (
+             SELECT so.to_station_id FROM seat_occupancy so 
+             JOIN passengers p ON p.passenger_id = so.passenger_id 
+             WHERE p.ticket_id = t.ticket_id LIMIT 1
+         )
+        ) as to_station
+      FROM tickets t
+      JOIN trains tr ON tr.train_id = t.train_id
+      WHERE t.user_id = ?
+      ORDER BY t.journey_date DESC, t.booking_time DESC
+      `,
+      [userId]
+    );
+    return rows;
+  }
+
   async getBookingByPNR(pnr, userId) {
     const [tickets] = await db.query(
       `
@@ -309,7 +347,7 @@ class BookingModel {
           [p.passenger_id]
         );
 
-        if (exists.length === 0 && totalRefund > 0) {
+        if (exists.length === 0) {
           await conn.query(
             `INSERT INTO refunds (passenger_id, amount, refund_type, status, processed_at) VALUES (?, ?, 'NORMAL_CANCEL', 'INITIATED', NULL)`,
             [p.passenger_id, perPassengerRefund]
@@ -357,9 +395,8 @@ class BookingModel {
       if (!passengers.length) throw new Error("No passengers found");
       const passengerIds = passengers.map(p => p.passenger_id);
 
-      // 3. Mark Occupancy as MISSED_REPORTED
+      // 3. Mark Occupancy + Ticket
       // In real world, we check Departure Time vs NOW here.
-      // For now, we assume controller did checks or we trust the call.
       const placeholders = passengerIds.map(() => "?").join(",");
       await conn.query(
         `UPDATE seat_occupancy 
@@ -368,6 +405,12 @@ class BookingModel {
            AND journey_date = ? 
            AND status NOT IN ('CANCELLED', 'BOARDED')`,
         [...passengerIds, ticket.journey_date]
+      );
+
+      // Update Ticket Status to CANCELLED (as per user request)
+      await conn.query(
+        `UPDATE tickets SET status = 'CANCELLED' WHERE ticket_id = ?`,
+        [ticket.ticket_id]
       );
 
       // 4. Initiate 50% Refund
@@ -394,7 +437,7 @@ class BookingModel {
       }
 
       await conn.commit();
-      return { success: true, message: "Reported as missed. Refund initiated." };
+      return { success: true, message: "Reported as missed. Refund initiated.", newStatus: "MISSED", refundAmount };
     } catch (err) {
       await conn.rollback();
       throw err;

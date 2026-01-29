@@ -10,6 +10,7 @@ router.get("/:trainId/fare", trainController.getFare);
 
 router.get("/:trainId/route", trainController.getTrainRoute);
 
+router.get("/classes/by-number/:trainNumber", trainController.getTrainByNumber); // New Helper
 router.get("/:trainId/classes", trainController.getTrainClasses);
 router.get("/:trainId/seats/available", trainController.getAvailableSeats);
 

@@ -178,6 +178,13 @@ const XIcon = ({ className }) => (
   </svg>
 );
 
+const HomeIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    <polyline points="9 22 9 12 15 12 15 22" />
+  </svg>
+);
+
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -207,16 +214,21 @@ export default function Navbar() {
     { name: "PNR Status", icon: PNRIcon, path: "/trains/pnr" },
     { name: "Live Status", icon: LiveIcon, path: "/trains/live" },
     { name: "Seats", icon: SeatIcon, path: "/trains/seats" },
-    ...(isLoggedIn ? [{ name: "Users", icon: UsersIcon, path: "/users" }] : []),
+    ...(isLoggedIn
+      ? [
+        { name: "Dashboard", icon: HomeIcon, path: "/dashboard" },
+        { name: "Users", icon: UsersIcon, path: "/users" }
+      ]
+      : []
+    ),
   ];
 
   return (
     <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-white/90 backdrop-blur-xl shadow-lg shadow-black/5 py-3 border-b border-brand-100/50"
-          : "bg-transparent py-5"
-      }`}
+      className={`fixed w-full z-50 transition-all duration-300 ${isScrolled
+        ? "bg-white/90 backdrop-blur-xl shadow-lg shadow-black/5 py-3 border-b border-brand-100/50"
+        : "bg-transparent py-5"
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
@@ -248,11 +260,10 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 to={link.path}
-                className={`flex items-center gap-2 px-5 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-105 active:scale-95 ${
-                  isScrolled
-                    ? "text-slate-600 hover:text-brand-600 hover:bg-brand-50"
-                    : "text-white/80 hover:text-white hover:bg-white/10"
-                }`}
+                className={`flex items-center gap-2 px-5 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-105 active:scale-95 ${isScrolled
+                  ? "text-slate-600 hover:text-brand-600 hover:bg-brand-50"
+                  : "text-white/80 hover:text-white hover:bg-white/10"
+                  }`}
               >
                 <link.icon className="h-4 w-4" />
                 {link.name}
@@ -264,22 +275,20 @@ export default function Navbar() {
             {isLoggedIn ? (
               <button
                 onClick={logout}
-                className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all transform hover:scale-105 active:scale-95 shadow-lg ${
-                  isScrolled
-                    ? "bg-red-600 text-white hover:bg-red-700 shadow-red-200"
-                    : "bg-red-500 text-white hover:bg-red-600 shadow-black/20"
-                }`}
+                className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all transform hover:scale-105 active:scale-95 shadow-lg ${isScrolled
+                  ? "bg-red-600 text-white hover:bg-red-700 shadow-red-200"
+                  : "bg-red-500 text-white hover:bg-red-600 shadow-black/20"
+                  }`}
               >
                 Logout
               </button>
             ) : (
               <button
                 onClick={login}
-                className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all transform hover:scale-105 active:scale-95 shadow-lg ${
-                  isScrolled
-                    ? "bg-slate-900 text-white hover:bg-slate-800 shadow-slate-200"
-                    : "bg-white text-brand-600 hover:bg-brand-50 shadow-black/20"
-                }`}
+                className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all transform hover:scale-105 active:scale-95 shadow-lg ${isScrolled
+                  ? "bg-slate-900 text-white hover:bg-slate-800 shadow-slate-200"
+                  : "bg-white text-brand-600 hover:bg-brand-50 shadow-black/20"
+                  }`}
               >
                 Login
               </button>
@@ -304,9 +313,8 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-xl border-t border-slate-100 shadow-2xl overflow-hidden transition-all duration-300 ease-in-out ${
-          mobileMenuOpen ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0"
-        }`}
+        className={`md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-xl border-t border-slate-100 shadow-2xl overflow-hidden transition-all duration-300 ease-in-out ${mobileMenuOpen ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0"
+          }`}
       >
         <div className="px-4 pt-4 pb-8 space-y-2">
           {navLinks.map((link) => (
@@ -326,22 +334,20 @@ export default function Navbar() {
             {isLoggedIn ? (
               <button
                 onClick={logout}
-                className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all transform hover:scale-105 active:scale-95 shadow-lg ${
-                  isScrolled
-                    ? "bg-red-600 text-white hover:bg-red-700 shadow-red-200"
-                    : "bg-red-500 text-white hover:bg-red-600 shadow-black/20"
-                }`}
+                className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all transform hover:scale-105 active:scale-95 shadow-lg ${isScrolled
+                  ? "bg-red-600 text-white hover:bg-red-700 shadow-red-200"
+                  : "bg-red-500 text-white hover:bg-red-600 shadow-black/20"
+                  }`}
               >
                 Logout
               </button>
             ) : (
               <button
                 onClick={login}
-                className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all transform hover:scale-105 active:scale-95 shadow-lg ${
-                  isScrolled
-                    ? "bg-slate-900 text-white hover:bg-slate-800 shadow-slate-200"
-                    : "bg-white text-brand-600 hover:bg-brand-50 shadow-black/20"
-                }`}
+                className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all transform hover:scale-105 active:scale-95 shadow-lg ${isScrolled
+                  ? "bg-slate-900 text-white hover:bg-slate-800 shadow-slate-200"
+                  : "bg-white text-brand-600 hover:bg-brand-50 shadow-black/20"
+                  }`}
               >
                 Login
               </button>

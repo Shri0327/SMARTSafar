@@ -19,6 +19,7 @@ import TcVerifyCoach from "./pages/tc/TcVerifyCoach";
 import TcChart from "./pages/tc/TcChart";
 import BookSeats from "./pages/booking/BookSeats";
 import ProtectedTcRoute from "./components/ProtectedTcRoute";
+import UserDashboard from "./pages/UserDashboard";
 
 function App() {
   return (
@@ -82,12 +83,22 @@ function App() {
 
         <Route path="/booking/seats" element={<BookSeats />} />
 
+        {/* User Dashboard */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <UserDashboard />
+            </ProtectedRoute>
+          }
+        />
+
         <Route
           path="/users"
           element={
-            <ProtectedRoute>
+            <ProtectedTcRoute>
               <Users />
-            </ProtectedRoute>
+            </ProtectedTcRoute>
           }
         />
 

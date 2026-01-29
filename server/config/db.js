@@ -14,7 +14,8 @@ const db = mysql.createPool({
     connectionLimit: Number(process.env.DB_CONNECTION_LIMIT || 10),
     queueLimit: 0,
 
-    charset: "utf8mb4"
+    charset: "utf8mb4",
+    dateStrings: true // Fixes timezone shift (returns '2026-02-01' instead of Date obj)
 });
 
 // 🔥 VERIFY CONNECTION ON STARTUP (FAIL FAST)

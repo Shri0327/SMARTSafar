@@ -51,7 +51,7 @@ export default function TcTrains() {
     }
     try {
       setIsLoading(true);
-      const res = await api.get("/trains/search", { params: { q: val.trim() } });
+      const res = await api.get("/ticket-collectors/search", { params: { q: val.trim() } });
       setSuggestions(res.data.data || []);
     } catch {
       setSuggestions([]);
@@ -69,8 +69,8 @@ export default function TcTrains() {
           <button
             onClick={() => setActiveTab("route")}
             className={`px-8 py-3 rounded-full font-bold transition-all ${activeTab === "route"
-                ? "bg-white text-slate-900 shadow-lg scale-105"
-                : "bg-white/10 text-slate-300 hover:bg-white/20"
+              ? "bg-white text-slate-900 shadow-lg scale-105"
+              : "bg-white/10 text-slate-300 hover:bg-white/20"
               }`}
           >
             Search by Route
@@ -78,8 +78,8 @@ export default function TcTrains() {
           <button
             onClick={() => setActiveTab("query")}
             className={`px-8 py-3 rounded-full font-bold transition-all ${activeTab === "query"
-                ? "bg-white text-slate-900 shadow-lg scale-105"
-                : "bg-white/10 text-slate-300 hover:bg-white/20"
+              ? "bg-white text-slate-900 shadow-lg scale-105"
+              : "bg-white/10 text-slate-300 hover:bg-white/20"
               }`}
           >
             Quick Search (ID)

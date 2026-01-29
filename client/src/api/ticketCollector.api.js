@@ -35,3 +35,7 @@ export const getCoachSeats = (coachId, journeyDate) => {
 export const verifyPassenger = (data) => {
   return api.post("/ticket-collectors/verify-passenger", data);
 };
+
+export const fetchAssignedTrains = () => {
+  return api.get("/ticket-collectors/assignments");
+};
