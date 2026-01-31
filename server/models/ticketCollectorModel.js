@@ -336,7 +336,7 @@ export const searchAllocatedTrains = async (tcId, query) => {
 export const getAssignedTrains = async (tcId) => {
   const [rows] = await db.query(
     `SELECT t.train_id, t.train_number, t.train_name,
-            ta.journey_date, ta.status
+            ta.journey_date
      FROM tc_assignments ta
      JOIN trains t ON ta.train_id = t.train_id
      WHERE ta.tc_id = ?

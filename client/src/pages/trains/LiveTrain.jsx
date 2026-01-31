@@ -3,10 +3,7 @@ import { useLocation } from "react-router-dom";
 
 import PageLayout from "../../components/layout/PageLayout";
 import LiveTrainStatus from "../../components/LiveTrainStatus.jsx";
-import {
-  fetchAllTrains,
-  fetchLiveTrainStatus
-} from "../../api/train.api";
+import { fetchAllTrains, fetchLiveTrainStatus } from "../../api/train.api";
 
 export default function LiveTrain() {
   const location = useLocation();
@@ -23,7 +20,6 @@ export default function LiveTrain() {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchRef = useRef(null);
 
-  // 1. Fetch Train List on Mount
   useEffect(() => {
     const loadTrainList = async () => {
       try {
@@ -36,7 +32,6 @@ export default function LiveTrain() {
     loadTrainList();
   }, []);
 
-  // 2. Handle Outside Click to Close Dropdown
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (searchRef.current && !searchRef.current.contains(event.target)) {
@@ -47,7 +42,6 @@ export default function LiveTrain() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // 🔗 BACKEND BINDING
   const loadLiveTrainStatus = async (query) => {
     if (!query) return;
 
@@ -68,12 +62,10 @@ export default function LiveTrain() {
     }
   };
 
-  // Auto-fetch if query passed from navigation
   useEffect(() => {
     if (location.state?.query) {
       loadLiveTrainStatus(location.state.query);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleInputChange = (e) => {
@@ -112,109 +104,109 @@ export default function LiveTrain() {
 
   return (
     <PageLayout title="Live Train Status">
-      <div className="max-w-4xl mx-auto space-y-8 min-h-screen pb-20">
-        {/* SEARCH SECTION */}
-        <div className="bg-white/5 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/10 p-8 md:p-10 transition-all hover:bg-white/10 duration-500 relative z-50">
-          <form
-            onSubmit={handleSubmit}
-            className="flex flex-col md:flex-row gap-6 relative"
-            ref={searchRef}
-          >
-            <div className="flex-1 relative">
-              <input
-                type="text"
-                placeholder="Enter Train Name or Number"
-                value={trainNo}
-                onChange={handleInputChange}
-                onFocus={() => trainNo.length > 1 && setShowSuggestions(true)}
-                className="w-full bg-slate-800/50 text-white placeholder-slate-400 p-5 rounded-2xl border border-white/10 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all hover:bg-slate-800/70 text-lg"
-              />
+      <div className="max-w-4xl mx-auto space-y-12 min-h-screen pb-20 relative z-10">
 
-              {/* AUTOCOMPLETE DROPDOWN */}
-              {showSuggestions && suggestions.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-100 max-h-80 overflow-y-auto z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-                  {suggestions.map((train) => (
-                    <div
-                      key={train.trainNo}
-                      onClick={() => handleSuggestionClick(train)}
-                      className="p-4 hover:bg-indigo-50 cursor-pointer border-b border-gray-50 last:border-none transition-colors group"
-                    >
-                      <div className="flex justify-between items-center">
-                        <span className="font-bold text-gray-800 group-hover:text-indigo-700">
-                          {train.trainNo}
-                        </span>
-                        <span className="text-sm text-gray-500 group-hover:text-indigo-600">
+        {/* HERO SEARCH AREA */}
+        <div className="relative">
+          {/* Background Glows */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-600/20 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-4">Track Your Train</h2>
+            <p className="text-slate-400 text-lg">Real-time status updates with precision tracking.</p>
+          </div>
+
+          <div className="relative max-w-2xl mx-auto" ref={searchRef}>
+            <form onSubmit={handleSubmit} className="relative flex bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-2xl p-2 shadow-2xl shadow-brand-900/20 ring-1 ring-white/5">
+              <div className="flex-1 relative">
+                <input
+                  type="text"
+                  placeholder="Search by Train Number or Name..."
+                  value={trainNo}
+                  onChange={handleInputChange}
+                  onFocus={() => trainNo.length > 1 && setShowSuggestions(true)}
+                  className="w-full h-full bg-transparent text-lg font-medium text-white placeholder:text-slate-500 px-6 outline-none"
+                />
+
+                {/* AUTOCOMPLETE */}
+                {showSuggestions && suggestions.length > 0 && (
+                  <div className="absolute top-full left-0 right-0 mt-4 bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 max-h-80 overflow-y-auto z-50 py-2 custom-scrollbar">
+                    {suggestions.map((train) => (
+                      <div
+                        key={train.trainNo}
+                        onClick={() => handleSuggestionClick(train)}
+                        className="px-6 py-4 hover:bg-white/5 cursor-pointer transition-colors border-b border-white/5 last:border-none group"
+                      >
+                        <div className="flex justify-between items-center mb-1">
+                          <span className="font-bold text-white group-hover:text-brand-300 transition-colors">
+                            {train.trainNo}
+                          </span>
+                          <span className="text-[10px] font-bold tracking-wider text-brand-200 bg-brand-500/20 border border-brand-500/30 px-2 py-0.5 rounded shadow-[0_0_10px_rgba(99,102,241,0.2)]">
+                            LIVE
+                          </span>
+                        </div>
+                        <div className="text-sm text-slate-300 font-medium group-hover:text-white transition-colors">
                           {train.trainName}
-                        </span>
+                        </div>
+                        <div className="text-xs text-slate-500 mt-1">
+                          {train.from} → {train.to}
+                        </div>
                       </div>
-                      <div className="text-xs text-gray-400 mt-1">
-                        {train.from} → {train.to}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="px-10 py-5 bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 text-white font-bold text-lg rounded-2xl transition-all transform hover:scale-[1.02] active:scale-95 shadow-lg shadow-brand-900/30 ring-1 ring-white/20 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {loading ? "Tracking..." : "Track Live"}
-            </button>
-          </form>
-
-          {/* QUICK CHIPS */}
-          {!trainData && !loading && (
-            <div className="mt-8 flex flex-wrap gap-3 justify-center">
-              {["12002 Shatabdi", "22436 Vande Bharat", "12951 Rajdhani"].map(
-                (train) => (
-                  <button
-                    key={train}
-                    onClick={() => {
-                      const cleanNo = train.split(" ")[0];
-                      setTrainNo(train);
-                      loadLiveTrainStatus(cleanNo);
-                    }}
-                    className="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/5 hover:border-brand-500/50 text-sm text-slate-300 hover:text-white transition-all"
-                  >
-                    {train}
-                  </button>
-                )
-              )}
-            </div>
-          )}
+                    ))}
+                  </div>
+                )}
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg shadow-brand-600/30 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed border border-white/10"
+              >
+                {loading ? (
+                  <span className="flex items-center gap-2">
+                    <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    Tracking
+                  </span>
+                ) : "Track"}
+              </button>
+            </form>
+          </div>
         </div>
 
-        {/* RESULTS SECTION */}
-        <div className="transition-all duration-500 z-0">
-          {loading && (
-            <div className="text-center py-20">
-              <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-brand-500 mb-4"></div>
-              <p className="text-slate-400 animate-pulse">
-                Fetching live train status...
-              </p>
-            </div>
-          )}
-
+        {/* RESULTS AREA */}
+        <div className="transition-all duration-500">
           {error && (
-            <div className="bg-red-500/10 border border-red-500/20 text-red-200 p-6 rounded-2xl text-center backdrop-blur-md">
+            <div className="max-w-2xl mx-auto bg-red-500/10 border border-red-500/20 text-red-200 p-6 rounded-2xl text-center backdrop-blur-md animate-fade-in-up">
               {error}
             </div>
           )}
 
           {trainData?.stations?.length > 0 && (
-            <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-white/20 p-6">
-              <LiveTrainStatus
-                stations={trainData.stations}
-                train_no={trainData.train_no}
-              />
+            <div className="bg-slate-900/60 backdrop-blur-md rounded-[2.5rem] shadow-2xl overflow-hidden border border-white/10 animate-fade-in-up">
+              {/* Header Info */}
+              <div className="bg-white/5 p-8 border-b border-white/10 flex justify-between items-center">
+                <div>
+                  <div className="text-xs font-bold text-brand-400 uppercase tracking-widest mb-1">Live Status</div>
+                  <h1 className="text-3xl font-display font-bold text-white">
+                    {trainData.train_no}
+                  </h1>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-sm font-medium text-slate-400 animate-pulse">Live Tracking</span>
+                  <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse shadow-[0_0_15px_rgba(34,197,94,0.6)]"></div>
+                </div>
+              </div>
+
+              <div className="p-4">
+                <LiveTrainStatus
+                  stations={trainData.stations}
+                  train_no={trainData.train_no}
+                />
+              </div>
             </div>
           )}
 
           {trainData && trainData.stations?.length === 0 && !loading && (
-            <div className="text-center text-slate-400 py-10">
+            <div className="text-center text-slate-500 py-10 font-light">
               No live station data available for this train.
             </div>
           )}

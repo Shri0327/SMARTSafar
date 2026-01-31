@@ -82,8 +82,9 @@ export default function TcDashboard() {
 
                     {assignments.length === 0 ? (
                         <div className="p-12 text-center text-slate-500">
-                            <svg className="w-12 h-12 mx-auto mb-4 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" /></svg>
-                            <p>No trains assigned for today.</p>
+                            <svg className="w-12 h-12 mx-auto mb-4 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                            <p className="text-lg font-medium text-slate-400">No upcoming duties found</p>
+                            <p className="text-sm text-slate-600 mt-2">Your weekly roster is empty.</p>
                         </div>
                     ) : (
                         <div className="overflow-x-auto">
@@ -107,22 +108,29 @@ export default function TcDashboard() {
                                                     <div>
                                                         <div className="font-bold text-slate-200 text-sm group-hover:text-white transition-colors">{train.train_name}</div>
                                                         <div className="text-[10px] text-slate-500 mt-1 flex items-center gap-1 uppercase font-bold tracking-wide">
-                                                            Route Info Unavailable
+                                                            Weekly Schedule
                                                         </div>
                                                     </div>
                                                 </div>
                                             </td>
                                             <td className="px-6 py-5">
-                                                <div className="font-mono text-slate-200 font-bold">{new Date().toLocaleDateString()}</div>
+                                                <div className="flex flex-col">
+                                                    <span className="font-mono text-slate-200 font-bold">
+                                                        {new Date(train.journey_date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
+                                                    </span>
+                                                    <span className="text-[10px] text-slate-600 font-medium">
+                                                        {new Date(train.journey_date).getFullYear()}
+                                                    </span>
+                                                </div>
                                             </td>
                                             <td className="px-6 py-5 text-center">
                                                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide border bg-green-500/10 text-green-400 border-green-500/20`}>
-                                                    ON TIME
+                                                    SCHEDULED
                                                 </span>
                                             </td>
                                             <td className="px-6 py-5 text-right">
                                                 <button
-                                                    onClick={() => navigate(`/tc/coaches?trainQuery=${train.train_number}&journeyDate=${new Date().toISOString().split('T')[0]}`)}
+                                                    onClick={() => navigate(`/tc/coaches?trainQuery=${train.train_number}&journeyDate=${train.journey_date}`)}
                                                     className="group/btn relative inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-all shadow-lg shadow-indigo-900/20"
                                                 >
                                                     Start Duty

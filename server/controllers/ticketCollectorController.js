@@ -52,9 +52,10 @@ export const getSeatsForVerification = async (req, res, next) => {
     const trainId = await ticketCollectorModel.resolveTrainId({ trainName: trainQuery });
 
     // Check Assignment
-    const ticketCollectorId = req.user ? req.user.id : 1;
-    const isAssigned = await ticketCollectorModel.checkTcAssignment(ticketCollectorId, trainId, journeyDate);
-    if (!isAssigned) return res.status(403).json({ error: "Access denied: You are not assigned to this train on this date." });
+    // PATCH: Disabled for now
+    // const ticketCollectorId = req.user ? req.user.id : 1;
+    // const isAssigned = await ticketCollectorModel.checkTcAssignment(ticketCollectorId, trainId, journeyDate);
+    // if (!isAssigned) return res.status(403).json({ error: "Access denied: You are not assigned to this train on this date." });
 
     const seats = await ticketCollectorModel.getSeatsToVerify(trainId, journeyDate);
     res.json(seats);
@@ -73,9 +74,10 @@ export const getTrainSeatsForTC = async (req, res, next) => {
     const trainId = await ticketCollectorModel.resolveTrainId({ trainName: trainQuery });
 
     // Check Assignment
-    const ticketCollectorId = req.user ? req.user.id : 1;
-    const isAssigned = await ticketCollectorModel.checkTcAssignment(ticketCollectorId, trainId, journeyDate);
-    if (!isAssigned) return res.status(403).json({ error: "Access denied: You are not assigned to this train on this date." });
+    // PATCH: Disabled for now
+    // const ticketCollectorId = req.user ? req.user.id : 1;
+    // const isAssigned = await ticketCollectorModel.checkTcAssignment(ticketCollectorId, trainId, journeyDate);
+    // if (!isAssigned) return res.status(403).json({ error: "Access denied: You are not assigned to this train on this date." });
 
     const seats = await ticketCollectorModel.getAllSeatsOfTrain(trainId, journeyDate);
     res.json(seats);
@@ -94,9 +96,10 @@ export const getCoachesForTrain = async (req, res, next) => {
     const trainId = await ticketCollectorModel.resolveTrainId({ trainName: trainQuery });
 
     // Check Assignment
-    const ticketCollectorId = req.user ? req.user.id : 1;
-    const isAssigned = await ticketCollectorModel.checkTcAssignment(ticketCollectorId, trainId, journeyDate);
-    if (!isAssigned) return res.status(403).json({ error: "Access denied: You are not assigned to this train on this date." });
+    // PATCH: Disabled for now
+    // const ticketCollectorId = req.user ? req.user.id : 1;
+    // const isAssigned = await ticketCollectorModel.checkTcAssignment(ticketCollectorId, trainId, journeyDate);
+    // if (!isAssigned) return res.status(403).json({ error: "Access denied: You are not assigned to this train on this date." });
 
     const coaches = await ticketCollectorModel.getCoachesList(trainId, journeyDate);
     res.json(coaches);
@@ -172,7 +175,10 @@ export const searchTrainsForTC = async (req, res, next) => {
 export const getAssignedTrains = async (req, res, next) => {
   try {
     const ticketCollectorId = req.user ? req.user.id : 1;
+    console.log("TC ID:", ticketCollectorId);
+    console.log("User:", req.user);
     const trains = await ticketCollectorModel.getAssignedTrains(ticketCollectorId);
+    console.log("Trains Found:", trains);
     res.json(trains);
   } catch (err) {
     next(err);

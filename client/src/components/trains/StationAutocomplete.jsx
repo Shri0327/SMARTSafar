@@ -42,7 +42,7 @@ export default function StationAutocomplete({ label, onSelect, placeholder }) {
 
   return (
     <div className="relative space-y-3" ref={ref}>
-      <label className="text-sm font-medium text-brand-200 uppercase">
+      <label className="text-sm font-bold text-brand-200 uppercase tracking-wider block">
         {label}
       </label>
 
@@ -50,29 +50,25 @@ export default function StationAutocomplete({ label, onSelect, placeholder }) {
         value={query}
         onChange={handleChange}
         placeholder={placeholder}
-        className="w-full bg-slate-800/50 text-white p-4 rounded-xl border border-white/10"
+        className="w-full bg-slate-900/50 text-white font-bold p-4 rounded-xl border border-white/10 focus:border-brand-500/50 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all placeholder-slate-500 h-[60px]"
       />
 
       {open && results.length > 0 && (
-        <div className="fixed left-1/2 top-[320px] -translate-x-1/2
-             w-[calc(100%-4rem)] bg-white rounded-xl shadow-2xl
-             z-[99999] max-h-60 overflow-y-auto border border-gray-100">
+        <div className="absolute top-full mt-2 left-0 w-full bg-slate-900/90 backdrop-blur-xl rounded-xl shadow-2xl z-[50] max-h-60 overflow-y-auto border border-white/10 custom-scrollbar">
           {results.map((s) => (
-  <div
-    key={s.station_id}
-    onClick={() => handleSelect(s)}
-    className="px-4 py-3 cursor-pointer hover:bg-brand-50
-               text-slate-800"
-  >
-    <div className="font-semibold text-slate-900">
-      {s.station_name}
-    </div>
-    <div className="text-xs text-slate-500">
-      {s.station_code}
-    </div>
-  </div>
-))}
-
+            <div
+              key={s.station_id}
+              onClick={() => handleSelect(s)}
+              className="px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors border-b border-white/5 last:border-0"
+            >
+              <div className="font-bold text-white">
+                {s.station_name}
+              </div>
+              <div className="text-xs text-slate-400 font-mono">
+                {s.station_code}
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </div>

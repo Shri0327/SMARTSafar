@@ -17,6 +17,8 @@ import { protectTC } from "../middlewares/auth.js";
 
 const router = express.Router();
 
+console.log("DEBUG ROUTER: getAssignedTrains is", getAssignedTrains);
+
 router.post("/login", loginTicketCollector);
 
 // Protected Routes

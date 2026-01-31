@@ -131,7 +131,7 @@ export default function SearchBar() {
                             </>
                         )}
                     </button>
-                    <p className="text-[10px] text-center text-gray-400">*Enter ID for Stations (1, 5) for Demo</p>
+
                 </div>
             ) : (
                 <div className="space-y-4">

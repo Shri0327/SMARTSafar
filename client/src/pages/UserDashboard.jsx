@@ -24,113 +24,174 @@ export default function UserDashboard() {
         }
     };
 
-    // Find next upcoming trip
     const upcomingTrip = bookings.find(b =>
         new Date(b.journey_date) > new Date() && b.status !== 'CANCELLED'
     );
 
     return (
-        <PageLayout title="My Journeys">
-            <div className="max-w-5xl mx-auto space-y-12">
+        <PageLayout title="Command Center">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-                {/* HERO HERO HERO: NEXT TRIP */}
-                {upcomingTrip && (
-                    <div className="relative overflow-hidden rounded-3xl bg-slate-900 border border-indigo-500/30 shadow-[0_0_50px_rgba(79,70,229,0.15)] group">
-                        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
+                {/* LEFT: MAIN CONTENT (8 cols) */}
+                <div className="lg:col-span-8 space-y-8">
 
-                        <div className="relative z-10 p-8 md:p-12">
-                            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
-                                <div className="space-y-4">
-                                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-bold uppercase tracking-widest">
-                                        <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
-                                        Next Adventure
-                                    </div>
-                                    <h2 className="text-3xl md:text-4xl font-display font-bold text-white leading-tight">
-                                        {upcomingTrip.train_name}
-                                    </h2>
-                                    <div className="flex items-center gap-4 text-slate-400 text-sm font-medium">
-                                        <span className="flex items-center gap-2"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg> {new Date(upcomingTrip.journey_date).toDateString()}</span>
-                                        <span className="w-1 h-1 bg-slate-600 rounded-full"></span>
-                                        <span className="font-mono text-white bg-slate-800 px-2 py-0.5 rounded border border-slate-700">{upcomingTrip.pnr}</span>
-                                    </div>
-                                </div>
+                    {/* WELCOME HEADER */}
+                    <div className="bg-gradient-to-r from-brand-600 to-indigo-700 rounded-3xl p-8 text-white shadow-xl shadow-brand-900/20 relative overflow-hidden">
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                        <div className="relative z-10">
+                            <h2 className="text-3xl font-display font-bold mb-2">Ready to travel, Satwik?</h2>
+                            <p className="text-brand-100 mb-6 max-w-md">You have {upcomingTrip ? 'an upcoming journey to catch.' : 'no active details. Plan a new trip today!'}</p>
 
-                                <div className="w-full md:w-auto bg-slate-950/50 rounded-2xl p-6 border border-white/5 backdrop-blur-sm">
-                                    <div className="text-[10px] uppercase font-bold text-slate-500 mb-2 text-center">Time to Boarding</div>
-                                    <CountdownTimer targetDate={upcomingTrip.journey_date} />
-                                </div>
-                            </div>
-
-                            <div className="mt-8 pt-6 border-t border-white/5 flex gap-4">
-                                <button
-                                    onClick={() => navigate(`/trains/pnr?pnr=${upcomingTrip.pnr}`)}
-                                    className="flex-1 md:flex-none bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-indigo-900/20"
-                                >
-                                    View Ticket
+                            <div className="flex gap-3">
+                                <button onClick={() => navigate('/')} className="px-6 py-2.5 bg-white text-brand-700 font-bold rounded-xl shadow-sm hover:shadow-md transition-all active:scale-95">
+                                    Book Ticket
                                 </button>
-                                <button className="flex-1 md:flex-none bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3 px-6 rounded-xl transition-all border border-slate-700">
-                                    Share Trip
+                                <button onClick={() => navigate('/trains/pnr')} className="px-6 py-2.5 bg-brand-800/50 text-white font-bold rounded-xl border border-white/20 hover:bg-brand-800/70 transition-all">
+                                    Check PNR
                                 </button>
                             </div>
                         </div>
                     </div>
-                )}
 
-                {/* RECENT BOOKINGS LIST */}
-                <div>
-                    <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                        <svg className="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        Recent Activity
-                    </h3>
+                    {/* UPCOMING TRIP CARD */}
+                    {upcomingTrip && (
+                        <div className="group relative bg-white border border-slate-100 rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+                            <div className="absolute top-0 right-0 px-4 py-1.5 bg-green-100 text-green-700 text-xs font-bold uppercase rounded-bl-2xl">
+                                Confirming
+                            </div>
 
-                    {loading ? (
-                        <div className="space-y-4">
-                            {[...Array(3)].map((_, i) => <div key={i} className="h-24 bg-slate-900 rounded-xl animate-pulse"></div>)}
-                        </div>
-                    ) : bookings.length === 0 ? (
-                        <div className="text-center py-20 bg-slate-900 rounded-3xl border border-white/5 border-dashed">
-                            <div className="text-slate-500 mb-4">No bookings found</div>
-                            <button onClick={() => navigate('/')} className="text-indigo-400 hover:text-indigo-300 font-bold text-sm">Book your first trip &rarr;</button>
-                        </div>
-                    ) : (
-                        <div className="grid gap-4">
-                            {bookings.map((b) => (
-                                <div key={b.ticket_id}
-                                    onClick={() => navigate(`/trains/pnr?pnr=${b.pnr}`)}
-                                    className="group bg-slate-900 border border-white/5 hover:border-indigo-500/30 hover:bg-slate-800/80 p-5 rounded-2xl transition-all cursor-pointer flex flex-col md:flex-row items-center justify-between gap-4"
-                                >
-                                    <div className="flex items-center gap-4 w-full md:w-auto">
-                                        <div className={`w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold ${b.status === 'CANCELLED' ? 'bg-red-500/10 text-red-500' : 'bg-indigo-500/10 text-indigo-400'}`}>
-                                            {b.train_number.slice(0, 2)}
-                                        </div>
-                                        <div>
-                                            <div className="font-bold text-white group-hover:text-indigo-300 transition-colors">{b.train_name}</div>
-                                            <div className="text-xs text-slate-500 font-mono mt-0.5">{b.train_number} • {new Date(b.booking_time).toLocaleDateString()}</div>
-                                        </div>
+                            <div className="flex flex-col md:flex-row justify-between gap-6">
+                                <div className="space-y-4">
+                                    <div>
+                                        <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Upcoming Journey</div>
+                                        <h3 className="text-2xl font-bold text-slate-900">{upcomingTrip.train_name}</h3>
+                                        <div className="font-mono text-slate-500 text-sm">{upcomingTrip.train_number}</div>
                                     </div>
 
-                                    <div className="flex items-center gap-8 w-full md:w-auto justify-between md:justify-end">
-                                        <div className="text-right">
-                                            <div className="text-xs text-slate-500 uppercase font-bold">Journey</div>
-                                            <div className="text-sm text-slate-300 font-medium">{new Date(b.journey_date).toLocaleDateString()}</div>
-                                        </div>
-                                        <div className="text-right hidden sm:block">
-                                            <div className="text-xs text-slate-500 uppercase font-bold">Route</div>
-                                            <div className="text-sm text-slate-300 font-medium">{b.from_station || '---'} &rarr; {b.to_station || '---'}</div>
+                                    <div className="flex items-center gap-6">
+                                        <div>
+                                            <div className="text-xs text-slate-400 font-bold uppercase">From</div>
+                                            <div className="text-lg font-bold text-slate-900">{upcomingTrip.from_station || 'NDLS'}</div>
+                                            <div className="text-xs text-slate-500">10:00 AM</div>
                                         </div>
 
-                                        <div>
-                                            {b.status === 'CANCELLED' ? (
-                                                <span className="px-3 py-1 bg-red-500/10 text-red-500 border border-red-500/20 rounded-full text-[10px] font-bold uppercase tracking-wider">Cancelled</span>
-                                            ) : (
-                                                <span className="px-3 py-1 bg-green-500/10 text-green-500 border border-green-500/20 rounded-full text-[10px] font-bold uppercase tracking-wider">Confirmed</span>
-                                            )}
+                                        <div className="flex-1 flex flex-col items-center px-4">
+                                            <div className="w-full h-[2px] bg-slate-200 relative">
+                                                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-slate-300 rounded-full"></div>
+                                                <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-slate-300 rounded-full"></div>
+                                            </div>
+                                            <div className="mt-1 text-xs font-mono text-slate-400 text-center">8h 20m</div>
+                                        </div>
+
+                                        <div className="text-right">
+                                            <div className="text-xs text-slate-400 font-bold uppercase">To</div>
+                                            <div className="text-lg font-bold text-slate-900">{upcomingTrip.to_station || 'BCT'}</div>
+                                            <div className="text-xs text-slate-500">06:20 PM</div>
                                         </div>
                                     </div>
                                 </div>
-                            ))}
+
+                                <div className="md:border-l md:border-slate-100 md:pl-8 flex flex-col justify-center min-w-[200px]">
+                                    <div className="text-center mb-4">
+                                        <div className="text-xs font-bold text-slate-400 uppercase mb-1">Time Left</div>
+                                        <CountdownTimer targetDate={upcomingTrip.journey_date} />
+                                    </div>
+                                    <button
+                                        onClick={() => navigate(`/trains/pnr?pnr=${upcomingTrip.pnr}`)}
+                                        className="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-colors"
+                                    >
+                                        View Ticket
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     )}
+
+                    {/* RECENT HISTORY */}
+                    <div>
+                        <h3 className="text-xl font-bold text-slate-800 mb-6">Recent History</h3>
+                        {loading ? (
+                            <div className="space-y-4">
+                                {[1, 2].map(i => <div key={i} className="h-32 bg-slate-100 rounded-2xl animate-pulse"></div>)}
+                            </div>
+                        ) : bookings.length === 0 ? (
+                            <div className="text-center py-12 bg-white rounded-3xl border border-dashed border-slate-200">
+                                <p className="text-slate-400 mb-2">No past journeys</p>
+                            </div>
+                        ) : (
+                            <div className="space-y-4">
+                                {bookings.map(b => (
+                                    <div key={b.ticket_id} className="group flex flex-col sm:flex-row bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition-all overflow-hidden cursor-pointer" onClick={() => navigate(`/trains/pnr?pnr=${b.pnr}`)}>
+                                        {/* Left Stub */}
+                                        <div className="bg-slate-50 p-6 flex flex-col items-center justify-center border-b sm:border-b-0 sm:border-r border-slate-200 min-w-[100px]">
+                                            <span className="text-2xl font-bold text-slate-300 group-hover:text-brand-500 transition-colors">
+                                                {new Date(b.journey_date).getDate()}
+                                            </span>
+                                            <span className="text-xs font-bold text-slate-400 uppercase">
+                                                {new Date(b.journey_date).toLocaleString('default', { month: 'short' })}
+                                            </span>
+                                        </div>
+
+                                        {/* Main Ticket Info */}
+                                        <div className="flex-1 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                            <div>
+                                                <h4 className="font-bold text-slate-900 text-lg">{b.train_name}</h4>
+                                                <div className="text-slate-500 text-sm font-mono">{b.pnr} • {b.train_number}</div>
+                                            </div>
+
+                                            <div className="flex items-center gap-3">
+                                                <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${b.status === 'CANCELLED' ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-600'}`}>
+                                                    {b.status === 'CANCELLED' ? 'Cancelled' : 'Booked'}
+                                                </span>
+                                                <svg className="w-5 h-5 text-slate-300 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* RIGHT: STATS SIDEBAR (4 cols) */}
+                <div className="lg:col-span-4 space-y-6">
+                    {/* STATS CARD */}
+                    <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+                        <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-6">Your Details</h3>
+
+                        <div className="space-y-6">
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
+                                <div className="flex-1">
+                                    <div className="text-2xl font-bold text-slate-900">{bookings.length}</div>
+                                    <div className="text-xs text-slate-500 font-bold uppercase">Total Trips</div>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center text-purple-600">
+                                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                </div>
+                                <div className="flex-1">
+                                    <div className="text-2xl font-bold text-slate-900">0</div>
+                                    <div className="text-xs text-slate-500 font-bold uppercase">Kilometers</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* PROMO / INFO */}
+                    <div className="bg-slate-900 rounded-3xl p-6 relative overflow-hidden text-center">
+                        <div className="relative z-10">
+                            <h3 className="text-white font-bold text-lg mb-2">Download App</h3>
+                            <p className="text-slate-400 text-sm mb-4">Get live updates and smoother booking on the go.</p>
+                            <button className="text-xs font-bold text-white bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition-colors">
+                                Coming Soon
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
             </div>
