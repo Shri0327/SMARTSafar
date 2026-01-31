@@ -32,7 +32,10 @@ export default function SearchTrains() {
       `/booking/seats?trainId=${train.train_id}` +
         `&journeyDate=${date}` +
         `&fromStationId=${fromStation.station_id}` +
-        `&toStationId=${toStation.station_id}`,
+        `&toStationId=${toStation.station_id}` +
+        `&fromStationName=${encodeURIComponent(fromStation.station_name)}` +
+        `&toStationName=${encodeURIComponent(toStation.station_name)}` +
+        `&trainNumber=${train.train_number}`,
     );
   };
 
