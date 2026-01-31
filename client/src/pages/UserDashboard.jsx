@@ -4,6 +4,23 @@ import PageLayout from "../components/layout/PageLayout";
 import api from "../api";
 import CountdownTimer from "../components/common/CountdownTimer";
 
+function getDisplayNameFromToken() {
+    try {
+        const token = localStorage.getItem("token");
+        if (!token) return null;
+        const parts = token.split(".");
+        if (parts.length < 2) return null;
+        const payload = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")));
+        const email = payload?.sub || payload?.email || null;
+        if (!email) return null;
+        const name = String(email).split("@")[0];
+        if (!name) return null;
+        return name.charAt(0).toUpperCase() + name.slice(1);
+    } catch {
+        return null;
+    }
+}
+
 export default function UserDashboard() {
     const navigate = useNavigate();
     const [bookings, setBookings] = useState([]);
