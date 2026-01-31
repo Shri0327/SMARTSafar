@@ -20,6 +20,7 @@ import TcChart from "./pages/tc/TcChart";
 import BookSeats from "./pages/booking/BookSeats";
 import ProtectedTcRoute from "./components/ProtectedTcRoute";
 import UserDashboard from "./pages/UserDashboard";
+import ChatbotWidget from "./components/chatbot/ChatbotWidget";
 
 function App() {
   return (
@@ -104,6 +105,7 @@ function App() {
 
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
+      <ChatbotWidget />
     </BrowserRouter>
   );
 }

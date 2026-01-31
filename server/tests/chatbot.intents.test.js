@@ -8,7 +8,7 @@ describe("🚆 Chatbot Intent Detection (Gemini)", () => {
 
   const postMessage = async (message) => {
     const res = await request(app)
-      .post("/chatbot/message")
+      .post("/api/chatbot/message")
       .send({ message });
 
     expect(res.statusCode).toBe(200);

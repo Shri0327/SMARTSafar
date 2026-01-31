@@ -23,7 +23,7 @@ app.use("/trains", trainRouter);
 app.use("/bookings", bookingRouter);
 app.use("/stations", stationRouter);
 app.use("/ticket-collectors", ticketCollectorRouter);
-app.use("/chatbot", chatbotRouter);
+app.use("/api/chatbot", chatbotRouter);
 
 const PORT = process.env.PORT || 4000;
 

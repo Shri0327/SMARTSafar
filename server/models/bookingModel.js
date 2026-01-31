@@ -70,7 +70,22 @@ class BookingModel {
         p.amount,
         p.status AS payment_status,
         p.transaction_ref,
-        p.paid_at
+        p.transaction_ref,
+        p.paid_at,
+        COALESCE((
+          SELECT SUM(r.amount)
+          FROM refunds r
+          JOIN passengers p ON p.passenger_id = r.passenger_id
+          WHERE p.ticket_id = t.ticket_id
+        ), 0) AS total_refund_amount,
+        (
+          SELECT r.status
+          FROM refunds r
+          JOIN passengers p ON p.passenger_id = r.passenger_id
+          WHERE p.ticket_id = t.ticket_id
+          ORDER BY r.refund_id DESC
+          LIMIT 1
+        ) AS refund_status
       FROM tickets t
       JOIN trains tr ON tr.train_id = t.train_id
       LEFT JOIN payments p ON p.ticket_id = t.ticket_id
@@ -101,8 +116,13 @@ class BookingModel {
         so.to_station_id,
         st.station_name AS to_station,
         so.status AS seat_status,
-        ts.departure_time
+        st.station_name AS to_station,
+        so.status AS seat_status,
+        ts.departure_time,
+        r.amount AS refund_amount,
+        r.status AS refund_status
       FROM passengers ps
+      LEFT JOIN refunds r ON r.passenger_id = ps.passenger_id
       LEFT JOIN seat_assignments sa ON sa.passenger_id = ps.passenger_id
       LEFT JOIN seats s ON s.seat_id = sa.seat_id
       LEFT JOIN coaches c ON c.coach_id = s.coach_id
