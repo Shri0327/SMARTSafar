@@ -219,20 +219,34 @@ class BookingModel {
           [passengerIds[i], selectedSeatIds[i]]
         );
 
-        await conn.query(
-          `
-          INSERT INTO seat_occupancy
-          (seat_id, passenger_id, from_station_id, to_station_id, journey_date, status)
-          VALUES (?, ?, ?, ?, ?, 'BOOKED')
-          `,
-          [
-            selectedSeatIds[i],
-            passengerIds[i],
-            fromStationId,
-            toStationId,
-            journeyDate,
-          ]
+        // Try to update existing VACANT_VERIFIED row first
+        const [updateResult] = await conn.query(
+          `UPDATE seat_occupancy 
+           SET status = 'BOOKED', 
+               passenger_id = ?,
+               from_station_id = ?,
+               to_station_id = ?
+           WHERE seat_id = ? AND journey_date = ? AND status = 'VACANT_VERIFIED'`,
+          [passengerIds[i], fromStationId, toStationId, selectedSeatIds[i], journeyDate]
         );
+
+        // Only INSERT if no VACANT_VERIFIED row was updated
+        if (updateResult.affectedRows === 0) {
+          await conn.query(
+            `
+            INSERT INTO seat_occupancy
+            (seat_id, passenger_id, from_station_id, to_station_id, journey_date, status)
+            VALUES (?, ?, ?, ?, ?, 'BOOKED')
+            `,
+            [
+              selectedSeatIds[i],
+              passengerIds[i],
+              fromStationId,
+              toStationId,
+              journeyDate,
+            ]
+          );
+        }
       }
 
       /* 6️⃣ PAYMENT */

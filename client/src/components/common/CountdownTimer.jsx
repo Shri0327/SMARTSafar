@@ -33,7 +33,7 @@ const CountdownTimer = ({ targetDate }) => {
     }
 
     return (
-        <div className="flex items-center gap-4 text-white font-mono">
+        <div className="flex items-center gap-4 text-slate-900 font-mono">
             <div className="flex flex-col items-center">
                 <span className="text-3xl md:text-5xl font-bold">{pad(timeLeft.days)}</span>
                 <span className="text-[10px] uppercase text-slate-400">Days</span>

@@ -291,11 +291,20 @@ export const getSeatsByCoach = async (coachId, journeyDate) => {
     `SELECT 
         s.seat_id, 
         s.seat_number,
-        COALESCE(so.status, 'AVAILABLE') as status,
-        ps.name as passenger_name,
-        ps.age,
-        ps.gender,
-        t.pnr
+        s.seat_type,
+        COALESCE(
+          MAX(CASE 
+            WHEN so.status IN ('BOOKED', 'BOARDED', 'REBOOKED', 'NOT_BOARDED', 'ALLOCATED') THEN so.status
+            WHEN so.status = 'MISSED_REPORTED' THEN 'MISSED_REPORTED'
+            WHEN so.status = 'VACANT_VERIFIED' THEN 'VACANT_VERIFIED'
+            ELSE NULL
+          END),
+          'AVAILABLE'
+        ) as status,
+        MAX(ps.name) as passenger_name,
+        MAX(ps.age) as age,
+        MAX(ps.gender) as gender,
+        MAX(t.pnr) as pnr
      FROM seats s
      LEFT JOIN seat_occupancy so 
        ON s.seat_id = so.seat_id 
@@ -305,6 +314,7 @@ export const getSeatsByCoach = async (coachId, journeyDate) => {
      LEFT JOIN tickets t 
        ON ps.ticket_id = t.ticket_id
      WHERE s.coach_id = ?
+     GROUP BY s.seat_id, s.seat_number, s.seat_type
      ORDER BY s.seat_number`,
     [journeyDate, coachId]
   );

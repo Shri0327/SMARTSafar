@@ -136,36 +136,60 @@ class TrainModel {
 
   /* Available seats for a train + date + segment + class */
   async getAvailableSeats({ trainId, journeyDate, fromStationId, toStationId, classCode }) {
+    // 1. Get Sequence Numbers for prompt accuracy (IDs != Order)
+    const [routeInfo] = await db.query(
+      `SELECT station_id, sequence_number FROM train_routes 
+       WHERE train_id = ? AND station_id IN (?, ?)`,
+      [Number(trainId), Number(fromStationId), Number(toStationId)]
+    );
+
+    const fromSeq = routeInfo.find(r => r.station_id == fromStationId)?.sequence_number;
+    const toSeq = routeInfo.find(r => r.station_id == toStationId)?.sequence_number;
+
+    if (fromSeq === undefined || toSeq === undefined) {
+      return []; // Invalid route
+    }
+
     const sql = `
       SELECT
         s.seat_id,
         c.coach_number,
         c.class_code,
-        s.seat_number
+        s.seat_number,
+        CASE
+          WHEN so.seat_id IS NOT NULL THEN 'BOOKED'
+          ELSE 'AVAILABLE'
+        END AS status
       FROM seats s
       JOIN coaches c ON c.coach_id = s.coach_id
+      LEFT JOIN seat_occupancy so ON so.seat_id = s.seat_id
+          AND so.journey_date = ?
+          AND so.status IN ('BOOKED','BOARDED','REBOOKED','MISSED_REPORTED')
+          -- JOIN inside for Sequence Logic (correlated subquery or pre-join)
+          -- Simple Left Join with Sequence check logic:
+          AND EXISTS (
+             SELECT 1 FROM train_routes tr_so_from 
+             JOIN train_routes tr_so_to ON tr_so_to.train_id = tr_so_from.train_id
+             WHERE tr_so_from.train_id = c.train_id 
+             AND tr_so_from.station_id = so.from_station_id
+             AND tr_so_to.station_id = so.to_station_id
+             AND NOT (
+               tr_so_to.sequence_number <= ? 
+               OR tr_so_from.sequence_number >= ?
+             )
+          )
       WHERE c.train_id = ?
         AND c.class_code = ?
-        AND NOT EXISTS (
-          SELECT 1
-          FROM seat_occupancy so
-          WHERE so.seat_id = s.seat_id
-            AND so.journey_date = ?
-            AND so.status IN ('BOOKED','BOARDED','REBOOKED')
-            AND NOT (
-              so.to_station_id <= ?
-              OR so.from_station_id >= ?
-            )
-        )
+      GROUP BY s.seat_id
       ORDER BY c.coach_number, CAST(s.seat_number AS UNSIGNED);
     `;
 
     const [rows] = await db.query(sql, [
-      Number(trainId),
-      classCode,
       journeyDate,
-      Number(fromStationId),
-      Number(toStationId),
+      fromSeq,
+      toSeq,
+      Number(trainId),
+      classCode
     ]);
 
     return rows;

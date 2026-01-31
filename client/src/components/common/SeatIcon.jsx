@@ -17,10 +17,10 @@ const SeatIcon = ({ type = 'BERTH', status = 'AVAILABLE', label, subLabel, onCli
     const isSelected = status === 'SELECTED';
 
     // Base Classes
-    let fillClass = isBooked ? "fill-slate-200" : isSelected ? "fill-indigo-500" : "fill-white";
-    let strokeClass = isBooked ? "stroke-slate-300" : isSelected ? "stroke-indigo-600" : "stroke-slate-300";
-    let textClass = isBooked ? "text-slate-400" : isSelected ? "text-white" : "text-slate-600";
-    let subTextClass = isBooked ? "text-slate-300" : isSelected ? "text-indigo-200" : "text-slate-400";
+    let fillClass = isBooked ? "fill-slate-800" : isSelected ? "fill-indigo-500" : "fill-white";
+    let strokeClass = isBooked ? "stroke-slate-600" : isSelected ? "stroke-indigo-600" : "stroke-slate-300";
+    let textClass = isBooked ? "text-slate-500" : isSelected ? "text-white" : "text-slate-600";
+    let subTextClass = isBooked ? "text-slate-600" : isSelected ? "text-indigo-200" : "text-slate-400";
     let hoverClass = isBooked ? "" : "hover:fill-indigo-50 hover:stroke-indigo-400 group-hover:shadow-lg";
 
     // Pulse effect for available sc

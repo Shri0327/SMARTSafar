@@ -36,6 +36,7 @@ export default function BookSeats() {
   const [msg, setMsg] = useState("");
   const [confirmedPNR, setConfirmedPNR] = useState(null);
   const [fare, setFare] = useState(null);
+  const [showBooked, setShowBooked] = useState(true);
 
   const [liveStations, setLiveStations] = useState([]);
   const [liveLoading, setLiveLoading] = useState(false);
@@ -271,6 +272,29 @@ export default function BookSeats() {
               {loading ? "Searching..." : "Show Map"}
             </button>
           </div>
+
+          {/* VIEW CONTROLS */}
+          {seats.length > 0 && (
+            <div className="flex justify-end px-2">
+              <label className="flex items-center gap-3 cursor-pointer group">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-white transition-colors">
+                  Show Booked Seats
+                </span>
+                <div
+                  className={`relative w-11 h-6 rounded-full transition-colors border ${showBooked
+                    ? "bg-indigo-600 border-indigo-500"
+                    : "bg-slate-800 border-slate-600"
+                    }`}
+                  onClick={() => setShowBooked(!showBooked)}
+                >
+                  <div
+                    className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform transform shadow-sm ${showBooked ? "translate-x-5" : "translate-x-0"
+                      }`}
+                  ></div>
+                </div>
+              </label>
+            </div>
+          )}
 
           {/* LIVE RUNNING (only for today's journey) */}
           {journeyDate === new Date().toISOString().slice(0, 10) &&
@@ -523,7 +547,7 @@ export default function BookSeats() {
                                           <SeatIcon
                                             key={s.seat_id}
                                             type="BERTH"
-                                            className="w-[70px] h-[35px]"
+                                            className={`w-[70px] h-[35px] ${!showBooked && s.status === 'BOOKED' ? 'invisible' : ''}`}
                                             label={s.seat_number}
                                             subLabel={s.seat_type}
                                             status={
