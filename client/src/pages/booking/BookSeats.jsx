@@ -8,7 +8,9 @@ import {
 } from "../../api/train.api";
 import { checkoutBooking } from "../../api/booking.api";
 import SeatIcon from "../../components/common/SeatIcon";
-import PageLayout from "../../components/layout/PageLayout";
+import CoachStrip from "../../components/seats/CoachStrip";
+import SeatMap3Tier from "../../components/seats/SeatMap3Tier";
+import SeatMapCabin from "../../components/seats/SeatMapCabin";
 import TrainRouteProgress from "../../components/trains/TrainRouteProgress";
 
 export default function BookSeats() {
@@ -28,6 +30,7 @@ export default function BookSeats() {
 
   const [seats, setSeats] = useState([]);
   const [selected, setSelected] = useState(new Set());
+  const [selectedCoach, setSelectedCoach] = useState("");
 
   const [passengers, setPassengers] = useState([
     { name: "", age: "", gender: "M" },
@@ -103,6 +106,43 @@ export default function BookSeats() {
   }, [classCode]);
 
   const selectedIds = useMemo(() => Array.from(selected), [selected]);
+  const coachNumbers = useMemo(() => {
+    const set = new Set((seats || []).map((s) => s.coach_number).filter(Boolean));
+    return Array.from(set);
+  }, [seats]);
+
+  const activeCoachSeats = useMemo(() => {
+    if (!selectedCoach) return [];
+    return (seats || []).filter((s) => String(s.coach_number) === String(selectedCoach));
+  }, [seats, selectedCoach]);
+
+  const activeSeatNumberToId = useMemo(() => {
+    const map = new Map();
+    activeCoachSeats.forEach((s) => {
+      const n = Number.parseInt(String(s.seat_number), 10);
+      if (!Number.isNaN(n)) map.set(n, s.seat_id);
+    });
+    return map;
+  }, [activeCoachSeats]);
+
+  const activeBookedSeatNumbers = useMemo(() => {
+    const set = new Set();
+    activeCoachSeats.forEach((s) => {
+      const n = Number.parseInt(String(s.seat_number), 10);
+      if (!Number.isNaN(n) && String(s.status).toUpperCase() === "BOOKED") set.add(n);
+    });
+    return set;
+  }, [activeCoachSeats]);
+
+  const activeSelectedSeatNumbers = useMemo(() => {
+    const set = new Set();
+    activeCoachSeats.forEach((s) => {
+      if (!selected.has(s.seat_id)) return;
+      const n = Number.parseInt(String(s.seat_number), 10);
+      if (!Number.isNaN(n)) set.add(n);
+    });
+    return set;
+  }, [activeCoachSeats, selected]);
 
   const toggleSeat = (seatId) => {
     setSelected((prev) => {
@@ -114,6 +154,12 @@ export default function BookSeats() {
       }
       return next;
     });
+  };
+
+  const toggleSeatNumber = (seatNo) => {
+    const seatId = activeSeatNumberToId.get(seatNo);
+    if (!seatId) return;
+    toggleSeat(seatId);
   };
 
   const loadSeats = async () => {
@@ -141,6 +187,8 @@ export default function BookSeats() {
       });
       setSeats(seatData || []);
       setSelected(new Set());
+      const coachList = Array.from(new Set((seatData || []).map((s) => s.coach_number))).filter(Boolean);
+      setSelectedCoach((prev) => prev && coachList.includes(prev) ? prev : (coachList[0] || ""));
       const fareData = await fetchFare(trainId, {
         fromStationId,
         toStationId,
@@ -158,12 +206,39 @@ export default function BookSeats() {
 
   const confirmBooking = async () => {
     setMsg("");
-    if (
-      !fare ||
-      selectedIds.length !== passengerCount ||
-      passengers.some((p) => !p.name.trim())
-    ) {
-      setMsg("Please complete all details and select seats.");
+
+    if (!fare || passengers.some((p) => !p.name.trim())) {
+      setMsg("Please complete passenger details first.");
+      return;
+    }
+
+    let seatIdsToBook = selectedIds;
+
+    // If user selected nothing, offer auto-assign first available seats.
+    if (seatIdsToBook.length === 0) {
+      const ok = window.confirm(
+        "You haven't selected seats. Do you want us to auto-assign the first available vacant seat(s)?",
+      );
+      if (!ok) {
+        setMsg("Please select seats to continue.");
+        return;
+      }
+
+      const available = (seats || [])
+        .filter((s) => String(s.status).toUpperCase() === "AVAILABLE")
+        .map((s) => Number(s.seat_id));
+
+      if (available.length < passengerCount) {
+        setMsg("Not enough vacant seats available for auto-assignment.");
+        return;
+      }
+
+      seatIdsToBook = available.slice(0, passengerCount);
+      setSelected(new Set(seatIdsToBook));
+    }
+
+    if (seatIdsToBook.length !== passengerCount) {
+      setMsg(`Please select ${passengerCount} seat(s) (or select none to auto-assign).`);
       return;
     }
 
@@ -179,7 +254,7 @@ export default function BookSeats() {
           age: p.age ? Number(p.age) : null,
           gender: p.gender,
         })),
-        selectedSeatIds: selectedIds.map(Number),
+        selectedSeatIds: seatIdsToBook.map(Number),
         amount: Number(fare.total_fare ?? 0),
       });
 
@@ -314,8 +389,7 @@ export default function BookSeats() {
                   <TrainRouteProgress
                     stations={liveStations}
                     trainNo={trainNumber}
-                    lastUpdatedText="Source: ConfirmTkt (scrape)"
-                    fromStationName={fromStationName}
+                                        fromStationName={fromStationName}
                     toStationName={toStationName}
                   />
                 )}
@@ -376,201 +450,72 @@ export default function BookSeats() {
 
             <div className="p-8 h-full overflow-auto custom-scrollbar">
               {/* COACH RENDERER */}
-              {seats.length > 0 &&
-                (() => {
-                  const isCC =
-                    classCode.includes("CC") ||
-                    classCode.includes("EC") ||
-                    classCode.includes("2S");
-                  const seatsByCoach = seats.reduce((acc, seat) => {
-                    const c = seat.coach_number;
-                    if (!acc[c]) acc[c] = [];
-                    acc[c].push(seat);
-                    return acc;
-                  }, {});
+              {seats.length > 0 && (
+                <div className="space-y-4">
+                  <CoachStrip
+                    coaches={coachNumbers}
+                    selectedCoach={selectedCoach}
+                    onSelect={setSelectedCoach}
+                  />
 
-                  return Object.keys(seatsByCoach).map((coachNum) => {
-                    const coachSeats = seatsByCoach[coachNum];
+                  {(() => {
+                    const seatNumbers = (activeCoachSeats || [])
+                      .filter((s) => showBooked || String(s.status).toUpperCase() !== "BOOKED")
+                      .map((s) => Number.parseInt(String(s.seat_number), 10))
+                      .filter((n) => !Number.isNaN(n));
+
+                    const bookedSet = showBooked ? activeBookedSeatNumbers : new Set();
+
+                    const is3Tier =
+                      classCode === "SL" || classCode === "3A" || classCode === "3AC";
+                    const isCabin = classCode === "1A" || classCode === "2A";
+
+                    if (is3Tier) {
+                      return (
+                        <SeatMap3Tier
+                          seatNumbers={seatNumbers}
+                          bookedSet={bookedSet}
+                          selectedSet={activeSelectedSeatNumbers}
+                          onToggle={toggleSeatNumber}
+                        />
+                      );
+                    }
+
+                    if (isCabin) {
+                      return (
+                        <SeatMapCabin
+                          seatNumbers={seatNumbers}
+                          bookedSet={bookedSet}
+                          selectedSet={activeSelectedSeatNumbers}
+                          onToggle={toggleSeatNumber}
+                          cabinSize={classCode === "1A" ? 2 : 4}
+                          showCabinLabels={classCode !== "1A"}
+                        />
+                      );
+                    }
+
+                    // Fallback: simple grid
                     return (
-                      <div key={coachNum} className="mb-16">
-                        <div className="text-center mb-4">
-                          <span className="inline-block bg-slate-800 text-slate-300 text-xs font-bold px-3 py-1 rounded-full border border-slate-700 uppercase tracking-widest">
-                            Coach {coachNum}
-                          </span>
-                        </div>
-
-                        {/* REALISTIC COACH CONTAINER */}
-                        <div className="relative bg-slate-200 rounded-[2.5rem] p-3 shadow-[inset_0_4px_20px_rgba(0,0,0,0.2)] max-w-2xl mx-auto border-4 border-slate-400">
-                          {/* Exterior Windows Pattern (Decoration) */}
-                          <div className="absolute -left-1 top-12 bottom-12 w-1 bg-slate-400 flex flex-col justify-around py-4">
-                            {[...Array(6)].map((_, i) => (
-                              <div
-                                key={i}
-                                className="h-6 bg-slate-900/20 w-full mb-8 rounded-r"
-                              ></div>
-                            ))}
-                          </div>
-                          <div className="absolute -right-1 top-12 bottom-12 w-1 bg-slate-400 flex flex-col justify-around py-4">
-                            {[...Array(6)].map((_, i) => (
-                              <div
-                                key={i}
-                                className="h-6 bg-slate-900/20 w-full mb-8 rounded-l"
-                              ></div>
-                            ))}
-                          </div>
-
-                          {/* Interior Floor */}
-                          <div className="bg-[#e2e8f0] rounded-[2rem] p-6 min-h-[400px]">
-                            {isCC ? (
-                              // --- CHAIR CAR LAYOUT (Visual Grid) ---
-                              <div className="flex flex-col gap-6">
-                                {Array.from({
-                                  length: Math.ceil(coachSeats.length / 5),
-                                }).map((_, i) => (
-                                  <div
-                                    key={i}
-                                    className="flex justify-between items-center px-4"
-                                  >
-                                    {/* Left Side (3 Seats) */}
-                                    <div className="flex gap-2">
-                                      {coachSeats
-                                        .slice(i * 5, i * 5 + 3)
-                                        .map((s) => (
-                                          <SeatIcon
-                                            key={s.seat_id}
-                                            type="CHAIR"
-                                            className="transform hover:-translate-y-1"
-                                            label={s.seat_number}
-                                            subLabel={s.seat_type}
-                                            status={
-                                              selected.has(s.seat_id)
-                                                ? "SELECTED"
-                                                : s.status || "AVAILABLE"
-                                            }
-                                            onClick={() =>
-                                              toggleSeat(s.seat_id)
-                                            }
-                                          />
-                                        ))}
-                                    </div>
-                                    {/* Aisle */}
-                                    <div className="w-8 flex justify-center">
-                                      <div className="h-full w-px bg-slate-300 dashed"></div>
-                                    </div>
-                                    {/* Right Side (2 Seats) */}
-                                    <div className="flex gap-2">
-                                      {coachSeats
-                                        .slice(i * 5 + 3, i * 5 + 5)
-                                        .map((s) => (
-                                          <SeatIcon
-                                            key={s.seat_id}
-                                            type="CHAIR"
-                                            className="transform hover:-translate-y-1"
-                                            label={s.seat_number}
-                                            subLabel={s.seat_type}
-                                            status={
-                                              selected.has(s.seat_id)
-                                                ? "SELECTED"
-                                                : s.status || "AVAILABLE"
-                                            }
-                                            onClick={() =>
-                                              toggleSeat(s.seat_id)
-                                            }
-                                          />
-                                        ))}
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            ) : (
-                              // --- SLEEPER LAYOUT (Visual Compartments) ---
-                              <div className="flex flex-col gap-6">
-                                {Array.from({
-                                  length: Math.ceil(coachSeats.length / 8),
-                                }).map((_, i) => (
-                                  <div
-                                    key={i}
-                                    className="flex gap-8 relative p-2 border border-slate-300/50 rounded-lg"
-                                  >
-                                    <div className="w-2/3 grid grid-cols-2 gap-x-12 gap-y-2">
-                                      {/* Berths Left */}
-                                      <div className="flex flex-col-reverse gap-2">
-                                        {coachSeats
-                                          .slice(i * 8, i * 8 + 3)
-                                          .map((s) => (
-                                            <SeatIcon
-                                              key={s.seat_id}
-                                              type="BERTH"
-                                              className="w-[70px] h-[35px]"
-                                              label={s.seat_number}
-                                              subLabel={s.seat_type}
-                                              status={
-                                                selected.has(s.seat_id)
-                                                  ? "SELECTED"
-                                                  : s.status || "AVAILABLE"
-                                              }
-                                              onClick={() =>
-                                                toggleSeat(s.seat_id)
-                                              }
-                                            />
-                                          ))}
-                                      </div>
-                                      {/* Berths Right (Facing) */}
-                                      <div className="flex flex-col-reverse gap-2">
-                                        {coachSeats
-                                          .slice(i * 8 + 3, i * 8 + 6)
-                                          .map((s) => (
-                                            <SeatIcon
-                                              key={s.seat_id}
-                                              type="BERTH"
-                                              className="w-[70px] h-[35px]"
-                                              label={s.seat_number}
-                                              subLabel={s.seat_type}
-                                              status={
-                                                selected.has(s.seat_id)
-                                                  ? "SELECTED"
-                                                  : s.status || "AVAILABLE"
-                                              }
-                                              onClick={() =>
-                                                toggleSeat(s.seat_id)
-                                              }
-                                            />
-                                          ))}
-                                      </div>
-                                    </div>
-                                    {/* Side Berths */}
-                                    <div className="w-1/3 flex flex-col justify-between border-l border-slate-300 pl-4">
-                                      {coachSeats
-                                        .slice(i * 8 + 6, i * 8 + 8)
-                                        .reverse()
-                                        .map((s) => (
-                                          <SeatIcon
-                                            key={s.seat_id}
-                                            type="BERTH"
-                                            className={`w-[70px] h-[35px] ${!showBooked && s.status === 'BOOKED' ? 'invisible' : ''}`}
-                                            label={s.seat_number}
-                                            subLabel={s.seat_type}
-                                            status={
-                                              selected.has(s.seat_id)
-                                                ? "SELECTED"
-                                                : s.status || "AVAILABLE"
-                                            }
-                                            onClick={() =>
-                                              toggleSeat(s.seat_id)
-                                            }
-                                          />
-                                        ))}
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        </div>
+                      <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
+                        {activeCoachSeats.map((s) => (
+                          <SeatIcon
+                            key={s.seat_id}
+                            type="CHAIR"
+                            label={s.seat_number}
+                            subLabel={s.class_code}
+                            status={
+                              selected.has(s.seat_id)
+                                ? "SELECTED"
+                                : s.status || "AVAILABLE"
+                            }
+                            onClick={() => toggleSeat(s.seat_id)}
+                          />
+                        ))}
                       </div>
                     );
-                  });
-                })()}
+                  })()}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -683,7 +628,7 @@ export default function BookSeats() {
 
                   <button
                     onClick={confirmBooking}
-                    disabled={loading || selectedIds.length !== passengerCount}
+                    disabled={loading || !fare || passengers.some((p) => !p.name.trim()) || (selectedIds.length !== passengerCount && selectedIds.length !== 0)}
                     className="w-full mt-4 py-4 bg-white text-indigo-900 font-black uppercase tracking-widest rounded-xl hover:bg-indigo-50 hover:scale-[1.02] active:scale-100 transition-all shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {loading ? "Processing..." : `Pay ₹${fare.total_fare}`}
@@ -691,7 +636,7 @@ export default function BookSeats() {
                 </div>
               ) : (
                 <div className="text-center py-8 text-slate-400 text-sm italic relative z-10">
-                  Select seats to view fare
+                  Load the map to view fare
                 </div>
               )}
 

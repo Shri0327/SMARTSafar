@@ -63,7 +63,7 @@ export default function UserDashboard() {
                     <div className="bg-gradient-to-r from-brand-600 to-indigo-700 rounded-3xl p-8 text-white shadow-xl shadow-brand-900/20 relative overflow-hidden">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
                         <div className="relative z-10">
-                            <h2 className="text-3xl font-display font-bold mb-2">Ready to travel, Satwik?</h2>
+                            <h2 className="text-3xl font-display font-bold mb-2">Ready to travel, {getDisplayNameFromToken() || "traveler"}?</h2>
                             <p className="text-brand-100 mb-6 max-w-md">You have {upcomingTrip ? 'an upcoming journey to catch.' : 'no active upcoming bookings. Here is your latest trip.'}</p>
 
                             <div className="flex gap-3">
