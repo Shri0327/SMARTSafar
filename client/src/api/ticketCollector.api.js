@@ -1,9 +1,5 @@
 import api from "./index";
 
-export const loginTC = (credentials) => {
-  return api.post("/ticket-collectors/login", credentials);
-};
-
 export const fetchTrainSeatsForTC = (trainQuery, journeyDate) => {
   return api.get("/ticket-collectors/train-seats", {
     params: { trainQuery, journeyDate },

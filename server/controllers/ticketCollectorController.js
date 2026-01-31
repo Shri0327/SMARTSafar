@@ -1,34 +1,5 @@
 import * as ticketCollectorModel from "../models/ticketCollectorModel.js";
 import db from "../config/db.js"; // Direct DB access needed for quick lookups
-import jwt from "jsonwebtoken";
-import dotenv from "dotenv";
-
-dotenv.config();
-const SECRET = process.env.JWT_SECRET;
-
-
-
-
-
-/* ===================== LOGIN ===================== */
-export const loginTicketCollector = async (req, res, next) => {
-  try {
-    const { employeeCode, password } = req.body;
-    if (!employeeCode || !password) {
-      return res.status(400).json({ error: "Employee code and password are required" });
-    }
-
-    const tc = await ticketCollectorModel.findTicketCollectorByCode(employeeCode);
-    if (!tc || tc.password_hash !== password) {
-      return res.status(401).json({ error: "Invalid credentials" });
-    }
-
-    const token = jwt.sign({ id: tc.tc_id, role: "tc", name: tc.name }, SECRET, { expiresIn: "12h" });
-    res.json({ token, tc: { name: tc.name, code: tc.employee_code } });
-  } catch (err) {
-    next(err);
-  }
-};
 
 /* ===================== VERIFY VACANT SEAT ===================== */
 export const verifyVacantSeat = async (req, res, next) => {
@@ -174,16 +145,22 @@ export const searchTrainsForTC = async (req, res, next) => {
 /* ===================== GET ASSIGNED TRAINS ===================== */
 export const getAssignedTrains = async (req, res, next) => {
   try {
-    const ticketCollectorId = req.user ? req.user.id : 1;
-    console.log("TC ID:", ticketCollectorId);
-    console.log("User:", req.user);
-    const trains = await ticketCollectorModel.getAssignedTrains(ticketCollectorId);
-    console.log("Trains Found:", trains);
+    const employeeCode = req.user.sub;   // from Spring JWT subject
+
+    const tc = await ticketCollectorModel.findTicketCollectorByCode(employeeCode);
+
+    if (!tc) {
+      return res.status(404).json({ message: "TC not found" });
+    }
+
+    const trains = await ticketCollectorModel.getAssignedTrains(tc.tc_id);
+
     res.json(trains);
   } catch (err) {
     next(err);
   }
 };
+
 
 /* ===================== MARK SEAT ABSENT ===================== */
 export const markSeatAbsent = async (req, res, next) => {

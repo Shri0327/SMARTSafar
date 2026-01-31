@@ -11,8 +11,8 @@ const features = [
         gradient: "from-blue-500/20 to-transparent"
     },
     {
-        title: "PNR Predictions",
-        description: "Advanced algorithms to predict approval chances with 94% accuracy.",
+        title: "PNR Status Check",
+        description: "Get instant updates on your booking status. Easy access anytime, anywhere.",
         icon: (className) => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M16 13H8" /><path d="M16 17H8" /><path d="M10 9H8" /></svg>),
         to: "/trains/pnr",
         color: "bg-indigo-500",
@@ -49,7 +49,7 @@ export default function Features() {
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-purple-300">Modern Traveler</span>
                     </h2>
                     <p className="text-slate-400 text-lg md:text-xl font-light">
-                        Experience a suite of powerful tools built to make your railway journey seamless.
+                        Experience feautures crafted to make your journey seamless, informed, and enjoyable.
                     </p>
                 </div>
 

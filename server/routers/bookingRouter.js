@@ -1,6 +1,6 @@
 import express from "express";
 import BookingController from "../controllers/bookingController.js";
-import authenticate from "../middlewares/auth.js";
+import {authenticate} from "../middlewares/auth.js";
 
 const router = express.Router();
 const bookingController = new BookingController();

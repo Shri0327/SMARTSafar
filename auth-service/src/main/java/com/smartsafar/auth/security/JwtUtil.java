@@ -18,10 +18,10 @@ public class JwtUtil {
     @Value("${jwt.expiry}")
     private long expiry;
 
-    public String generateToken(String email) {
+    public String generateToken(String subject) {
 
         return Jwts.builder()
-                .setSubject(email)
+                .setSubject(subject)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + expiry))
                 .signWith(Keys.hmacShaKeyFor(secret.getBytes()), SignatureAlgorithm.HS256)

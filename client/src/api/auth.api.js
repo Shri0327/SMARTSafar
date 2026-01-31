@@ -9,3 +9,7 @@ export const registerUser = (data) => {
 export const loginUser = (data) => {
   return axios.post(`${AUTH_BASE_URL}/auth/login`, data);
 };
+
+export const loginTC = (credentials) => {
+  return axios.post(`${AUTH_BASE_URL}/auth/tc/login`, credentials);
+};

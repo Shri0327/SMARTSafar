@@ -3,7 +3,6 @@ import {
   verifyVacantSeat,
   getSeatsForVerification,
   getTrainSeatsForTC,
-  loginTicketCollector,
   getCoachesForTrain,
   getCoachSeats,
   verifyPassenger,
@@ -13,16 +12,16 @@ import {
   allocateSeat,
   getAssignedTrains,
 } from "../controllers/ticketCollectorController.js";
-import { protectTC } from "../middlewares/auth.js";
+
+import { authenticate, protectTC } from "../middlewares/auth.js";
 
 const router = express.Router();
 
-console.log("DEBUG ROUTER: getAssignedTrains is", getAssignedTrains);
+/* ---------- PROTECTION LAYER ---------- */
+router.use(authenticate);   // verifies JWT
+router.use(protectTC);      // ensures TC
 
-router.post("/login", loginTicketCollector);
-
-// Protected Routes
-router.use(protectTC);
+/* ---------- TC ROUTES ---------- */
 router.get("/assignments", getAssignedTrains);
 router.get("/search", searchTrainsForTC);
 router.get("/coaches", getCoachesForTrain);
