@@ -134,7 +134,7 @@ export default function UserDashboard() {
                             </div>
                         ) : (
                             <div className="space-y-4">
-                                {bookings.slice(0, 5).map(b => (
+                                {bookings.map(b => (
                                     <div key={b.ticket_id} className="group flex flex-col sm:flex-row bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition-all overflow-hidden cursor-pointer" onClick={() => navigate(`/trains/pnr?pnr=${b.pnr}`)}>
                                         {/* Left Stub */}
                                         <div className="bg-slate-50 p-6 flex flex-col items-center justify-center border-b sm:border-b-0 sm:border-r border-slate-200 min-w-[100px]">
@@ -164,7 +164,7 @@ export default function UserDashboard() {
                                 ))}
                                 {bookings.length > 5 && (
                                     <div className="text-center pt-4 text-sm text-slate-400 font-bold uppercase tracking-widest">
-                                        Showing 5 of {bookings.length} recent trips
+                                        Showing all {bookings.length} trips
                                     </div>
                                 )}
                             </div>
