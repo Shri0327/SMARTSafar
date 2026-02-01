@@ -42,6 +42,19 @@ export const resolveTrainId = async ({ trainNumber, trainName }) => {
   return rows[0].train_id;
 };
 
+export const getTrainNameById = async (trainId) => {
+  const [rows] = await db.query(
+    `SELECT train_number, train_name 
+     FROM trains 
+     WHERE train_id = ?`,
+    [trainId]
+  );
+
+  if (!rows.length) throw new Error("Train not found");
+  return rows[0];
+};
+
+
 /**
  * Mark seat as absent (create vacancy)
  */

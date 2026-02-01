@@ -5,7 +5,6 @@ import TcTrainVisualizer from "../../components/tc/TcTrainVisualizer";
 import { getTcCoaches } from "../../api/ticketCollector.api";
 
 export default function TcCoachSelect() {
-
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -13,11 +12,12 @@ export default function TcCoachSelect() {
   const journeyDate = searchParams.get("journeyDate");
 
   const [coaches, setCoaches] = useState([]);
+  const [trainName, setTrainName] = useState("");
+  const [trainNumber, setTrainNumber] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-
     if (!trainQuery || !journeyDate) {
       setError("Missing train number or journey date");
       setLoading(false);
@@ -27,7 +27,9 @@ export default function TcCoachSelect() {
     const fetchCoaches = async () => {
       try {
         const res = await getTcCoaches(trainQuery, journeyDate);
-        setCoaches(res.data);
+        setCoaches(res.data.coaches);
+        setTrainName(res.data.trainName);
+        setTrainNumber(res.data.trainNumber);
       } catch (err) {
         setError("Failed to load coaches");
       } finally {
@@ -36,12 +38,11 @@ export default function TcCoachSelect() {
     };
 
     fetchCoaches();
-
   }, [trainQuery, journeyDate]);
 
   const handleCoachSelect = (coachNumber, coachId) => {
     navigate(
-      `/tc/verify-coach?trainQuery=${encodeURIComponent(trainQuery)}&journeyDate=${journeyDate}&coachId=${coachId}&coachNumber=${coachNumber}`
+      `/tc/verify-coach?trainQuery=${encodeURIComponent(trainQuery)}&journeyDate=${journeyDate}&coachId=${coachId}&coachNumber=${coachNumber}`,
     );
   };
 
@@ -50,9 +51,7 @@ export default function TcCoachSelect() {
   if (loading) {
     return (
       <TcLayout title="Select Coach">
-        <div className="text-center text-white mt-20">
-          Loading Coaches...
-        </div>
+        <div className="text-center text-white mt-20">Loading Coaches...</div>
       </TcLayout>
     );
   }
@@ -62,9 +61,7 @@ export default function TcCoachSelect() {
   if (error) {
     return (
       <TcLayout title="Select Coach">
-        <div className="text-center text-red-400 mt-20">
-          {error}
-        </div>
+        <div className="text-center text-red-400 mt-20">{error}</div>
       </TcLayout>
     );
   }
@@ -72,8 +69,7 @@ export default function TcCoachSelect() {
   /* ================= UI ================= */
 
   return (
-    <TcLayout title={`Coaches - ${trainQuery}`}>
-
+    <TcLayout title={`Coaches - (${trainNumber}) ${trainName}`}>
       {/* TOP ACTION BAR */}
       <div className="max-w-6xl mx-auto px-4 mb-6 flex justify-end">
         <Link
@@ -87,22 +83,16 @@ export default function TcCoachSelect() {
       {/* TRAIN VISUALIZER */}
       <TcTrainVisualizer
         coaches={coaches}
-        onCoachClick={(c) =>
-          handleCoachSelect(c.coach_number, c.coach_id)
-        }
+        onCoachClick={(c) => handleCoachSelect(c.coach_number, c.coach_id)}
       />
 
       {/* COACH GRID */}
       <div className="max-w-6xl mx-auto px-4">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-
           {coaches.map((coach) => {
-
             const verified = coach.verified_count || 0;
             const total = coach.total_seats || 0;
-            const percent = total
-              ? Math.round((verified / total) * 100)
-              : 0;
+            const percent = total ? Math.round((verified / total) * 100) : 0;
 
             let bgClass = "bg-slate-800";
             if (percent === 100) bgClass = "bg-green-800";
@@ -112,16 +102,12 @@ export default function TcCoachSelect() {
               <button
                 key={coach.coach_id}
                 onClick={() =>
-                  handleCoachSelect(
-                    coach.coach_number,
-                    coach.coach_id
-                  )
+                  handleCoachSelect(coach.coach_number, coach.coach_id)
                 }
                 className={`p-4 rounded-xl border border-white/10 ${bgClass}
                   hover:opacity-90 transition-all flex flex-col items-center
                   justify-center space-y-2`}
               >
-
                 <div className="mb-3 p-3 bg-white/10 rounded-full">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -159,14 +145,11 @@ export default function TcCoachSelect() {
                     style={{ width: `${percent}%` }}
                   />
                 </div>
-
               </button>
             );
           })}
-
         </div>
       </div>
-
     </TcLayout>
   );
 }
