@@ -67,7 +67,7 @@ export default function UserDashboard() {
                             <p className="text-brand-100 mb-6 max-w-md">You have {upcomingTrip ? 'an upcoming journey to catch.' : 'no active upcoming bookings. Here is your latest trip.'}</p>
 
                             <div className="flex gap-3">
-                                <button onClick={() => navigate('/')} className="px-6 py-2.5 bg-white text-brand-700 font-bold rounded-xl shadow-sm hover:shadow-md transition-all active:scale-95">
+                                <button onClick={() => navigate('/')} className="px-6 py-2.5 bg-brand-800/50 text-white font-bold rounded-xl border border-white/20 shadow-sm hover:shadow-md transition-all active:scale-95">
                                     Book Ticket
                                 </button>
                                 <button onClick={() => navigate('/trains/pnr')} className="px-6 py-2.5 bg-brand-800/50 text-white font-bold rounded-xl border border-white/20 hover:bg-brand-800/70 transition-all">

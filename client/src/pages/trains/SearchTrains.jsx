@@ -46,13 +46,13 @@ export default function SearchTrains() {
           <div className="grid md:grid-cols-3 gap-8">
             <StationAutocomplete
               label="From Station"
-              placeholder="New Delhi"
+              placeholder="Source"
               onSelect={setFromStation}
             />
 
             <StationAutocomplete
               label="To Station"
-              placeholder="Mumbai"
+              placeholder="Destination"
               onSelect={setToStation}
             />
 

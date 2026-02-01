@@ -242,7 +242,7 @@ export default function Navbar() {
     ...(isLoggedIn
       ? [
           { name: "Dashboard", icon: HomeIcon, path: "/dashboard" },
-          { name: "Users", icon: UsersIcon, path: "/users" },
+          // { name: "Users", icon: UsersIcon, path: "/users" },
         ]
       : []),
   ];
