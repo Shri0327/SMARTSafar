@@ -88,7 +88,7 @@ export default function UserDashboard() {
     displayTrip && new Date(displayTrip.journey_date) > new Date();
 
   return (
-    <PageLayout title="Command Center">
+    <PageLayout title="User Dashboard">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* LEFT: MAIN CONTENT (8 cols) */}
         <div className="lg:col-span-8 space-y-8">

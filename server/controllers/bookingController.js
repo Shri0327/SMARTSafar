@@ -218,6 +218,19 @@ class BookingController {
     }
   };
 
+  getTrainNameById = async (req, res, next) => {
+    try {
+      const { trainId } = req.params;
+      if (!trainId) {
+        return res.status(400).json({ success: false, message: "trainId is required" });
+      }
+      const trainName = await bookingModel.gettrainnameById(trainId);
+      res.json({ success: true, data: { trainName } });
+    } catch (err) {
+      next(err);
+    }
+  };
+
 }
 
 export default BookingController;

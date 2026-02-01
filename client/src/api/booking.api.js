@@ -19,3 +19,8 @@ export const reportMissedTrain = async (pnr) => {
   const res = await api.post(`/bookings/${pnr}/missed`, {});
   return res.data;
 };
+
+export const gettrainnameById = async (trainId) => {
+  const res = await api.get(`/bookings/train-name/${trainId}`);
+  return res.data; // { success, data: { trainName } }
+};

@@ -12,7 +12,7 @@ class BookingModel {
 
   // Simple PNR generator
   generatePNR() {
-    return "PNR" + Date.now().toString().slice(-10);
+    return Date.now().toString().slice(-10);
   }
 
   async getUserBookings(userId) {
@@ -480,6 +480,13 @@ class BookingModel {
     }
   }
 
+  async gettrainnameById(trainId) {
+    const [rows] = await db.query(
+      `SELECT train_name FROM trains WHERE train_id = ? LIMIT 1`,
+      [trainId]
+    );
+    return rows[0]?.train_name || null;
+  }
 }
 
 export default BookingModel;

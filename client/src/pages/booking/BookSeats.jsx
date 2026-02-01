@@ -6,12 +6,13 @@ import {
   fetchFare,
   fetchLiveTrainStatus,
 } from "../../api/train.api";
-import { checkoutBooking } from "../../api/booking.api";
+import { checkoutBooking, gettrainnameById  } from "../../api/booking.api";
 import SeatIcon from "../../components/common/SeatIcon";
 import CoachStrip from "../../components/seats/CoachStrip";
 import SeatMap3Tier from "../../components/seats/SeatMap3Tier";
 import SeatMapCabin from "../../components/seats/SeatMapCabin";
 import TrainRouteProgress from "../../components/trains/TrainRouteProgress";
+import PageLayout from "../../components/layout/PageLayout";
 
 export default function BookSeats() {
   const [sp] = useSearchParams();
@@ -26,6 +27,7 @@ export default function BookSeats() {
 
   const [classes, setClasses] = useState([]);
   const [classCode, setClassCode] = useState("");
+  const [trainName, setTrainName] = useState("");
   const [passengerCount, setPassengerCount] = useState(1);
 
   const [seats, setSeats] = useState([]);
@@ -50,6 +52,15 @@ export default function BookSeats() {
     fetchTrainClasses(trainId).then((data) => {
       setClasses(data || []);
       setClassCode((data && data[0]) || "");
+    });
+  }, [trainId]);
+
+  useEffect(() => {
+    if (!trainId) return;
+    gettrainnameById(trainId).then((res) => {
+      if (res.success) {
+        setTrainName(res.data.trainName || "");
+      }
     });
   }, [trainId]);
 
@@ -269,21 +280,18 @@ export default function BookSeats() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white font-sans selection:bg-indigo-500/30">
+    <PageLayout>
       {/* TOP NAV / HEADER */}
       <div className="bg-slate-900/80 backdrop-blur-md border-b border-white/5 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div>
             <h1 className="text-lg font-bold font-display tracking-tight text-white flex items-center gap-2">
-              <span className="text-indigo-400">SELECT SEATS</span>
-              <span className="text-slate-600">/</span>
-              <span className="text-sm font-mono text-slate-400">
-                #{trainId}
-              </span>
+              <span className="text-indigo-400">({trainNumber}) {trainName}</span>
             </h1>
           </div>
           <div className="flex items-center gap-4">
             <div className="text-xs uppercase font-bold text-slate-500 tracking-wider hidden md:block">
-              {fromStationId} ➔ {toStationId}
+              {fromStationName} ➔ {toStationName}
             </div>
             <div className="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg shadow-indigo-500/20">
               {journeyDate}
@@ -331,7 +339,7 @@ export default function BookSeats() {
                 </span>
                 <button
                   onClick={() =>
-                    setPassengerCount(Math.min(6, passengerCount + 1))
+                    setPassengerCount(Math.min(5, passengerCount + 1))
                   }
                   className="p-2 text-slate-400 hover:text-white transition-colors text-lg font-bold"
                 >
@@ -344,7 +352,7 @@ export default function BookSeats() {
               disabled={loading}
               className="w-auto md:flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm uppercase tracking-wide py-3 px-6 rounded-xl shadow-lg shadow-indigo-600/20 hover:shadow-indigo-600/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? "Searching..." : "Show Map"}
+              {loading ? "Searching..." : "Select Seats"}
             </button>
           </div>
 
@@ -400,15 +408,15 @@ export default function BookSeats() {
           <div className="bg-slate-900 border border-white/5 rounded-3xl p-1 shadow-2xl overflow-hidden min-h-[500px] relative">
             {!loading && seats.length === 0 && (
               <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-600">
-                <svg
+                {/* <svg
                   className="w-16 h-16 mb-4 opacity-20"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
                   <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
+                </svg> */}
                 <p className="text-sm font-medium">
-                  Select Class & Passengers to Load Map
+                  Choose class and number of passengers to select seats
                 </p>
               </div>
             )}
@@ -636,7 +644,7 @@ export default function BookSeats() {
                 </div>
               ) : (
                 <div className="text-center py-8 text-slate-400 text-sm italic relative z-10">
-                  Load the map to view fare
+                  Select seats to see fare details.
                 </div>
               )}
 
@@ -666,6 +674,7 @@ export default function BookSeats() {
           </div>
         </div>
       </div>
+    </PageLayout>
     </div>
   );
 }
