@@ -434,7 +434,7 @@ class BookingModel {
       const placeholders = passengerIds.map(() => "?").join(",");
       await conn.query(
         `UPDATE seat_occupancy 
-         SET status = 'MISSED_REPORTED' 
+         SET status = 'ABSENT' 
          WHERE passenger_id IN (${placeholders}) 
            AND journey_date = ? 
            AND status NOT IN ('CANCELLED', 'BOARDED')`,

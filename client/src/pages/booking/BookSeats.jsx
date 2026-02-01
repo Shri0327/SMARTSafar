@@ -56,7 +56,7 @@ export default function BookSeats() {
   const [msg, setMsg] = useState("");
   const [confirmedPNR, setConfirmedPNR] = useState(null);
   const [fare, setFare] = useState(null);
-  const [showBooked, setShowBooked] = useState(true);
+  const [showBooked, setShowBooked] = useState(false);
 
   const [liveStations, setLiveStations] = useState([]);
   const [liveLoading, setLiveLoading] = useState(false);
@@ -137,6 +137,12 @@ export default function BookSeats() {
       (seats || []).map((s) => s.coach_number).filter(Boolean),
     );
     return Array.from(set);
+  }, [seats]);
+
+  const availableSeatsOnly = useMemo(() => {
+    return (seats || []).filter(
+      (s) => String(s.status).toUpperCase() === "AVAILABLE",
+    );
   }, [seats]);
 
   const activeCoachSeats = useMemo(() => {
@@ -408,9 +414,9 @@ export default function BookSeats() {
             {/* VIEW CONTROLS */}
             {seats.length > 0 && (
               <div className="flex justify-end px-2">
-                <label className="flex items-center gap-3 cursor-pointer group">
+                <label className="flex items-center gap-3 cursor-pointer group h-6">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-white transition-colors">
-                    Show Booked Seats
+                    Show Available Seats Only
                   </span>
                   <div
                     className={`relative w-11 h-6 rounded-full transition-colors border ${
@@ -511,76 +517,103 @@ export default function BookSeats() {
                 {/* COACH RENDERER */}
                 {seats.length > 0 && (
                   <div className="space-y-4">
-                    <CoachStrip
-                      coaches={coachNumbers}
-                      selectedCoach={selectedCoach}
-                      onSelect={setSelectedCoach}
-                    />
+                    {/* 🔥 TOGGLE RIGHT → AVAILABLE SEATS ONLY */}
+                    {showBooked && (
+                      <div>
+                        <div className="mb-3 text-xs uppercase tracking-widest text-indigo-400 font-bold">
+                          Available Seats ({availableSeatsOnly.length})
+                        </div>
 
-                    {(() => {
-                      const seatNumbers = (activeCoachSeats || [])
-                        .filter(
-                          (s) =>
-                            showBooked ||
-                            String(s.status).toUpperCase() !== "BOOKED",
-                        )
-                        .map((s) => Number.parseInt(String(s.seat_number), 10))
-                        .filter((n) => !Number.isNaN(n));
-
-                      const bookedSet = showBooked
-                        ? activeBookedSeatNumbers
-                        : new Set();
-
-                      const is3Tier =
-                        classCode === "SL" ||
-                        classCode === "3A" ||
-                        classCode === "3AC";
-                      const isCabin = classCode === "1A" || classCode === "2A";
-
-                      if (is3Tier) {
-                        return (
-                          <SeatMap3Tier
-                            seatNumbers={seatNumbers}
-                            bookedSet={bookedSet}
-                            selectedSet={activeSelectedSeatNumbers}
-                            onToggle={toggleSeatNumber}
-                          />
-                        );
-                      }
-
-                      if (isCabin) {
-                        return (
-                          <SeatMapCabin
-                            seatNumbers={seatNumbers}
-                            bookedSet={bookedSet}
-                            selectedSet={activeSelectedSeatNumbers}
-                            onToggle={toggleSeatNumber}
-                            cabinSize={classCode === "1A" ? 2 : 4}
-                            showCabinLabels={classCode !== "1A"}
-                          />
-                        );
-                      }
-
-                      // Fallback: simple grid
-                      return (
                         <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
-                          {activeCoachSeats.map((s) => (
+                          {availableSeatsOnly.map((s) => (
                             <SeatIcon
                               key={s.seat_id}
                               type="CHAIR"
                               label={s.seat_number}
-                              subLabel={s.class_code}
+                              subLabel={s.coach_number}
                               status={
                                 selected.has(s.seat_id)
                                   ? "SELECTED"
-                                  : s.status || "AVAILABLE"
+                                  : "AVAILABLE"
                               }
                               onClick={() => toggleSeat(s.seat_id)}
                             />
                           ))}
                         </div>
-                      );
-                    })()}
+                      </div>
+                    )}
+
+                    {/* ⬅️ TOGGLE LEFT → FULL COACH MAPPING */}
+                    {!showBooked && (
+                      <>
+                        <CoachStrip
+                          coaches={coachNumbers}
+                          selectedCoach={selectedCoach}
+                          onSelect={setSelectedCoach}
+                        />
+
+                        {(() => {
+                          const seatNumbers = (activeCoachSeats || [])
+                            .map((s) =>
+                              Number.parseInt(String(s.seat_number), 10),
+                            )
+                            .filter((n) => !Number.isNaN(n));
+
+                          const bookedSet = activeBookedSeatNumbers;
+
+                          const is3Tier =
+                            classCode === "SL" ||
+                            classCode === "3A" ||
+                            classCode === "3AC";
+
+                          const isCabin =
+                            classCode === "1A" || classCode === "2A";
+
+                          if (is3Tier) {
+                            return (
+                              <SeatMap3Tier
+                                seatNumbers={seatNumbers}
+                                bookedSet={bookedSet}
+                                selectedSet={activeSelectedSeatNumbers}
+                                onToggle={toggleSeatNumber}
+                              />
+                            );
+                          }
+
+                          if (isCabin) {
+                            return (
+                              <SeatMapCabin
+                                seatNumbers={seatNumbers}
+                                bookedSet={bookedSet}
+                                selectedSet={activeSelectedSeatNumbers}
+                                onToggle={toggleSeatNumber}
+                                cabinSize={classCode === "1A" ? 2 : 4}
+                                showCabinLabels={classCode !== "1A"}
+                              />
+                            );
+                          }
+
+                          return (
+                            <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
+                              {activeCoachSeats.map((s) => (
+                                <SeatIcon
+                                  key={s.seat_id}
+                                  type="CHAIR"
+                                  label={s.seat_number}
+                                  subLabel={s.class_code}
+                                  status={
+                                    selected.has(s.seat_id)
+                                      ? "SELECTED"
+                                      : s.status || "AVAILABLE"
+                                  }
+                                  onClick={() => toggleSeat(s.seat_id)}
+                                />
+                              ))}
+                            </div>
+                          );
+                        })()}
+                      </>
+                    )}
                   </div>
                 )}
               </div>
@@ -743,162 +776,156 @@ export default function BookSeats() {
         </div>
       </PageLayout>
       {/* ================= PREMIUM PAYMENT MODAL ================= */}
-{paymentOpen && (
-  <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      {paymentOpen && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="relative w-full max-w-md rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-white/10 shadow-[0_0_80px_rgba(99,102,241,0.25)] overflow-hidden animate-in zoom-in duration-200">
+            {/* Glow */}
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-indigo-600/30 blur-[100px] rounded-full"></div>
 
-    <div className="relative w-full max-w-md rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-white/10 shadow-[0_0_80px_rgba(99,102,241,0.25)] overflow-hidden animate-in zoom-in duration-200">
+            {/* Header */}
+            <div className="relative p-6 border-b border-white/10 flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-black tracking-wide">
+                  Complete Payment
+                </h2>
+                <p className="text-xs text-slate-400">
+                  Secure • Encrypted • Fast
+                </p>
+              </div>
 
-      {/* Glow */}
-      <div className="absolute -top-24 -right-24 w-64 h-64 bg-indigo-600/30 blur-[100px] rounded-full"></div>
+              <button
+                onClick={() => {
+                  setPaymentOpen(false);
+                  setPaymentStage("idle");
+                }}
+                className="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center"
+              >
+                ✕
+              </button>
+            </div>
 
-      {/* Header */}
-      <div className="relative p-6 border-b border-white/10 flex items-center justify-between">
-        <div>
-          <h2 className="text-lg font-black tracking-wide">
-            Complete Payment
-          </h2>
-          <p className="text-xs text-slate-400">
-            Secure • Encrypted • Fast
-          </p>
-        </div>
+            {/* Amount */}
+            <div className="relative p-6">
+              <div className="bg-black/40 rounded-2xl p-4 flex justify-between items-center">
+                <span className="text-slate-400 text-sm">Total Amount</span>
+                <span className="text-3xl font-black text-indigo-400 font-mono">
+                  ₹{fare?.total_fare}
+                </span>
+              </div>
+            </div>
 
-        <button
-          onClick={() => {
-            setPaymentOpen(false);
-            setPaymentStage("idle");
-          }}
-          className="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center"
-        >
-          ✕
-        </button>
-      </div>
-
-      {/* Amount */}
-      <div className="relative p-6">
-        <div className="bg-black/40 rounded-2xl p-4 flex justify-between items-center">
-          <span className="text-slate-400 text-sm">
-            Total Amount
-          </span>
-          <span className="text-3xl font-black text-indigo-400 font-mono">
-            ₹{fare?.total_fare}
-          </span>
-        </div>
-      </div>
-
-      {/* Methods */}
-      <div className="px-6 grid grid-cols-3 gap-3">
-        {[
-          { id: "card", label: "Card" },
-          { id: "upi", label: "UPI" },
-          { id: "wallet", label: "Wallet" },
-        ].map((m) => (
-          <button
-            key={m.id}
-            onClick={() => setPaymentMethod(m.id)}
-            className={`h-12 rounded-xl text-xs font-bold uppercase tracking-wider transition-all
+            {/* Methods */}
+            <div className="px-6 grid grid-cols-3 gap-3">
+              {[
+                { id: "card", label: "Card" },
+                { id: "upi", label: "UPI" },
+                { id: "wallet", label: "Wallet" },
+              ].map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => setPaymentMethod(m.id)}
+                  className={`h-12 rounded-xl text-xs font-bold uppercase tracking-wider transition-all
               ${
                 paymentMethod === m.id
                   ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/40 scale-[1.03]"
                   : "bg-slate-800 text-slate-400 hover:text-white"
               }`}
-          >
-            {m.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Inputs */}
-      <div className="px-6 mt-5 space-y-3">
-
-        {paymentMethod === "card" && (
-          <>
-            <input
-              placeholder="Card Number"
-              className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
-            />
-            <div className="flex gap-3">
-              <input
-                placeholder="MM / YY"
-                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
-              />
-              <input
-                placeholder="CVV"
-                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
-              />
+                >
+                  {m.label}
+                </button>
+              ))}
             </div>
-          </>
-        )}
 
-        {paymentMethod === "upi" && (
-          <input
-            placeholder="yourname@upi"
-            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
-          />
-        )}
+            {/* Inputs */}
+            <div className="px-6 mt-5 space-y-3">
+              {paymentMethod === "card" && (
+                <>
+                  <input
+                    placeholder="Card Number"
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
+                  />
+                  <div className="flex gap-3">
+                    <input
+                      placeholder="MM / YY"
+                      className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
+                    />
+                    <input
+                      placeholder="CVV"
+                      className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
+                    />
+                  </div>
+                </>
+              )}
 
-        {paymentMethod === "wallet" && (
-          <div className="grid grid-cols-3 gap-3">
-            {["Paytm", "PhonePe", "GPay"].map((w) => (
-              <div
-                key={w}
-                className="h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-sm"
-              >
-                {w}
+              {paymentMethod === "upi" && (
+                <input
+                  placeholder="yourname@upi"
+                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
+                />
+              )}
+
+              {paymentMethod === "wallet" && (
+                <div className="grid grid-cols-3 gap-3">
+                  {["Paytm", "PhonePe", "GPay"].map((w) => (
+                    <div
+                      key={w}
+                      className="h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-sm"
+                    >
+                      {w}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Processing */}
+            {paymentStage === "processing" && (
+              <div className="flex flex-col items-center py-10">
+                <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p className="text-indigo-400 font-bold tracking-widest text-xs uppercase">
+                  Authorizing Payment
+                </p>
               </div>
-            ))}
+            )}
+
+            {/* Success */}
+            {paymentStage === "success" && (
+              <div className="flex flex-col items-center py-10">
+                <div className="w-16 h-16 rounded-full bg-green-500 flex items-center justify-center text-3xl mb-3">
+                  ✓
+                </div>
+                <p className="text-green-400 font-black tracking-widest uppercase text-sm">
+                  Payment Approved
+                </p>
+              </div>
+            )}
+
+            {/* Pay Button */}
+            {paymentStage === "idle" && (
+              <div className="p-6">
+                <button
+                  onClick={() => {
+                    setPaymentStage("processing");
+
+                    setTimeout(async () => {
+                      setPaymentStage("success");
+
+                      setTimeout(async () => {
+                        setPaymentOpen(false);
+                        setPaymentStage("idle");
+                        await confirmBooking();
+                      }, 700);
+                    }, 1800);
+                  }}
+                  className="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 font-black tracking-widest uppercase shadow-lg shadow-indigo-600/40"
+                >
+                  Pay Securely
+                </button>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-
-      {/* Processing */}
-      {paymentStage === "processing" && (
-        <div className="flex flex-col items-center py-10">
-          <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-          <p className="text-indigo-400 font-bold tracking-widest text-xs uppercase">
-            Authorizing Payment
-          </p>
         </div>
       )}
-
-      {/* Success */}
-      {paymentStage === "success" && (
-        <div className="flex flex-col items-center py-10">
-          <div className="w-16 h-16 rounded-full bg-green-500 flex items-center justify-center text-3xl mb-3">
-            ✓
-          </div>
-          <p className="text-green-400 font-black tracking-widest uppercase text-sm">
-            Payment Approved
-          </p>
-        </div>
-      )}
-
-      {/* Pay Button */}
-      {paymentStage === "idle" && (
-        <div className="p-6">
-          <button
-            onClick={() => {
-              setPaymentStage("processing");
-
-              setTimeout(async () => {
-                setPaymentStage("success");
-
-                setTimeout(async () => {
-                  setPaymentOpen(false);
-                  setPaymentStage("idle");
-                  await confirmBooking();
-                }, 700);
-              }, 1800);
-            }}
-            className="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 font-black tracking-widest uppercase shadow-lg shadow-indigo-600/40"
-          >
-            Pay Securely
-          </button>
-        </div>
-      )}
-
-    </div>
-  </div>
-)}
 
       {ticketModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
