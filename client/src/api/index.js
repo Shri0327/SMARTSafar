@@ -3,27 +3,45 @@ import axios from "axios";
 const api = axios.create({
   baseURL: import.meta.env.VITE_SERVER_API,
   headers: {
-    "Content-Type": "application/json"
-  }
+    "Content-Type": "application/json",
+  },
 });
 
-// attach JWT automatically
+/* ================================
+   ATTACH TOKEN (USER OR TC)
+================================ */
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+  const userToken = localStorage.getItem("token");
+  const tcToken = localStorage.getItem("tcToken");
+
+  if (tcToken) {
+    config.headers.Authorization = `Bearer ${tcToken}`;
+  } else if (userToken) {
+    config.headers.Authorization = `Bearer ${userToken}`;
   }
+
   return config;
 });
 
-// handle auth errors centrally
+/* ================================
+   HANDLE AUTH ERRORS
+================================ */
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401 || error.response?.status === 403) {
-      localStorage.clear();
-      window.location.href = "/login";
+      // DO NOT clear everything
+      const isTc = window.location.pathname.startsWith("/tc");
+
+      if (isTc) {
+        localStorage.removeItem("tcToken");
+        window.location.href = "/tc/login";
+      } else {
+        localStorage.removeItem("token");
+        window.location.href = "/auth";
+      }
     }
+
     return Promise.reject(error);
   }
 );

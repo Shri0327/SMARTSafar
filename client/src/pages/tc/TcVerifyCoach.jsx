@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import api from "../../api";
-import PageLayout from "../../components/layout/PageLayout";
+import TcLayout from "../../components/layout/TcLayout";
 import TcTrainVisualizer from "../../components/tc/TcTrainVisualizer";
 
 export default function TcVerifyCoach() {
@@ -157,7 +157,7 @@ export default function TcVerifyCoach() {
     };
 
     return (
-        <PageLayout title={coachNumber ? `${coachNumber} – Seats` : "Verifying Coach..."}>
+        <TcLayout title={coachNumber ? `${coachNumber} – Seats` : "Verifying Coach..."}>
             <TcTrainVisualizer
                 coaches={coaches}
                 selectedCoachId={coachId}
@@ -427,6 +427,6 @@ export default function TcVerifyCoach() {
                     </div>
                 )}
             </div>
-        </PageLayout>
+        </TcLayout>
     );
 }

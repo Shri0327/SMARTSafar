@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import PageLayout from "../../components/layout/PageLayout";
+import TcLayout from "../../components/layout/TcLayout";
 import { fetchAssignedTrains } from "../../api/ticketCollector.api";
 
 export default function TcDashboard() {
@@ -27,7 +27,7 @@ export default function TcDashboard() {
     };
 
     return (
-        <PageLayout title="Duty Roster">
+        <TcLayout title="Duty Roster">
             <div className="max-w-7xl mx-auto space-y-8 relative">
 
                 {/* HEADER: Identity & PNR Search */}
@@ -146,6 +146,6 @@ export default function TcDashboard() {
                 </div>
 
             </div>
-        </PageLayout>
+        </TcLayout>
     );
 }

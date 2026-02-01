@@ -1,54 +1,114 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+
+import TcLayout from "../../components/layout/TcLayout";
+
 import {
   fetchSeatsForVerification,
-  markSeatVacant,
+  markTcAbsent,
 } from "../../api/ticketCollector.api";
-import PageLayout from "../../components/layout/PageLayout";
 
 export default function TcVerifySeats() {
-  const params = new URLSearchParams(window.location.search);
-  const trainId = params.get("trainId");
-  const journeyDate = params.get("journeyDate");
+
+  const [searchParams] = useSearchParams();
+  const trainId = searchParams.get("trainId");
+  const journeyDate = searchParams.get("journeyDate");
 
   const [seats, setSeats] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  /* ================= LOAD SEATS ================= */
 
   useEffect(() => {
-    fetchSeatsForVerification(trainId, journeyDate).then(res =>
-      setSeats(res.data)
-    );
-  }, []);
+
+    if (!trainId || !journeyDate) {
+      setLoading(false);
+      return;
+    }
+
+    const loadSeats = async () => {
+      try {
+        const res = await fetchSeatsForVerification(
+          trainId,
+          journeyDate
+        );
+        setSeats(res.data);
+      } catch (err) {
+        console.error("Failed to load seats", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadSeats();
+
+  }, [trainId, journeyDate]);
+
+  /* ================= ACTION ================= */
 
   const handleVerify = async (seatId) => {
-    await markSeatVacant({
-      seatId,
-      stationId: null,
-      journeyDate,
-    });
-
-    setSeats(seats.filter((s) => s.seat_id !== seatId));
+    try {
+      await markTcAbsent(seatId, journeyDate);
+      setSeats(prev =>
+        prev.filter(s => s.seat_id !== seatId)
+      );
+    } catch (err) {
+      console.error("Failed to mark vacant", err);
+    }
   };
 
+  /* ================= UI ================= */
+
+  if (loading) {
+    return (
+      <TcLayout title="Seats Pending Verification">
+        <div className="text-center text-slate-300 mt-20">
+          Loading seats...
+        </div>
+      </TcLayout>
+    );
+  }
+
+  if (seats.length === 0) {
+    return (
+      <TcLayout title="Seats Pending Verification">
+        <div className="text-center text-slate-400 mt-20">
+          No seats pending verification.
+        </div>
+      </TcLayout>
+    );
+  }
+
   return (
-    <PageLayout title="Seats Pending Verification">
+    <TcLayout title="Seats Pending Verification">
+
       <div className="max-w-4xl mx-auto space-y-4">
+
         {seats.map((s) => (
           <div
             key={s.seat_id}
-            className="flex justify-between items-center bg-white p-4 rounded-xl"
+            className="flex justify-between items-center
+              bg-white/10 border border-white/10
+              p-4 rounded-xl"
           >
-            <div>
-              Coach {s.coach_number} – Seat {s.seat_number}
+
+            <div className="text-white">
+              Coach {s.coach_number} — Seat {s.seat_number}
             </div>
 
             <button
               onClick={() => handleVerify(s.seat_id)}
-              className="px-4 py-2 bg-red-600 text-white rounded-lg"
+              className="px-4 py-2 bg-red-600 hover:bg-red-700
+                text-white rounded-lg transition-colors"
             >
               Mark Vacant
             </button>
+
           </div>
         ))}
+
       </div>
-    </PageLayout>
+
+    </TcLayout>
   );
 }

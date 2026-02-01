@@ -97,9 +97,9 @@ function App() {
         <Route
           path="/users"
           element={
-            <ProtectedTcRoute>
+            <ProtectedRoute>
               <Users />
-            </ProtectedTcRoute>
+            </ProtectedRoute>
           }
         />
 

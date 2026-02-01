@@ -9,28 +9,39 @@ export default function TcLogin() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setError("");
+const handleLogin = async (e) => {
+  e.preventDefault();
+  setError("");
 
-    try {
-      const res = await loginTC({
-        employeeCode,
-        password,
-      });
+  try {
+    const res = await loginTC({
+      employeeCode,
+      password,
+    });
 
-      // Save token
-      localStorage.setItem("token", res.data.token);
+    console.log("LOGIN RESPONSE:", res.data);
 
-      // Save TC info (optional)
-      localStorage.setItem("tcUser", JSON.stringify(res.data));
+    const token = res.data.token || res.data?.data?.token;
 
-      navigate("/tc/dashboard");
-    } catch (err) {
-      console.error(err);
-      setError(err.response?.data || "Invalid credentials");
-    }
-  };
+    localStorage.setItem("tcToken", token);
+
+    console.log("STORED TOKEN:", localStorage.getItem("tcToken"));
+
+    localStorage.setItem(
+      "tcUser",
+      JSON.stringify({
+        name: res.data.name,
+        employee_code: res.data.employeeCode,
+      })
+    );
+
+    navigate("/tc/dashboard");
+  } catch (err) {
+    console.error(err);
+    setError(err.response?.data || "Invalid credentials");
+  }
+};
+
 
   return (
     <PageLayout title="TC Login">
