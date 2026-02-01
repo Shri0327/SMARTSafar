@@ -71,3 +71,6 @@ export const getTcChart = (trainQuery, journeyDate) => {
     params: { trainQuery, journeyDate }
   });
 };
+
+export const fetchTcPNRStatus = (pnr) =>
+  api.get(`/ticket-collectors/pnr/${pnr}`);

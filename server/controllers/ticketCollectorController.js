@@ -266,3 +266,20 @@ export const allocateSeat = async (req, res, next) => {
     next(err);
   }
 };
+
+export const getPNRStatusForTC = async (req, res) => {
+  try {
+    const { pnr } = req.params;
+
+    const data = await ticketCollectorModel.getBookingByPNRForTC(pnr);
+
+    if (!data)
+      return res.status(404).json({ message: "PNR not found" });
+
+    res.json(data);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Failed to fetch PNR" });
+  }
+};
+

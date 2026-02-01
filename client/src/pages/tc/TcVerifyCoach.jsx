@@ -46,12 +46,12 @@ export default function TcVerifyCoach() {
             try {
                 console.log("Fetching coaches for:", { trainQuery, journeyDate });
                 const res = await api.get("/ticket-collectors/coaches", { params: { trainQuery, journeyDate } });
-                console.log("Coaches loaded:", res.data.length);
-                setCoaches(res.data);
+                console.log("Coaches loaded:", res.data.coaches.length);
+                setCoaches(res.data.coaches);
 
                 // Auto-select first coach if none selected
-                if (!coachId && res.data.length > 0) {
-                    navigate(`/tc/verify-coach?coachId=${res.data[0].coach_id}&coachNumber=${res.data[0].coach_number}&trainQuery=${trainQuery}&journeyDate=${journeyDate}`, { replace: true });
+                if (!coachId && res.data.coaches.length > 0) {
+                    navigate(`/tc/verify-coach?coachId=${res.data.coaches[0].coach_id}&coachNumber=${res.data.coaches[0].coach_number}&trainQuery=${trainQuery}&journeyDate=${journeyDate}`, { replace: true });
                 }
             } catch (err) {
                 console.error("Failed to load coaches:", err);

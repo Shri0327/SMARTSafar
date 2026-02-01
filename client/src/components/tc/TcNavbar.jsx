@@ -18,6 +18,27 @@ const TrainIcon = ({ className }) => (
   </svg>
 );
 
+const PNRIcon = ({ className }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <path d="M14 2v6h6" />
+    <path d="M16 13H8" />
+    <path d="M16 17H8" />
+    <path d="M10 9H8" />
+  </svg>
+);
+
 const HomeIcon = ({ className }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
     viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -110,12 +131,16 @@ export default function TcNavbar() {
 
   /* ========= TC LINKS ========= */
 
-  const navLinks = [
-    { name: "Dashboard", icon: HomeIcon, path: "/tc/dashboard" },
-    { name: "Assigned Trains", icon: TrainIcon, path: "/tc/trains" },
-    { name: "Verify Seats", icon: SeatIcon, path: "/tc/verify-seats" },
-    { name: "Verify Passenger", icon: UsersIcon, path: "/tc/verify-passenger" },
-  ];
+const navLinks = [
+  { name: "Dashboard", icon: HomeIcon, path: "/tc/dashboard" },
+
+  // Entry point to search / select trains
+  { name: "Train Search", icon: TrainIcon, path: "/tc" },
+
+  { name: "PNR Status", icon: PNRIcon, path: "/tc/pnr" },
+
+];
+
 
   /* =========================== */
 

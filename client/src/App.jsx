@@ -21,6 +21,8 @@ import BookSeats from "./pages/booking/BookSeats";
 import ProtectedTcRoute from "./components/ProtectedTcRoute";
 import UserDashboard from "./pages/UserDashboard";
 import ChatbotWidget from "./components/chatbot/ChatbotWidget";
+import PageLayout from "./components/layout/PageLayout";
+import TcLayout from "./components/layout/TcLayout";
 
 function App() {
   return (
@@ -32,7 +34,14 @@ function App() {
         {/* Train Features */}
         <Route path="/trains/search" element={<SearchTrains />} />
         <Route path="/search-page" element={<SearchPage />} />
-        <Route path="/trains/pnr" element={<PNRStatus />} />
+        <Route
+          path="/trains/pnr"
+          element={
+            <PageLayout title="PNR Status">
+              <PNRStatus />
+            </PageLayout>
+          }
+        />
         <Route path="/trains/live" element={<LiveTrain />} />
         <Route path="/trains/seats" element={<SeatAvailability />} />
         <Route path="/trains/status" element={<TrainStatus />} />
@@ -40,47 +49,79 @@ function App() {
         {/* TC PANEL */}
         <Route path="/tc/login" element={<TcLogin />} />
 
-        <Route path="/tc" element={
-          <ProtectedTcRoute>
-            <TcTrains />
-          </ProtectedTcRoute>
-        } />
+        <Route
+          path="/tc"
+          element={
+            <ProtectedTcRoute>
+              <TcTrains />
+            </ProtectedTcRoute>
+          }
+        />
 
-        <Route path="/tc/dashboard" element={
-          <ProtectedTcRoute>
-            <TcDashboard />
-          </ProtectedTcRoute>
-        } />
+        <Route
+          path="/tc/pnr"
+          element={
+            <ProtectedTcRoute>
+              <TcLayout title="PNR Status">
+                <PNRStatus />
+              </TcLayout>
+            </ProtectedTcRoute>
+          }
+        />
 
-        <Route path="/tc/coaches" element={
-          <ProtectedTcRoute>
-            <TcCoachSelect />
-          </ProtectedTcRoute>
-        } />
+        <Route
+          path="/tc/dashboard"
+          element={
+            <ProtectedTcRoute>
+              <TcDashboard />
+            </ProtectedTcRoute>
+          }
+        />
 
-        <Route path="/tc/verify-coach" element={
-          <ProtectedTcRoute>
-            <TcVerifyCoach />
-          </ProtectedTcRoute>
-        } />
+        <Route
+          path="/tc/coaches"
+          element={
+            <ProtectedTcRoute>
+              <TcCoachSelect />
+            </ProtectedTcRoute>
+          }
+        />
 
-        <Route path="/tc/train-seats" element={
-          <ProtectedTcRoute>
-            <TcTrainSeats />
-          </ProtectedTcRoute>
-        } />
+        <Route
+          path="/tc/verify-coach"
+          element={
+            <ProtectedTcRoute>
+              <TcVerifyCoach />
+            </ProtectedTcRoute>
+          }
+        />
 
-        <Route path="/tc/chart" element={
-          <ProtectedTcRoute>
-            <TcChart />
-          </ProtectedTcRoute>
-        } />
+        <Route
+          path="/tc/train-seats"
+          element={
+            <ProtectedTcRoute>
+              <TcTrainSeats />
+            </ProtectedTcRoute>
+          }
+        />
 
-        <Route path="/tc/verify-seats" element={
-          <ProtectedTcRoute>
-            <TcVerifySeats />
-          </ProtectedTcRoute>
-        } />
+        <Route
+          path="/tc/chart"
+          element={
+            <ProtectedTcRoute>
+              <TcChart />
+            </ProtectedTcRoute>
+          }
+        />
+
+        <Route
+          path="/tc/verify-seats"
+          element={
+            <ProtectedTcRoute>
+              <TcVerifySeats />
+            </ProtectedTcRoute>
+          }
+        />
 
         <Route path="/booking/seats" element={<BookSeats />} />
 

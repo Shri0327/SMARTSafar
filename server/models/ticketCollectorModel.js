@@ -383,3 +383,58 @@ export const searchTrains = async (query) => {
   );
   return rows;
 };
+
+export const getBookingByPNRForTC = async (pnr) => {
+  const [tickets] = await db.query(
+    `
+    SELECT
+      t.ticket_id,
+      t.pnr,
+      t.user_id,
+      t.train_id,
+      tr.train_number,
+      tr.train_name,
+      t.journey_date,
+      t.status,
+      t.booking_time
+    FROM tickets t
+    JOIN trains tr ON tr.train_id = t.train_id
+    WHERE t.pnr = ?
+    LIMIT 1
+    `,
+    [pnr]
+  );
+
+  if (tickets.length === 0) return null;
+
+  const ticket = tickets[0];
+
+  const [passengers] = await db.query(
+    `
+    SELECT
+      ps.passenger_id,
+      ps.name,
+      ps.age,
+      ps.gender,
+      s.seat_number,
+      c.coach_number,
+      c.class_code,
+      sf.station_name AS from_station,
+      st.station_name AS to_station,
+      so.status AS seat_status
+    FROM passengers ps
+    LEFT JOIN seat_assignments sa ON sa.passenger_id = ps.passenger_id
+    LEFT JOIN seats s ON s.seat_id = sa.seat_id
+    LEFT JOIN coaches c ON c.coach_id = s.coach_id
+    LEFT JOIN seat_occupancy so ON so.passenger_id = ps.passenger_id
+    LEFT JOIN stations sf ON sf.station_id = so.from_station_id
+    LEFT JOIN stations st ON st.station_id = so.to_station_id
+    WHERE ps.ticket_id = ?
+    ORDER BY ps.passenger_id
+    `,
+    [ticket.ticket_id]
+  );
+
+  return { ticket, passengers };
+};
+

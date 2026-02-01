@@ -11,6 +11,7 @@ import {
   markSeatAbsent,
   allocateSeat,
   getAssignedTrains,
+  getPNRStatusForTC
 } from "../controllers/ticketCollectorController.js";
 
 import { authenticate, protectTC } from "../middlewares/auth.js";
@@ -33,5 +34,6 @@ router.get("/train-seats", getTrainSeatsForTC);
 router.get("/chart", getTrainChart);
 router.get("/seats", getSeatsForVerification);
 router.post("/vacant-seat", verifyVacantSeat);
+router.get("/pnr/:pnr", getPNRStatusForTC);
 
 export default router;
