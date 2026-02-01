@@ -44,6 +44,11 @@ export default function BookSeats() {
   const [ticketLoading, setTicketLoading] = useState(false);
   const [ticketError, setTicketError] = useState("");
 
+  const [paymentOpen, setPaymentOpen] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState("card");
+  const [paymentStage, setPaymentStage] = useState("idle");
+  // idle | processing | success
+
   const [passengers, setPassengers] = useState([
     { name: "", age: "", gender: "M" },
   ]);
@@ -691,7 +696,7 @@ export default function BookSeats() {
                     </div>
 
                     <button
-                      onClick={confirmBooking}
+                      onClick={() => setPaymentOpen(true)}
                       disabled={
                         loading ||
                         !fare ||
@@ -737,6 +742,164 @@ export default function BookSeats() {
           </div>
         </div>
       </PageLayout>
+      {/* ================= PREMIUM PAYMENT MODAL ================= */}
+{paymentOpen && (
+  <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+
+    <div className="relative w-full max-w-md rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-white/10 shadow-[0_0_80px_rgba(99,102,241,0.25)] overflow-hidden animate-in zoom-in duration-200">
+
+      {/* Glow */}
+      <div className="absolute -top-24 -right-24 w-64 h-64 bg-indigo-600/30 blur-[100px] rounded-full"></div>
+
+      {/* Header */}
+      <div className="relative p-6 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-black tracking-wide">
+            Complete Payment
+          </h2>
+          <p className="text-xs text-slate-400">
+            Secure • Encrypted • Fast
+          </p>
+        </div>
+
+        <button
+          onClick={() => {
+            setPaymentOpen(false);
+            setPaymentStage("idle");
+          }}
+          className="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center"
+        >
+          ✕
+        </button>
+      </div>
+
+      {/* Amount */}
+      <div className="relative p-6">
+        <div className="bg-black/40 rounded-2xl p-4 flex justify-between items-center">
+          <span className="text-slate-400 text-sm">
+            Total Amount
+          </span>
+          <span className="text-3xl font-black text-indigo-400 font-mono">
+            ₹{fare?.total_fare}
+          </span>
+        </div>
+      </div>
+
+      {/* Methods */}
+      <div className="px-6 grid grid-cols-3 gap-3">
+        {[
+          { id: "card", label: "Card" },
+          { id: "upi", label: "UPI" },
+          { id: "wallet", label: "Wallet" },
+        ].map((m) => (
+          <button
+            key={m.id}
+            onClick={() => setPaymentMethod(m.id)}
+            className={`h-12 rounded-xl text-xs font-bold uppercase tracking-wider transition-all
+              ${
+                paymentMethod === m.id
+                  ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/40 scale-[1.03]"
+                  : "bg-slate-800 text-slate-400 hover:text-white"
+              }`}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Inputs */}
+      <div className="px-6 mt-5 space-y-3">
+
+        {paymentMethod === "card" && (
+          <>
+            <input
+              placeholder="Card Number"
+              className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
+            />
+            <div className="flex gap-3">
+              <input
+                placeholder="MM / YY"
+                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
+              />
+              <input
+                placeholder="CVV"
+                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
+              />
+            </div>
+          </>
+        )}
+
+        {paymentMethod === "upi" && (
+          <input
+            placeholder="yourname@upi"
+            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm"
+          />
+        )}
+
+        {paymentMethod === "wallet" && (
+          <div className="grid grid-cols-3 gap-3">
+            {["Paytm", "PhonePe", "GPay"].map((w) => (
+              <div
+                key={w}
+                className="h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-sm"
+              >
+                {w}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Processing */}
+      {paymentStage === "processing" && (
+        <div className="flex flex-col items-center py-10">
+          <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+          <p className="text-indigo-400 font-bold tracking-widest text-xs uppercase">
+            Authorizing Payment
+          </p>
+        </div>
+      )}
+
+      {/* Success */}
+      {paymentStage === "success" && (
+        <div className="flex flex-col items-center py-10">
+          <div className="w-16 h-16 rounded-full bg-green-500 flex items-center justify-center text-3xl mb-3">
+            ✓
+          </div>
+          <p className="text-green-400 font-black tracking-widest uppercase text-sm">
+            Payment Approved
+          </p>
+        </div>
+      )}
+
+      {/* Pay Button */}
+      {paymentStage === "idle" && (
+        <div className="p-6">
+          <button
+            onClick={() => {
+              setPaymentStage("processing");
+
+              setTimeout(async () => {
+                setPaymentStage("success");
+
+                setTimeout(async () => {
+                  setPaymentOpen(false);
+                  setPaymentStage("idle");
+                  await confirmBooking();
+                }, 700);
+              }, 1800);
+            }}
+            className="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 font-black tracking-widest uppercase shadow-lg shadow-indigo-600/40"
+          >
+            Pay Securely
+          </button>
+        </div>
+      )}
+
+    </div>
+  </div>
+)}
+
       {ticketModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <div className="bg-slate-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative">
