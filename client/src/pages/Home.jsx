@@ -1,17 +1,15 @@
-import Navbar from "../components/NavBar";
+import Navbar from "../components/Navbar";
+import Hero from "../components/hero/Hero";
+import Features from "../components/Features";
+import Footer from "../components/Footer";
 
 export default function Home() {
   return (
-    <>
+    <div className="bg-slate-50 min-h-screen selection:bg-brand-500 selection:text-white">
       <Navbar />
-      <div className="p-8">
-        <h2 className="text-2xl font-bold">
-          Welcome to SMARTSafar
-        </h2>
-        <p className="mt-2 text-gray-600">
-          Use the navigation bar to explore features.
-        </p>
-      </div>
-    </>
+      <Hero />
+      <Features />
+      <Footer />
+    </div>
   );
 }

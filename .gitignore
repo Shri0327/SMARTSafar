@@ -1,1 +1,9 @@
 .vscode/
+real_seed.sql
+.fake
+node_modules/
+.env
+.env.*
+extra
+dummy_data.sql
+real_seed.sql

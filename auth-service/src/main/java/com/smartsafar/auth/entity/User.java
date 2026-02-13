@@ -1,11 +1,11 @@
 package com.smartsafar.auth.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.sql.Timestamp;
 
 @Entity
 @Table(name = "users")
@@ -15,9 +15,22 @@ import lombok.NoArgsConstructor;
 public class User {
 
     @Id
-    private String username;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "user_id")
+    private Integer userId;
 
+    @Column(nullable = false)
+    private String name;
+
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    @Column(nullable = false, unique = true)
+    private String phone;
+
+    @Column(name = "password_hash", nullable = false)
     private String password;
 
-    private String role;
+    @Column(name = "created_at", updatable = false, insertable = false)
+    private Timestamp createdAt;
 }

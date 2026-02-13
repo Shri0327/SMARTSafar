@@ -1,11 +1,14 @@
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
+import * as ticketCollectorModel from "../models/ticketCollectorModel.js";
 
 dotenv.config();
-
 const SECRET = process.env.JWT_SECRET;
 
-export default function authenticate(req, res, next) {
+/* ===============================
+   VERIFY JWT (USER OR TC)
+================================ */
+export const authenticate = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader) {
@@ -16,9 +19,32 @@ export default function authenticate(req, res, next) {
 
   try {
     const decoded = jwt.verify(token, SECRET);
+
     req.user = decoded;
+
     next();
   } catch (err) {
-    return res.status(403).json({ message: "Invalid token" });
+    return res.status(403).json({ message: "Invalid or expired token" });
   }
-}
+};
+
+/* ===============================
+   TC ONLY
+================================ */
+export const protectTC = async (req, res, next) => {
+  try {
+    const employeeCode = req.user.sub;
+
+    const tc =
+      await ticketCollectorModel.findTicketCollectorByCode(employeeCode);
+
+    if (!tc) {
+      return res.status(403).json({ message: "TC access only" });
+    }
+
+    req.tc = tc;
+    next();
+  } catch (err) {
+    return res.status(500).json({ message: "TC auth error" });
+  }
+};
