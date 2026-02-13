@@ -1,5 +1,5 @@
-import db from "./config/db.js";
-import { resolveTrainId, getCoachesList } from "./models/ticketCollectorModel.js";
+import db from "../config/db.js";
+import { resolveTrainId, getCoachesList } from "../models/ticketCollectorModel.js";
 
 const run = async () => {
     try {

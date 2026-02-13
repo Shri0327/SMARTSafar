@@ -6,3 +6,4 @@ node_modules/
 .env.*
 extra
 dummy_data.sql
+real_seed.sql

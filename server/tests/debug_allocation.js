@@ -1,5 +1,5 @@
-import db from "./config/db.js"; // Correct path relative to server root
-import { allocateSeat } from "./models/ticketCollectorModel.js";
+import db from "../config/db.js"; // Correct path relative to server root
+import { allocateSeat } from "../models/ticketCollectorModel.js";
 
 const run = async () => {
     try {

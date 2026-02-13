@@ -1,5 +1,5 @@
-import { resolveTrainId } from './models/ticketCollectorModel.js';
-import db from './config/db.js';
+import { resolveTrainId } from '../models/ticketCollectorModel.js';
+import db from '../config/db.js';
 
 async function testResolve() {
     console.log('🧪 Testing resolveTrainId...');
